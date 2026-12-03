@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 國科會專題研究計畫討論紀要與執行藍圖</title>
+    <!-- MathJax for clean equation rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #0d9488;
+            --accent-bg: #f0fdfa;
+            --warn: #b45309;
+            --warn-bg: #fffbeb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.15);
+            margin-bottom: 2rem;
+        }
+        header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+        }
+        header p {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+            position: sticky;
+            top: 0.5rem;
+            z-index: 10;
+            background: rgba(248, 250, 252, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 0.6rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .nav-pills a {
+            text-decoration: none;
+            color: var(--primary);
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .nav-pills a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+        h3 {
+            color: var(--primary-light);
+            font-size: 1.1rem;
+            margin: 1.25rem 0 0.6rem 0;
+        }
+        p { margin-bottom: 0.9rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.45rem; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin: 1rem 0;
+        }
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            background: #fcfdfe;
+        }
+        .card.highlight {
+            border-color: var(--accent);
+            background: var(--accent-bg);
+        }
+        .card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.93rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.75rem 0.9rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        tr:nth-child(even) td { background-color: #fafbfc; }
+        .formula-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            background: #e2e8f0;
+            color: #334155;
+            margin-right: 0.35rem;
+        }
+        .tag.econ { background: #dbeafe; color: #1e40af; }
+        .tag.data { background: #ccfbf1; color: #0f766e; }
+        .tag.flex { background: #fef3c7; color: #92400e; }
+        details {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 0.75rem;
+            background: #ffffff;
+        }
+        summary {
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::before {
+            content: "▸ ";
+            color: var(--accent);
+            font-weight: bold;
+        }
+        details[open] summary::before { content: "▾ "; }
+        details .detail-body {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.6rem;
+            background: #fff;
+            transition: background 0.15s;
+        }
+        .checklist li:hover { background: #f8fafc; }
+        .checklist input[type="checkbox"] {
+            margin-top: 0.3rem;
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .editable-note {
+            width: 100%;
+            min-height: 90px;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 0.85rem;
+            font-family: inherit;
+            font-size: 0.94rem;
+            color: var(--text);
+            background: #fcfdfe;
+            margin-top: 0.5rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="badge">國科會（NSTC）經濟學門專題研究計畫・工作底稿與討論紀要</div>
+        <h1>AI 時代的學習順序、認知基礎與人才梯隊斷層</h1>
+        <p>整合「跨世代科技地層自然實驗（KIT + PSFD + TSCS）」與「異質性代理人模型（ABM）」之動態政策模擬架構</p>
+    </header>
+
+    <nav class="nav-pills">
+        <a href="#sec1">1. 核心問題與題目選項</a>
+        <a href="#sec2">2. 理論脈絡與核心假說</a>
+        <a href="#sec3">3. 微觀經濟數學模型</a>
+        <a href="#sec4">4. 多資料庫拼圖與盲點對策</a>
+        <a href="#sec5">5. 反事實政策模擬實驗</a>
+        <a href="#sec6">6. 接下來可執行任務清單</a>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="sec1">
+        <h2>一、 核心問題意識與題目彈性選項</h2>
+        <p>本計畫源於教育現場與勞動市場的雙重真實觀察：自 2023 年生成式 AI 普及後，歐美與台灣正步入<strong>「年資偏向型技術變革（Seniority-Biased Technological Change）」</strong>。年輕世代因過早依賴數位與 AI 工具，呈現「書面表象能力虛胖、真實互動與底層判斷力退化」的結構性落差；另一方面，個別企業基於短期利潤極大化「只挖資深、不養新人」，形成跨期負外部性的<strong>「人才管線公地悲劇（Talent Pipeline Tragedy）」</strong>。</p>
+
+        <h3>🎯 備選計畫題目（保留依投稿策略微調之空間）</h3>
+        <div class="grid-2">
+            <div class="card highlight">
+                <h4><span class="tag flex">推薦・親民有畫面</span> 款式 A（問句破題）</h4>
+                <p><strong>《先打底還是先用 AI？跨世代科技接觸歷程與人才梯隊斷層之代理人基模擬》</strong></p>
+                <p style="font-size:0.88rem; color:var(--text-muted);">主標題直指「學習順序」與「表象虛胖」痛點，副標題交代方法與政策核心。</p>
+            </div>
+            <div class="card">
+                <h4><span class="tag flex">親民・比喻鮮明</span> 款式 B（階梯隱喻）</h4>
+                <p><strong>《當 AI 抽掉職涯的第一階：世代科技經驗、青年就業門檻與人才培育的動態模擬》</strong></p>
+                <p style="font-size:0.88rem; color:var(--text-muted);">呼應國際勞動經濟學 <em>Pulling up the career ladder</em> 概念，易引起審查委員共鳴。</p>
+            </div>
+            <div class="card">
+                <h4><span class="tag econ">經濟學門・嚴謹</span> 款式 C（外部性與公地悲劇）</h4>
+                <p><strong>《技術接觸順序、認知基礎與勞動市場公地悲劇：基於跨世代自然實驗與異質性代理人模型之政策模擬》</strong></p>
+                <p style="font-size:0.88rem; color:var(--text-muted);">精準對齊經濟學門語彙，凸顯市場失靈與跨期外部性理論張力。</p>
+            </div>
+            <div class="card">
+                <h4><span class="tag data">精簡俐落</span> 款式 D（簡潔政策版）</h4>
+                <p><strong>《AI 時代的學習順序與人才斷層：基於追蹤資料與代理人基模型之政策模擬》</strong></p>
+                <p style="font-size:0.88rem; color:var(--text-muted);">字數精簡（28 字），適合系統列表清晰呈現。</p>
+            </div>
+        </div>
+        <label style="font-size:0.88rem; font-weight:600; color:var(--primary);">📝 題目微調備忘區（可直接在此編輯暫定想法）：</label>
+        <textarea class="editable-note" placeholder="可在此記錄與博士生或共同主持人確認後的最終中英文題目..."></textarea>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec2">
+        <h2>二、 理論脈絡、實證文獻與四大核心假說</h2>
+        <p>本計畫橫跨<strong>勞動經濟學、教育經濟學與家庭經濟學</strong>三大子領域，所有核心論點皆本於已發表之國內外實證文獻：</p>
+        <ul>
+            <li><strong>年資偏向型技術變革與青年門檻抬升</strong>：Brynjolfsson, Chandar, &amp; Chen（2025/2026, Stanford Digital Economy Lab）發現高 AI 曝險職業中 22–25 歲青年就業萎縮 19%，而 35–40 歲資深員工逆勢增長；Hosseini Maasoum &amp; Lichtinger（2025）亦證實企業顯著縮減初階招募。</li>
+            <li><strong>技能形成順序與動態互補性</strong>：Cunha &amp; Heckman（2007, <em>AER</em>）證實早期無輔助的基礎認知與非認知能力，是後期高階技能發揮槓桿的前提。</li>
+            <li><strong>AI 去技能化（Deskilling）與認知卸載</strong>：Fan et al.（2024）指出過度依賴 GenAI 導致「後設認知怠惰」；Bastani et al.（2024/2025）實驗證實無限制使用 ChatGPT 練習的學生，在撤除 AI 後獨立測驗表現比對照組低 17%；Budzyn et al.（2025, <em>Lancet</em>）與 Kosmyna et al.（2025, MIT）亦從臨床與腦神經科學證實技能退化與認知卸載效應。</li>
+            <li><strong>台灣幼兒 3C 接觸實證基礎</strong>：張鑑如團隊（2019；楊婧、張鑑如，2021《教育心理學報》）利用 KIT 資料庫證實台灣 3 歲幼兒高達 93.2% 接觸電子產品（5 歲達 98%），社經地位越低使用時間越長，且對幼兒發展具顯著負向影響。</li>
+        </ul>
+
+        <h3>📌 四大核心研究假說（Core Hypotheses）</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:22%;">假說名稱</th>
+                    <th>核心經濟機制與預期實證／模擬結果</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>H1：技術接觸順序假說</strong><br><span class="tag data">跨世代自然實驗</span></td>
+                    <td>相較於過早依賴數位輔助的世代，「先建立無輔助基礎認知與人際互動、於高教或初入職場始接觸數位工具」的<strong>黃金混合世代（Hybrid Cohort）</strong>，在面對產業轉型時展現最高的跨職類流動彈性與薪資成長動能。</td>
+                </tr>
+                <tr>
+                    <td><strong>H2：表象與真實產值背離假說</strong><br><span class="tag econ">教育與勞動對接</span></td>
+                    <td>若教育階段缺乏「無輔助能力驗證門檻」，學生代理人雖能藉 AI 產出高水準書面報告（表象虛胖），但其處理非結構化例外狀況與人際協商的真實邊際產值低於最低工資與除錯監督成本，內生誘發企業削減初階職缺。</td>
+                </tr>
+                <tr>
+                    <td><strong>H3：人才管線公地悲劇假說</strong><br><span class="tag econ">跨期市場失靈</span></td>
+                    <td>在放任基準賽局下，企業搭便車（只挖資深、不養新人）導致短期青年失業攀升、資深溢價擴大；進入第 $t+5$ 至 $t+10$ 期後，隨資深世代退休且公共人才池乾涸，全產業陷入資深人力枯竭與總產出下滑的「公地悲劇」均衡。</td>
+                </tr>
+                <tr>
+                    <td><strong>H4：雙軌政策互補假說</strong><br><span class="tag flex">政策最適解</span></td>
+                    <td>單靠無條件就業補貼無法扭轉企業誘因；唯有結合<strong>「教育端：階段性無輔助能力考核（重建學習順序）」</strong>與<strong>「勞動端：綁定結構化師徒訓練之庇古學徒補貼」</strong>之雙軌政策，方能以最低財政成本恢復人才梯隊再生產。</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec3">
+        <h2>三、 微觀經濟數學模型設定（Micro-Foundation）</h2>
+        <p>為回應國科會經濟學門對 ABM 需具備嚴謹微觀經濟基礎的要求，模型設定包含工人技能形成與企業跨期最佳化（細節可依實證估計結果彈性調整函數形式）：</p>
+
+        <div class="formula-box">
+            <strong>1. 工人養成期（$t=0$）：表象產出 vs. 真實底層判斷力</strong><br>
+            令 $\theta_i$ 為早期家庭／非認知資本，$\tau_i \in [0,1]$ 為養成期過早依賴 AI 輔助之強度：
+            $$Y_{i,0}^{\text{sup}} = \theta_i^{\alpha}(1 + \gamma \tau_i) \quad \text{（表象產出隨 }\tau_i\text{ 虛胖）}$$
+            $$h_{i,1} = A_0 \left[ \eta \theta_i^{\rho} + (1-\eta)(1-\tau_i)^{\rho} \right]^{\frac{1}{\rho}}, \quad \rho \le 1 \quad \text{（真實判斷力需無輔助認知摩擦力 }1-\tau_i\text{）}$$
+        </div>
+
+        <div class="formula-box">
+            <strong>2. 企業生產函數與人才管線演化（公地悲劇核心）</strong><br>
+            企業 $j$ 結合資深專家 $L_{j,t}^S$、初階員工 $L_{j,t}^J$ 與 AI 算力 $K_{j,t}^{\text{AI}}$ 進行生產，且內部資深人才演化受外部挖角率 $q_j$ 影響：
+            $$Q_{j,t} = Z_j \left( L_{j,t}^S \right)^{\beta} \left[ \alpha_J \left( \bar{h}_{j,t}^J L_{j,t}^J \right)^{\sigma} + (1 - \alpha_J) \left( \psi K_{j,t}^{\text{AI}} \right)^{\sigma} \right]^{\frac{1-\beta}{\sigma}}$$
+            $$L_{j,t+1}^S = (1 - \delta_S - q_j) L_{j,t}^S + \pi(\bar{h}_{j,t}^J, m_{j,t}) L_{j,t}^J + H_{j,t}^{S,\text{ext}}$$
+            <span style="font-size:0.88rem; color:var(--text-muted);">當 $p_t^{\text{AI}}$ 暴跌、新生代 $\bar{h}_{j,t}^J$ 低落且挖角率 $q_j$ 偏高時，個別企業最優解趨向 $L_{j,t}^{J*} = 0$，引爆跨期人才斷層。</span>
+        </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec4">
+        <h2>四、 跨資料庫「科技地層」拼圖與盲點補救策略</h2>
+        <p>透過師生討論，確立不依賴單一問卷，而是採<strong>「合成世代（Synthetic Cohort）條件分布轉移」</strong>串接台灣三大具代表性追蹤／調查資料庫：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:18%;">生命週期階段</th>
+                    <th style="width:26%;">核心資料庫與樣本特性</th>
+                    <th style="width:28%;">萃取變數（代理人參數）</th>
+                    <th style="width:28%;">資料庫盲點與補救策略</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>階段一：學齡前至國小低年級</strong><br>(0–8 歲)</td>
+                    <td><strong>KIT 臺灣幼兒發展調查</strong><br>• 3月齡組：6,588人 (2016–2017生)<br>• 36月齡組：2,164人 (2013–2014生，已釋出至84月齡)</td>
+                    <td>• 父母每週工時與加班時數<br>• 親子陪伴與共讀頻率<br>• 3C/手機接觸年齡與每日時數<br>• 認知、語言、<strong>社會情緒（SEL）</strong>量表</td>
+                    <td><strong>盲點</strong>：樣本目前約 9–13 歲，尚未進入職場。<br><strong>補救</strong>：僅用於估計「教養與 3C 接觸 $\to$ 認知/SEL 初始能力分布」之轉移函數，作為 ABM 初始狀態輸入。</td>
+                </tr>
+                <tr>
+                    <td><strong>階段二：國高中至高等教育</strong><br>(12–22 歲)</td>
+                    <td><strong>PSFD 子女樣本（RCI）</strong><br>輔以 <strong>TEPS</strong> 教育追蹤資料（補足小五六樣本較少缺口）</td>
+                    <td>• 青少年學業表現與升學軌跡<br>• 社團參與、同儕互動頻率<br>• 早期家中電腦／網路／手機普及年齡（科技地層指標）</td>
+                    <td><strong>盲點</strong>：RCI 在 11–12 歲樣本數偏少（低於百人），且存在追蹤流失。<br><strong>補救</strong>：聚焦 RCI 國高中樣本（樣本充足），並採用 <strong>IPW 逆機率加權</strong>修正樣本流失偏誤。</td>
+                </tr>
+                <tr>
+                    <td><strong>階段三：成年職場與動態轉型</strong><br>(22 歲以上)</td>
+                    <td><strong>PSFD 主樣本（RI）</strong><br>搭配 <strong>TSCS 社會變遷調查</strong>（數位社會與 AI 態度模組）及 <strong>TCS 傳播調查</strong></td>
+                    <td>• 歷年就業狀態、行業／職業代碼<br>• 離職原因、失業持續期、在職進修<br>• 成人 GenAI 接觸頻率與態度</td>
+                    <td><strong>盲點</strong>：缺乏雇主端 AI 投入與任務內容細節。<br><strong>補救</strong>：職業代碼對接 <strong>O*NET 與 GPT 任務曝險指標</strong>；企業生產函數與薪資動差對接主計總處《人力資源調查》與《工商普查》。</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec5">
+        <h2>五、 反事實政策模擬實驗設計（保留彈性調整空間）</h2>
+        <p>模型將使用 <strong>Python（於 Google Colab 執行）</strong>建構，採<strong>小世界網絡（Small-World Network）</strong>模擬同儕資訊與規範擴散，消費與所得採家庭收支調查統計分布簡化處理，集中算力於「教育順序 vs. 企業招募賽局」之四組實驗：</p>
+
+        <details open>
+            <summary>實驗一：勞動端單邊干預 —— 庇古學徒制薪資補貼（Pigouvian Apprenticeship Subsidy）</summary>
+            <div class="detail-body">
+                針對提供結構化師徒訓練（$m_{j,t} \ge \underline{m}$）的企業發放薪資補貼 $s_t$，透過網格搜尋找出使企業恢復招募新人的<strong>最小臨界補貼費率 $s^*$</strong>，並檢驗「領補助不真培訓」的道德風險。
+            </div>
+        </details>
+        <details>
+            <summary>實驗二：教育端單邊干預 —— 認知保護期與無輔助能力驗證（Sequenced Scaffolding）</summary>
+            <div class="detail-body">
+                模擬高教與基礎教育實施「分階段 AI 解鎖」與「口頭問答／白板推演／無網路實作考核」，將養成期 AI 依賴壓低至 $\tau_i \le \bar{\tau}^*$，測試在不發放企業補貼下，提升新生代底層判斷力 $h_{i,1}$ 能否自發性改善招募均衡。
+            </div>
+        </details>
+        <details>
+            <summary>實驗三：組織與制度創新 —— AI 對抗性審計訓練與產業公會共訓池</summary>
+            <div class="detail-body">
+                模擬企業導入「AI 反向除錯訓練」加速新人經驗內化（提升 $\lambda$），並由產業公會成立「新兵共訓聯盟」分攤單一企業被挖角風險（內部化 $q_j$），比較制度革新相較於財政補貼的成本效益。
+            </div>
+        </details>
+        <details>
+            <summary>實驗四：雙軌最適組合與「不可逆臨界點（Point of No Return）」壓力測試</summary>
+            <div class="detail-body">
+                同步啟動教育端門檻與勞動端補貼，並測試政策<strong>介入時機（衝擊後第 1、3、5、8 年介入）</strong>，計算當產業「初階／資深員工比例」跌破何種水位後，會因缺乏足夠資深導師而陷入長達十餘年的鎖定效應。
+            </div>
+        </details>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec6">
+        <h2>六、 具體可執行的接下來任務清單（Actionable Next Steps）</h2>
+        <p>為配合國科會 116 年度專題研究計畫申請時程，建議團隊（老師與博士生）按以下四個階段推進（可直接勾選追蹤進度）：</p>
+
+        <h3>📋 Phase 1：資料盤點與變數對接（本週內完成・博士生主責）</h3>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" id="t1">
+                <label for="t1"><strong>下載並整理 KIT 問卷編碼簿（Codebook）</strong>：從 SRDA 確認 KIT「3月齡組（至 60 月齡）」與「36月齡組（至 84 月齡）」之具體題號，特別鎖定：(a) 父母每週工時/加班、(b) 親子陪伴與共讀時間、(c) 3C/手機接觸年齡與每日時數、(d) 認知、語言與社會情緒（SEL）量表分數。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t2">
+                <label for="t2"><strong>盤點 PSFD（RCI 與 RI）及 TSCS 數位題組</strong>：篩選 PSFD 子女樣本（RCI）國高中波次之學業、社團、手機/電腦使用題號；確認 TSCS（2023/2024 數位社會與 AI 態度模組）與 TCS 中可用於校準成人 AI 接觸率的變數。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t3">
+                <label for="t3"><strong>產出《跨資料庫變數對照表》</strong>：將上述題號填入「科技地層（$\tau_i$）」、「早期資本（$\theta_i$）」與「能力/職涯狀態（$S_t$）」對照矩陣，交付老師納入計畫書第三章。</label>
+            </li>
+        </ul>
+
+        <h3>💻 Phase 2：Python (Colab) 微型原型（Toy Model）概念驗證（第 2 週・博士生與老師協作）</h3>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" id="t4">
+                <label for="t4"><strong>建立極簡版 ABM 模擬腳本（1,000 Agents, 30 期）</strong>：在 Google Colab 上以 Python（`NumPy`/`Pandas` 或 `Mesa`）實作最小可行模型——設定「高 3C 依賴世代 vs. 黃金混合世代」兩組學生進入職場，觀察企業在 AI 替代下削減初階招募後，第 10–15 期是否浮現資深人才斷層與產出下跌。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t5">
+                <label for="t5"><strong>產出 1–2 張「初步模擬趨勢圖（Preliminary Results）」</strong>：將基準線（放任）與雙軌政策干預的模擬對比圖放入計畫書中，向審查委員證明模型已可運作且具備高度政策洞察力。</label>
+            </li>
+        </ul>
+
+        <h3>✍️ Phase 3：計畫書定稿與行政檢核（第 3–4 週・計畫主持人主責）</h3>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" id="t6">
+                <label for="t6"><strong>確認最終題目與撰寫中英文摘要（500 字內）</strong>：從第一章四個備選題目中拍板定案，並完成符合經濟學門語彙的中英文摘要。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t7">
+                <label for="t7"><strong>整合研究方法與「資料庫盲點補救」論述</strong>：將第四章的合成世代策略、O*NET 任務曝險對接、IPW 流失修正與小世界網絡校準寫入正文，預先防堵審查委員對跨庫串接的質疑。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t8">
+                <label for="t8"><strong>繪製研究架構圖與甘特圖（並加註 AI 協作揭露說明）</strong>：吸取先前審查委員建議，若概念流程圖使用 AI 工具輔助繪製，於圖註明確揭露，展現學術誠信與嚴謹度。</label>
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        2026 國科會專題研究計畫討論整理文件・可隨時依實證分析進度擴充或修訂章節內容
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSFD 歷年資料萃取個體代理人（Individual Agent）操作指引</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    /* Progress Tracker */
+    .progress-wrapper {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 0;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .progress-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 220px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      transition: width 0.3s ease;
+    }
+    .progress-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.5rem 0 1rem 0;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Steps */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.9rem 0;
+      font-size: 0.93rem;
+    }
+    .callout.warn {
+      background: var(--warn-light);
+      border-left-color: var(--warn);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tag-static { background: #e2e8f0; color: #334155; }
+    .tag-dyn { background: #dbeafe; color: #1e40af; }
+    .tag-belief { background: #ccfbf1; color: #115e59; }
+    .tag-new { background: #fef3c7; color: #92400e; }
+
+    /* Code Block */
+    .code-wrap {
+      position: relative;
+      margin: 1rem 0;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1.1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Interactive Simulator / Preview */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .control-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--muted);
+    }
+    select, input[type="range"] {
+      width: 100%;
+      padding: 0.45rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .json-preview {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>PSFD 歷年資料萃取個體代理人（Individual Agent）操作指引</h1>
+    <p>國科會計畫《全球與台灣少子女化現象之「社會風向」與「文明規則演化」》— 實證微觀校準 SOP</p>
+    <div class="meta-bar">
+      <span class="badge">執行對象：美妃（研究助理）</span>
+      <span class="badge">資料來源：PSFD 歷年主樣本 (RI) & 子代樣本 (RCI)</span>
+      <span class="badge">建模單位：個人代理人 (Individual Agent) + 配偶指標 (partner_id)</span>
+      <span class="badge">最終產出：PSFD_Agent_Profiles.csv &amp; Agent_Init_Pool.csv</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrapper">
+  <div class="container progress-flex">
+    <span class="progress-text" id="progressLabel">執行進度：0 / 5 步驟完成 (0%)</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <button class="btn-primary" onclick="resetProgress()" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:#64748b;">重設勾選</button>
+  </div>
+</div>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(event, 'tab-overview')">總覽與架構邏輯</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-steps')">五步驟萃取 SOP（含檢查表）</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-schema')">12 個核心變數對應表</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-code')">Python 自動化萃取範本</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-preview')">互動式代理人預覽器</button>
+  </div>
+
+  <!-- TAB 1: Overview -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="card">
+      <h2>為什麼要從「個人」出發萃取 PSFD 資料？</h2>
+      <p>在我們的代理人基模型（ABM）中，少子女化是由兩股力量共同驅動的<strong>「複合性相變」</strong>：</p>
+      <ul>
+        <li><strong>水平社會風向擴散（Peer Contagion）</strong>：同儕之間「不婚、晚婚、同居、婚後不生」的理想生活樣板轉移，這發生在<strong>個人層級</strong>的社交網絡中。</li>
+        <li><strong>垂直文明規則交換（Institutional Trade-off）</strong>：政府年金與全民健保取代了傳統「養兒防老」功能，同時「精緻育兒與教育軍備競賽」抬高了養育門檻，迫使個體在形成家戶後做出「少生或不生」的理性防衛。</li>
+      </ul>
+      <div class="callout">
+        <strong>核心設計原則（指針連結取代資料合併）：</strong><br>
+        美妃在整理 PSFD 時，<strong>不需要把夫妻資料強行平均成單一家庭</strong>！我們保留每個受訪者作為獨立的 <code>Individual Agent</code>，僅透過 <code>partner_id</code> 欄位記錄配偶編號。這樣既能追蹤單身者受同儕影響而「不婚」的過程，也能在結婚後透過 <code>partner_id</code> 加總夫妻所得與育兒成本。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>本次資料萃取的兩大最終交付檔案</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>交付檔案名稱</th>
+            <th>資料顆粒度</th>
+            <th>在 ABM 模擬中的用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>PSFD_Agent_Init_Pool.csv</code></td>
+            <td><strong>個人層級（一人一列）</strong><br>篩選 20–30 歲初次進入成年期之樣本</td>
+            <td>作為 ABM 模擬中每年新入場（20 歲）個人代理人的「真實經驗抽樣池（Empirical Bootstrapping Pool）」，保留變數間的真實相關性。</td>
+          </tr>
+          <tr>
+            <td><code>PSFD_Cohort_Parameters.csv</code></td>
+            <td><strong>世代 × 性別彙總表</strong><br>1950s–1990s 五個出生世代</td>
+            <td>提供各世代的「養兒防老預期退場率」、「教育支出佔所得比」、「同儕影響基準線」，用來校準 ABM 的宏觀趨勢曲線。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: 5 Steps SOP -->
+  <section id="tab-steps" class="tab-panel">
+    <!-- Step 1 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title">
+          <span class="step-num">1</span>
+          <h2>跨波次縱向串接與樣本池建構（RI + RCI 合併）</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-check" onchange="updateProgress()" /> 標記完成
+        </label>
+      </div>
+      <p>利用 PSFD 的唯一個人識別碼（<code>x01</code> 或 <code>id</code>），將歷年主樣本（RI）與子代樣本（RCI）堆疊為長格式貫時資料（Long-format Panel）。</p>
+      <ul>
+        <li><strong>建立統一的出生世代標籤（<code>cohort</code>）</strong>：依出生年切分為 <code>1950s (1950–1959)</code>、<code>1960s (1960–1969)</code>、<code>1970s (1970–1979)</code>、<code>1980s (1980–1989)</code>、<code>1990s (1990–1999)</code>。</li>
+        <li><strong>保留配偶追蹤鍵（<code>partner_id</code>）</strong>：若受訪者已婚或同居，記錄其配偶 ID（若配偶同在 RCI/RI 樣本內可直接對應；若無則標記虛擬配偶狀態）。</li>
+        <li><strong>排除標準</strong>：僅剔除出生年與性別遺漏之無效樣本；<strong>切勿刪除單身或無子女樣本</strong>（他們正是我們要觀測的核心群體）。</li>
+      </ul>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title">
+          <span class="step-num">2</span>
+          <h2>清洗缺失值與跨波次變數標準化（0–1 尺度對齊）</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-check" onchange="updateProgress()" /> 標記完成
+        </label>
+      </div>
+      <div class="callout warn">
+        <strong>防呆提醒：</strong>PSFD 不同波次的李克特量表（Likert Scale）方向偶有相反（例如有時 1=非常同意，有時 5=非常同意），合併前務必逐波核對問卷編碼表！
+      </div>
+      <ul>
+        <li><strong>特殊代碼轉 NA</strong>：將 <code>96 (不適用)、97 (不知道)、98 (拒答)、99 (遺漏)</code> 統一轉為 <code>NaN</code>。</li>
+        <li><strong>態度變數方向統一化</strong>：所有規範類變數（婚姻必要性、生男壓力、同居接受度）統一轉換為 <code>[0, 1]</code> 連續指標，其中 <strong>1 代表「高度傳統／強烈支持婚育」</strong>，<strong>0 代表「高度個人主義／支持不婚不生」</strong>。</li>
+        <li><strong>經濟金額通膨平減</strong>：個人月薪與子女教育支出請以主計總處 CPI（以 2021 年為基期 = 100）換算為實質金額（萬元）。</li>
+      </ul>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title">
+          <span class="step-num">3</span>
+          <h2>補齊兩大「文明規則交換」核心缺漏變數</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-check" onchange="updateProgress()" /> 標記完成
+        </label>
+      </div>
+      <p>除了先前已整理的模組一（婚育態度）與模組二（性別分工與教育期待），請務必從 PSFD 補撈以下兩組直接對應國科會計畫假說的變數：</p>
+      <ul>
+        <li><strong>指標 A：養老制度替代度（<code>theta_pension</code>）</strong>
+          <br>萃取 PSFD 歷年關於「老年生活費用主要來源預期」的題組：計算受訪者勾選「主要靠自己儲蓄／退休金／政府年金」的比例（取代「靠子女奉養」）。同時計算實際給予父母孝親費佔個人所得比例，驗證代間經濟回饋的衰減。</li>
+        <li><strong>指標 B：精緻育兒負擔門檻（<code>child_cost_ratio</code>）</strong>
+          <br>萃取家戶中「學齡子女總教育支出（含補習、才藝、學雜費） ÷ 家戶總所得」，並結合父母對子女的最高學歷期待（<code>V06</code>），量化「合規育兒門檻」如何隨世代飆升。</li>
+        <li><strong>指標 C：風險防備與未來安全感（<code>risk_aversion</code>）</strong>
+          <br>補入人際防備（<code>V10</code>）、制度／政府信任（<code>V11</code>）與未來規劃取向（<code>V13</code>），作為 2010s 後年輕世代「階級焦慮防衛」的代理指標。</li>
+      </ul>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title">
+          <span class="step-num">4</span>
+          <h2>萃取「20–30 歲入場代理人初始池」與「年齡薪資軌跡」</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-check" onchange="updateProgress()" /> 標記完成
+        </label>
+      </div>
+      <p>為了讓 ABM 模擬中的個體一出場就帶有真實的異質性與變數相關性（例如：高學歷女性的婚姻必要性信念可能同時較低、起薪較高）：</p>
+      <ul>
+        <li><strong>建立初始抽樣池（<code>PSFD_Agent_Init_Pool.csv</code>）</strong>：篩選出每個受訪者在 <strong>20 至 30 歲之間最早出現的那一波觀測值</strong>，保留其「教育程度、初始薪資、初始生活樣板信念、原生家庭生男壓力、養老預期」的完整聯合向量。</li>
+        <li><strong>估計年齡-學歷薪資成長函數</strong>：利用全樣本跑一個簡單的 Mincer 迴歸（$\ln(	ext{Income}) = eta_0 + eta_1 	ext{Age} + eta_2 	ext{Age}^2 + eta_3 	ext{Edu} + eta_4 	ext{Gender}$），匯出係數表供 ABM 每年自動更新個人所得。</li>
+      </ul>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title">
+          <span class="step-num">5</span>
+          <h2>產出「世代校準基準表」並進行一致性檢核</h2>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-check" onchange="updateProgress()" /> 標記完成
+        </label>
+      </div>
+      <p>匯出 <code>PSFD_Cohort_Parameters.csv</code>，按 <code>cohort × gender</code> 列出各指標的平均值、標準差與樣本數（N），並完成以下三項自我檢核：</p>
+      <ul>
+        <li><strong>檢核 1（樣本量）</strong>：每個 <code>cohort × gender</code> 細格的有效樣本數是否皆大於 100 人？若 1990s 樣本較少，請註明並確認 RCI 子代樣本已全數併入。</li>
+        <li><strong>檢核 2（方向一致性）</strong>：隨世代從 1950s 走向 1990s，「婚姻必要性」與「養兒防老預期」是否呈現單調下降？「不婚率」與「育兒教育支出比」是否呈現上升？</li>
+        <li><strong>檢核 3（變數命名對齊）</strong>：匯出的 CSV 欄位名稱是否與右側「12 個核心變數對應表」的英文代號完全一致（可直接讀入 Python Mesa 模型）？</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 3: Schema Table -->
+  <section id="tab-schema" class="tab-panel">
+    <div class="card">
+      <h2>個人代理人（Individual Agent）12 個核心屬性與 PSFD 對應表</h2>
+      <p>美妃匯出的 <code>PSFD_Agent_Init_Pool.csv</code> 必須包含以下 12 個標準化欄位：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Python 變數名稱</th>
+            <th>屬性層級</th>
+            <th>資料格式與值域</th>
+            <th>PSFD 題項與計算定義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>agent_id</code></td>
+            <td><span class="tag tag-static">靜態識別</span></td>
+            <td>字串（如 <code>RI_10245</code>）</td>
+            <td>PSFD 原始受訪者唯一編號（<code>x01</code>），供貫時追蹤與配偶連結。</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><code>cohort</code></td>
+            <td><span class="tag tag-static">靜態基因</span></td>
+            <td>類別：<code>1950s</code> ~ <code>1990s</code></td>
+            <td>依出生西元年每 10 年一組，對應計畫書三階段時代記憶。</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>gender</code></td>
+            <td><span class="tag tag-static">靜態基因</span></td>
+            <td>整數：<code>1=男, 0=女</code></td>
+            <td>受訪者生理性別（<code>a02</code>）。</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>edu_level</code></td>
+            <td><span class="tag tag-static">靜態基因</span></td>
+            <td>整數：<code>1=高中職以下, 2=大專大學, 3=碩博士</code></td>
+            <td>最高教育程度（用於建立教育同質性同儕網絡與薪資軌跡）。</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><code>parent_pressure</code></td>
+            <td><span class="tag tag-static">靜態基因</span></td>
+            <td>浮點數：<code>[0.0, 1.0]</code></td>
+            <td>原生家庭傳統壓力：由 <code>C01</code>（父母／公婆生男孩壓力）標準化而得。</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><code>age</code></td>
+            <td><span class="tag tag-dyn">動態狀態</span></td>
+            <td>整數：<code>20 ~ 65</code></td>
+            <td>當波調查年齡（入場池篩選 <code>20 <= age <= 30</code>）。</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><code>marital_status</code></td>
+            <td><span class="tag tag-dyn">動態狀態</span></td>
+            <td>整數：<code>0=單身, 1=同居, 2=已婚, 3=離婚</code></td>
+            <td>當波婚姻狀態，用於計算同儕圈的已婚率與同居擴散率。</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><code>partner_id</code></td>
+            <td><span class="tag tag-dyn">動態狀態</span></td>
+            <td>字串或 <code>None</code></td>
+            <td><strong>指針連結關鍵</strong>：若已婚／同居，填入配偶之 <code>agent_id</code>；單身則為空值。</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><code>n_children</code></td>
+            <td><span class="tag tag-dyn">動態狀態</span></td>
+            <td>整數：<code>0, 1, 2, 3+</code></td>
+            <td>當波現有存活子女數，作為生育決策的狀態依賴門檻。</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><code>income_real</code></td>
+            <td><span class="tag tag-dyn">動態狀態</span></td>
+            <td>浮點數（萬元/月）</td>
+            <td>受訪者個人實質月所得（以 2021 CPI 平減），婚後與配偶所得加總。</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><code>theta_norm</code></td>
+            <td><span class="tag tag-belief">內生信念</span></td>
+            <td>浮點數：<code>[0.0, 1.0]</code></td>
+            <td><strong>理想生活樣板信念</strong>：合成 <code>V02</code>（婚姻必要性）、<code>V03</code>（反對非婚同居）、<code>V05-Q094</code>（婚後必須生育）之標準化分數（1=傳統家庭範式）。</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><code>theta_pension</code></td>
+            <td><span class="tag tag-new">文明交換（必補）</span></td>
+            <td>浮點數：<code>[0.0, 1.0]</code></td>
+            <td><strong>養老制度依賴度</strong>：老年經濟來源預期「靠退休金／政府年金／儲蓄」之指標（1=完全依賴制度與個人儲蓄，0=完全依賴養兒防老）。</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td><code>child_cost_ratio</code></td>
+            <td><span class="tag tag-new">文明交換（必補）</span></td>
+            <td>浮點數：<code>[0.0, 1.0]</code></td>
+            <td><strong>精緻育兒門檻指標</strong>：結合 <code>V06</code>（對子女最高學歷期待）與同世代有子女家戶之「教育支出佔家戶總所得比」。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: Python Script -->
+  <section id="tab-code" class="tab-panel">
+    <div class="card">
+      <h2>美妃可直接執行的 Python 萃取與標準化腳本範本</h2>
+      <p>請美妃將歷年合併後的 PSFD 原始檔（例如 <code>psfd_merged_raw.dta</code> 或 <code>.csv</code>）放入同一資料夾，替換對應的原始問卷變數代號後執行，即可自動輸出兩個標準化 CSV 檔。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('pyScript', this)">複製程式碼</button>
+        <pre id="pyScript">import pandas as pd
+import numpy as np
+
+# 1. 讀取合併後的 PSFD 貫時資料 (請替換為實際檔案路徑)
+df = pd.read_csv("psfd_merged_raw.csv")
+
+# 2. 清理 PSFD 特殊遺漏值代碼 (96=不適用, 97=不知道, 98=拒答, 99=遺漏)
+missing_codes = [96, 97, 98, 99, -9, -8, -7]
+df.replace(missing_codes, np.nan, inplace=True)
+
+# 3. 定義輔助函數：將李克特量表標準化至 [0, 1]
+def normalize_likert(series, min_val=1, max_val=5, reverse=False):
+    norm = (series - min_val) / (max_val - min_val)
+    return 1.0 - norm if reverse else norm
+
+# 4. 建立出生世代標籤 (Cohort)
+def assign_cohort(birth_year):
+    if pd.isna(birth_year): return np.nan
+    if 1950 <= birth_year <= 1959: return "1950s"
+    if 1960 <= birth_year <= 1969: return "1960s"
+    if 1970 <= birth_year <= 1979: return "1970s"
+    if 1980 <= birth_year <= 1989: return "1980s"
+    if 1990 <= birth_year <= 1999: return "1990s"
+    return "Other"
+
+df["cohort"] = df["birth_year"].apply(assign_cohort)
+df = df[df["cohort"].isin(["1950s", "1960s", "1970s", "1980s", "1990s"])].copy()
+
+# 5. 建構內生信念與文明規則變數 (請依各波問卷實際欄位名稱對應)
+# 5a. 理想生活樣板信念 theta_norm (1 = 高度支持傳統婚姻與生育)
+df["norm_marry"] = normalize_likert(df["v02_marry_necessary"], 1, 5, reverse=True)
+df["norm_cohab"] = normalize_likert(df["v03_cohab_ok"], 1, 5, reverse=False)
+df["norm_child"] = normalize_likert(df["v05_q094_must_child"], 1, 5, reverse=True)
+df["theta_norm"] = df[["norm_marry", "norm_cohab", "norm_child"]].mean(axis=1)
+
+# 5b. 原生家庭生男壓力 parent_pressure (1 = 壓力極大)
+df["parent_pressure"] = normalize_likert(df["c01_son_pressure"], 1, 4, reverse=True)
+
+# 5c. 養老制度依賴度 theta_pension (1 = 靠退休金/儲蓄/政府年金，0 = 靠子女奉養)
+# 假設 old_age_support: 1=靠子女, 2=一半一半, 3=靠自己退休金/年金
+df["theta_pension"] = normalize_likert(df["old_age_support"], 1, 3, reverse=False)
+
+# 5d. 精緻育兒門檻 child_cost_ratio (教育期望 + 實際教育支出佔所得比)
+df["edu_exp_norm"] = normalize_likert(df["v06_ideal_edu"], 1, 6, reverse=False)
+df["actual_edu_share"] = (df["child_edu_expense"] / df["hh_income"]).clip(0, 0.6) / 0.6
+df["child_cost_ratio"] = df[["edu_exp_norm", "actual_edu_share"]].mean(axis=1)
+
+# 6. 篩選 20-30 歲最早觀測值，建立「個人代理人初始入場池」
+df_sorted = df.sort_values(["agent_id", "survey_year"])
+init_pool = df_sorted[(df_sorted["age"] >= 20) & (df_sorted["age"] <= 30)].groupby("agent_id").first().reset_index()
+
+agent_cols = [
+    "agent_id", "cohort", "gender", "edu_level", "parent_pressure",
+    "age", "marital_status", "partner_id", "n_children", "income_real",
+    "theta_norm", "theta_pension", "child_cost_ratio"
+]
+init_pool[agent_cols].to_csv("PSFD_Agent_Init_Pool.csv", index=False, encoding="utf-8-sig")
+
+# 7. 產出「世代 × 性別校準基準表」供 ABM 驗證趨勢
+cohort_summary = df.groupby(["cohort", "gender"]).agg(
+    sample_n=("agent_id", "nunique"),
+    mean_theta_norm=("theta_norm", "mean"),
+    sd_theta_norm=("theta_norm", "std"),
+    mean_theta_pension=("theta_pension", "mean"),
+    mean_child_cost=("child_cost_ratio", "mean"),
+    mean_parent_press=("parent_pressure", "mean"),
+    never_married_rate=("marital_status", lambda s: (s == 0).mean()),
+    mean_children=("n_children", "mean")
+).reset_index()
+
+cohort_summary.to_csv("PSFD_Cohort_Parameters.csv", index=False, encoding="utf-8-sig")
+print("萃取完成！已成功產出 PSFD_Agent_Init_Pool.csv 與 PSFD_Cohort_Parameters.csv")</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: Interactive Preview -->
+  <section id="tab-preview" class="tab-panel">
+    <div class="card">
+      <h2>互動式預覽：不同世代個人代理人在 Python ABM 中的資料結構</h2>
+      <p>切換下方的出生世代與參數，檢視萃取出來的單一筆 <code>Individual Agent</code> 資料物件如何同時驅動「同儕風向」與「文明規則交換」決策：</p>
+      
+      <div class="sim-grid">
+        <div class="control-group">
+          <label for="simCohort">選擇出生世代（Cohort）</label>
+          <select id="simCohort" onchange="renderAgentPreview()">
+            <option value="1960s">1960s 世代（集體家庭範式期）</option>
+            <option value="1970s">1970s 世代（過渡轉折期）</option>
+            <option value="1980s" selected>1980s 世代（個人主義與雙薪擠壓期）</option>
+            <option value="1990s">1990s 世代（階級焦慮與高育兒門檻期）</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="simGender">選擇性別（Gender）</label>
+          <select id="simGender" onchange="renderAgentPreview()">
+            <option value="0" selected>女性 (gender = 0)</option>
+            <option value="1">男性 (gender = 1)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="simStatus">目前婚姻狀態（Marital Status）</label>
+          <select id="simStatus" onchange="renderAgentPreview()">
+            <option value="0" selected>0 = 單身 (partner_id: null)</option>
+            <option value="1">1 = 同居 (partner_id 已連結)</option>
+            <option value="2">2 = 已婚 (partner_id 已連結)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="agentNarrative" class="callout"></div>
+      <div id="agentJson" class="json-preview"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  淡江大學經濟學系 池秉聰教授研究室 ｜ 國科會少子女化 ABM 與人口數位雙生計畫內部工具指引
+</footer>
+
+<script>
+  // Tab Switching
+  function switchTab(evt, tabId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  // Progress Checklist with LocalStorage
+  const checks = document.querySelectorAll('.step-check');
+  function loadProgress() {
+    const saved = JSON.parse(localStorage.getItem('psfd_sop_checks') || '[]');
+    checks.forEach((cb, idx) => { cb.checked = !!saved[idx]; });
+    updateProgress(false);
+  }
+  function updateProgress(save = true) {
+    const state = Array.from(checks).map(c => c.checked);
+    const done = state.filter(Boolean).length;
+    const total = checks.length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progressLabel').textContent = `執行進度：${done} / ${total} 步驟完成 (${pct}%)`;
+    document.getElementById('progressFill').style.width = pct + '%';
+    if (save) localStorage.setItem('psfd_sop_checks', JSON.stringify(state));
+  }
+  function resetProgress() {
+    checks.forEach(c => c.checked = false);
+    updateProgress();
+  }
+
+  // Copy Code
+  function copyCode(elId, btn) {
+    const text = document.getElementById(elId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '已複製！';
+      setTimeout(() => btn.textContent = orig, 1800);
+    });
+  }
+
+  // Interactive Agent Preview
+  const cohortPresets = {
+    "1960s": { edu: 1, press: 0.82, income: 3.8, norm: 0.85, pension: 0.31, cost: 0.24, desc: "【1960s 典型特徵】傳統家庭規範極強（theta_norm=0.85），養兒防老預期仍高（theta_pension 僅 0.31），育兒教育支出門檻低，偏離結婚規範的社會成本極高。" },
+    "1970s": { edu: 2, press: 0.61, income: 4.5, norm: 0.66, pension: 0.58, cost: 0.43, desc: "【1970s 典型特徵】勞退新制與健保普及使養老制度依賴度大幅上升（0.58），高等教育擴張開始推升育兒期望門檻，晚婚現象浮現。" },
+    "1980s": { edu: 2, press: 0.38, income: 4.9, norm: 0.45, pension: 0.79, cost: 0.68, desc: "【1980s 典型特徵】同儕單身與頂客族比例攀升，傳統婚姻必要性大幅弱化（0.45）；同時精緻育兒成本（0.68）與高養老制度依賴（0.79）形成雙重擠壓。" },
+    "1990s": { edu: 3, press: 0.19, income: 4.7, norm: 0.28, pension: 0.91, cost: 0.84, desc: "【1990s 典型特徵】完全進入個人主義與高風險防衛階段：養老幾乎完全依賴制度與儲蓄（0.91），合規育兒門檻極高（0.84），個體在社交網絡中高度傾向不婚或頂客。" }
+  };
+
+  function renderAgentPreview() {
+    const c = document.getElementById('simCohort').value;
+    const g = parseInt(document.getElementById('simGender').value, 10);
+    const s = parseInt(document.getElementById('simStatus').value, 10);
+    const p = cohortPresets[c];
+
+    const partnerId = s === 0 ? null : (g === 0 ? "RCI_88412" : "RCI_88419");
+    const nChildren = s === 2 && (c === "1960s" || c === "1970s") ? 2 : (s === 2 ? 1 : 0);
+    const adjIncome = +(p.income + (g === 1 ? 0.5 : 0)).toFixed(1);
+
+    const agentObj = {
+      agent_id: g === 0 ? "RCI_88419" : "RCI_88412",
+      cohort: c,
+      gender: g,
+      edu_level: p.edu,
+      parent_pressure: p.press,
+      age: 28,
+      marital_status: s,
+      partner_id: partnerId,
+      n_children: nChildren,
+      income_real: adjIncome,
+      theta_norm: p.norm,
+      theta_pension: p.pension,
+      child_cost_ratio: p.cost
+    };
+
+    document.getElementById('agentNarrative').innerHTML = p.desc + (s !== 0 ? "<br><strong>指針連結啟動：</strong>模擬器將透過 <code>partner_id</code> 讀取配偶所得與信念，進行雙薪家戶育兒成本試算。" : "<br><strong>單身網絡模式：</strong>代理人目前僅受同儕社交網絡（Peer Network）風向影響，尚未啟動家戶育兒支出計算。");
+    document.getElementById('agentJson').textContent = JSON.stringify(agentObj, null, 2);
+  }
+
+  loadProgress();
+  renderAgentPreview();
+</script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博士論文深度審查與修訂指南｜經濟發展、精神疾病與就業之論文集</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --accent: #b45309;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    letter-spacing: 0.02em;
+  }
+  header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+  .meta-badges {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: #f1f5f9;
+  }
+
+  /* Tabs Navigation */
+  .tabs-wrapper {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.75rem 0 0;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 6px 6px 0 0;
+  }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 6px 6px 0 0;
+  }
+
+  /* Tab Content */
+  .tab-content {
+    display: none;
+    padding: 2rem 0 4rem;
+    animation: fadeIn 0.25s ease-in-out;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Tables */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .card h3 {
+    font-size: 1.08rem;
+    color: #0f172a;
+    margin-top: 1.25rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  tr:nth-child(even) td {
+    background-color: #fafaf9;
+  }
+  .loc-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #1e40af;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .sev-high {
+    display: inline-block;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #fecaca;
+  }
+  .sev-med {
+    display: inline-block;
+    background: #fffbeb;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #fde68a;
+  }
+  .diff-before {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger);
+    padding: 0.75rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 0.5rem;
+  }
+  .diff-after {
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+    padding: 0.75rem 1rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .diff-label {
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .diff-before .diff-label { color: var(--danger); }
+  .diff-after .diff-label { color: var(--success); }
+
+  .apa-list {
+    padding-left: 2rem;
+    text-indent: -2rem;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+  .q-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--secondary);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+  .q-title {
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 0.4rem;
+  }
+  .note-banner {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>博士論文審查與實質貢獻提升修訂指南</h1>
+    <p>對象論文：《經濟發展、精神疾病與就業之論文集》（張士軒 撰／指導教授：胡登淵 博士）</p>
+    <div class="meta-badges">
+      <span class="badge">全書共 144 頁（PDF 實體頁碼）</span>
+      <span class="badge">頁碼標示格式：PDF 頁碼（論文內文頁碼）, 行數</span>
+      <span class="badge">含勘誤表、前後修訂對照、貢獻度升級方案、口試題庫與 APA 文獻</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <div class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="openTab(event, 'tab-errata')">1. 勘誤與計量瑕疵表</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-diff')">2. 核心論述前後修改對照</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-constructive')">3. 實質建設性建議（貢獻度升級）</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-questions')">4. 口試質詢提問參考</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-apa')">5. 新增引用文獻（APA 格式）</button>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <div class="note-banner" style="margin-top: 1.5rem;">
+    <strong>頁碼與行數定位說明：</strong>本指南所標示之 <code>P.XX (內文 p.YY), L.ZZ</code>，其中 <code>P.XX</code> 為 PDF 檔案之實體頁碼（1–144 頁），括號內為論文頁面頂端所印之羅馬數字或阿拉伯數字頁碼，<code>L.ZZ</code> 為該頁由上而下計算之非空白文字行數（含頁碼與表格欄位折行）。
+  </div>
+
+  <!-- TAB 1: 勘誤表 -->
+  <section id="tab-errata" class="tab-content active">
+    <div class="card">
+      <h2>一、 編輯排版、草稿痕跡與統計數據勘誤表</h2>
+      <p>以下列出論文中必須在定稿前修正之低級筆誤、未刪除的修改備忘語句，以及統計檢定名詞誤用。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 17%;">精確位置</th>
+            <th style="width: 12%;">嚴重度</th>
+            <th style="width: 33%;">原文錯誤／瑕疵內容</th>
+            <th style="width: 38%;">問題診斷與修正方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="loc-tag">P.11 (p.viii), L.5–6</span></td>
+            <td><span class="sev-med">目錄編號重複</span></td>
+            <td>圖目錄同時出現兩個「圖 2.3」：<br>L.5：<code>圖2.3 憂鬱症之橫斷面半母數估計...</code><br>L.6：<code>圖 2.3 憂鬱症之追蹤資料半母數固定效果估計</code></td>
+            <td>L.6 應更正為 <strong>「圖 2.4」</strong>，以與內文 P.33 (p.19), L.28 及 P.56 (p.42) 之圖號一致。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.14 (p.xi), L.2–6</span></td>
+            <td><span class="sev-med">表目錄錯亂</span></td>
+            <td>L.2 與 L.4 皆編號為 <code>表 3.A4</code>，且 L.6 混入第二章之 <code>表 3.10 躁鬱症主要估計結果</code>（實為表 2.5 或附表）。</td>
+            <td>重新編排第三章附錄表格序號（區分為 <code>表 3.A4</code> 與 <code>表 3.A5</code>），並將第二章表格移回正確章節目錄。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.31 (p.17), L.7–8</span></td>
+            <td><span class="sev-high">草稿備忘殘留</span></td>
+            <td>「<code>因此，正式論文應使各模型的估計樣本數及相關敘述統計保持一致。</code>」</td>
+            <td>明顯為指導教授或作者自己的修改備忘錄（TODO note）。<strong>應在統一估計樣本後整句刪除</strong>，改為陳述實際使用的共同樣本數。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.37 (p.23), L.23</span></td>
+            <td><span class="sev-med">草稿語氣殘留</span></td>
+            <td>「<code>更正後的焦慮症圖形顯示，1991 年、2001 年及 2011 年大致呈下降趨勢...</code>」</td>
+            <td>「更正後的」屬於修訂過程中的內部溝通語氣，正式論文應直接寫為「<strong>圖 2.5 之焦慮症估計曲線顯示...</strong>」。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.55–66 (p.41–52),<br>各圖註最後一行</span></td>
+            <td><span class="sev-high">程式輸出備忘</span></td>
+            <td>圖 2.2、2.6、2.8、2.10 等 12 張圖註皆殘留：「<code>該圖為提供的 xtsemipar 導出檔。</code>」</td>
+            <td>屬於軟體操作筆記，<strong>應全數刪除</strong>，僅保留「資料來源：作者使用 Stata <code>xtsemipar</code> 指令估計繪製。」</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.77 (p.63), L.29</span></td>
+            <td><span class="sev-med">文句複製貼上錯誤</span></td>
+            <td>「<code>無論男性或女性，過去一年內罹患多元機率模型（MNP），均與目前從事私部門就業...</code>」</td>
+            <td>誤將「精神疾病」覆蓋為「多元機率模型（MNP）」。應更正為「<strong>過去一年內罹患精神疾病</strong>」。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.79 (p.65), L.18<br>P.81 (p.67), L.5<br>P.88 (p.74), L.35</span></td>
+            <td><span class="sev-high">計量檢定誤用</span></td>
+            <td>僅使用單一工具變數（區域精神疾病盛行率），卻宣稱進行「<code>過度識別檢定（Overidentification test）</code>」。</td>
+            <td>1 個內生變數配 1 個 IV 屬於「恰當識別（Just-identified）」，數學上無法執行過度識別檢定。應正名為「<strong>工具變數排除性輔助檢定（或簡化式檢定）</strong>」。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.128 (p.114), L.113</span></td>
+            <td><span class="sev-high">表格數值錯誤</span></td>
+            <td>表 4.3「區域休閒時間可利用性指標」在全體樣本全職就業欄之標準誤印為 <code>(0)</code>。</td>
+            <td>標準誤不可能為精確的 0（通常為四位小數如 <code>0.0004</code> 被進位或格式截斷），須回 Stata 原始輸出核對並補齊小數位數。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.113 (p.99), L.29<br>vs.<br>P.129 (p.115), L.230</span></td>
+            <td><span class="sev-high">正負號嚴重矛盾</span></td>
+            <td>P.113 內文寫男性精神疾病對部分工時之邊際效果為 <code>+34.39%</code>（高出 34.39%），但 P.129 表 4.4 卻印成負號 <code>-0.3439**</code>。</td>
+            <td>依據表 4.4 係數為正（<code>1.48***</code>），邊際效果應為正值。請將 P.129, L.230 修正為 <strong><code>0.3439**</code></strong>（並確認 P.4, L.5 與 P.6, L.38 摘要一致）。</td>
+          </tr>
+          <tr>
+            <td><span class="loc-tag">P.130 (p.116), L.4</span></td>
+            <td><span class="sev-med">錯別字</span></td>
+            <td>表 4.5 欄位標題將「排除性」誤植為「<code>排出姓</code>」。</td>
+            <td>更正為「<strong>排除性（Exclusion）</strong>」。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: 前後修改對照 -->
+  <section id="tab-diff" class="tab-content">
+    <div class="card">
+      <h2>二、 核心論述與計量解釋「前後修改對照表」</h2>
+      <p>針對論文中最容易在口試時遭到致命攻擊的 6 個核心段落，提供具體的改寫示範，將脆弱的因果宣稱轉化為嚴謹的學術論述。</p>
+
+      <h3>對照 1：第三篇（第 4 章）核心應變數定義——解決「測量偏誤」硬傷</h3>
+      <p><span class="loc-tag">P.100 (p.86), L.22–24</span> &amp; <span class="loc-tag">P.101 (p.87), L.2–4</span></p>
+      <div class="diff-before">
+        <span class="diff-label">修改前（原文存在嚴重概念錯置）</span>
+        「根據臺灣當時的最低工資相關規定，2005 年全職工作的每月最低工資約為新臺幣 15,000 元……若受訪者過去一年的平均每月所得大於或等於新臺幣 15,000 元，則將其定義為<strong>全職就業</strong>；若平均每月所得低於新臺幣 15,000 元，則將其定義為<strong>部分工時就業</strong>。」
+      </div>
+      <div class="diff-after">
+        <span class="diff-label">修改後（正名為薪資門檻就業型態，將弱點轉化為「就業貧窮」洞見）</span>
+        「由於 2005 年 NHIS 未調查每週實際工作時數，本研究參照當時法定基本工資門檻（月薪新臺幣 15,000 元），將就業狀態進一步區分為<strong>『標準薪資就業（月所得 ≥ 15,000 元）』</strong>與<strong>『低薪邊緣就業（月所得 &lt; 15,000 元，含部分工時及低於基本工資之非典型就業）』</strong>。此一區分不僅反映工時縮減，更能捕捉精神疾病患者在勞動市場中落入<strong>『在職貧窮（In-work Poverty）』</strong>的結構性劣勢。」
+      </div>
+
+      <h3>對照 2：第二篇（第 3 章）外生與內生模型之主次定位——解決「檢定結果與結論矛盾」</h3>
+      <p><span class="loc-tag">P.79 (p.65), L.19–23</span> &amp; <span class="loc-tag">P.80 (p.66), L.22–24</span></p>
+      <div class="diff-before">
+        <span class="diff-label">修改前（過度依賴弱工具變數放大的誇張數值）</span>
+        「增廣殘差檢定的結果顯示……男性與女性樣本均未發現具有統計顯著性的內生性問題。……兩者的主要差異在於，內生性模型所估計的精神疾病對就業之不利影響程度（男性私部門降低 <strong>65.21%</strong>），明顯大於外生性模型的估計結果（降低 <strong>27.74%</strong>）。」
+      </div>
+      <div class="diff-after">
+        <span class="diff-label">修改後（依循計量檢定原則，以外生模型為基準、內生模型為敏感度上限）</span>
+        「由於控制函數法之增廣殘差檢定顯示，在現行工具變數設定下無法拒絕精神疾病為外生變數之虛無假設（殘差項 <em>p</em> &gt; 0.05），依計量估計效率原則，本研究以<strong>外生 MNP 模型之估計結果（男性私部門就業機率顯著降低 27.74%，女性降低 21.38%）作為基準實證發現</strong>。附錄之內生 MNP 模型則作為考量潜在反向因果與遺漏變數偏誤之敏感度測試，其估計結果雖因區域層級工具變數變異較小而呈現較大幅度之負向邊際效果，但跨部門與性別之不對稱方向與基準模型完全一致。」
+      </div>
+
+      <h3>對照 3：第三篇（第 4 章）控制變數命名——修正「區域休閒時間可利用性」的循環定義</h3>
+      <p><span class="loc-tag">P.101 (p.87), L.14–20</span> &amp; <span class="loc-tag">P.128 (p.114), L.110</span></p>
+      <div class="diff-before">
+        <span class="diff-label">修改前（勞動經濟學定義不精確）</span>
+        「本研究進一步納入一項以臺灣 23 個縣市為基礎所建構的地區層級<strong>休閒時間可利用性指標</strong>……計算方式為各地區未就業人口占該地區就業與未就業總人口的比例……近似衡量各地區人口中非工作時間的相對可利用程度。」
+      </div>
+      <div class="diff-after">
+        <span class="diff-label">修改後（正名為區域非就業率，控制地方勞動需求疲軟度）</span>
+        「為控制各縣市總體勞動市場需求與產業結構差異，本研究納入縣市層級之<strong>『區域非就業人口比率（Regional Non-employment Rate）』</strong>（定義為各縣市未就業人口占 15 歲以上民間人口之比例），藉此捕捉地方勞動市場的閒置產能與整體就業機會的稀缺程度。」
+      </div>
+
+      <h3>對照 4：第二、三篇資料年代限制——將「2005 年舊資料」轉化為「修法前歷史基準」</h3>
+      <p><span class="loc-tag">P.68 (p.54), L.25–30</span> &amp; <span class="loc-tag">P.100 (p.86), L.2–3</span></p>
+      <div class="diff-before">
+        <span class="diff-label">修改前（消極以行政申請困難為藉口）</span>
+        「由於後續年度的調查資料受到更嚴格的資料使用限制（註10：自 2009 年起須經衛福部及 IRB 審查），因此，2005 年 NHIS 成為本研究最適合採用的資料來源。」
+      </div>
+      <div class="diff-after">
+        <span class="diff-label">修改後（賦予明確的制度經濟學歷史座標）</span>
+        「2005 年 NHIS 調查時點正值臺灣 1997 年《身心障礙者保護法》施行成熟期，且位於 <strong>2007 年大幅修訂《身心障礙者權益保障法》（2009 年實施新制，將公部門定額進用提高至 3% 並下修門檻）的前夕</strong>。因此，本研究利用 2005 年具備臨床醫師診斷資訊之全國代表性樣本，建立臺灣重大身障就業修法前夕的<strong>『制度基準線（Pre-reform Structural Benchmark）』</strong>，揭示當時公私部門進用門檻落差所造成的結構性就業鴻溝。」
+      </div>
+
+      <h3>對照 5：第一篇（第 2 章）GBD 資料性質與循環估計風險揭露</h3>
+      <p><span class="loc-tag">P.42 (p.28), L.27–31</span></p>
+      <div class="diff-before">
+        <span class="diff-label">修改前（僅輕描淡寫提及模型估計）</span>
+        「GBD 盛行率為經模型估計的年齡標準化指標，可能受到不同國家的原始資料來源、病例辨識方式及估計不確定性影響，並非單純的臨床診斷個案計數。」
+      </div>
+      <div class="diff-after">
+        <span class="diff-label">修改後（展現對資料生成過程 DGP 的深刻計量自覺）</span>
+        「需特別指出的是，GBD 盛行率係透過貝氏統合迴歸工具（DisMod-MR）整合各國調查與共變數推估而得，其推估過程已納入人均 GDP 等總體社會經濟預測因子。因此，本章採用動態 GMM 與半母數固定效果模型所估計之結果，應嚴謹詮釋為<strong>『跨國宏觀經濟發展軌跡與健康負擔推估指標之間的長期結構關聯』</strong>，而非純粹由初級臨床普查所驗證的因果關係。」
+      </div>
+
+      <h3>對照 6：第一篇（第 2 章）Dynamic GMM 動態持續性超過 1 之詮釋修正</h3>
+      <p><span class="loc-tag">P.33 (p.19), L.1–4</span> &amp; <span class="loc-tag">P.37 (p.23), L.2–4</span></p>
+      <div class="diff-before">
+        <span class="diff-label">修改前（僅在內文簡短帶過，卻仍在摘要與結論引用該模型之倒 U 型結果）</span>
+        「和分別約為 1.195（對數）及 1.155（原始值），已超過 1，故不能直接認定動態系統穩定或推導一般意義下的長期乘數。」
+      </div>
+      <div class="diff-after">
+        <span class="diff-label">修改後（正面處理非平穩性並補充多年平均穩健性設定）</span>
+        「由於年度精神疾病盛行率具有極高的序列平滑性，年度資料之 System GMM 落後項係數加總達 1.195（對數）與 1.155（原始值），顯示年度動態系統處於非平穩（Non-stationary / Explosive）邊界，無法推導收斂之長期乘數。為克服年度序列之過度持續性，本章進一步建構<strong>『非重疊三年平均（3-year non-overlapping averages）』</strong>面板資料重新估計，確認在消除短期平滑噪音後之動態收斂特性。」
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 實質建設性建議 -->
+  <section id="tab-constructive" class="tab-content">
+    <div class="card">
+      <h2>三、 提升論文實質學術與政策貢獻的五大改造方案</h2>
+      <p>為解決目前「計量方法繁複，但實質經濟洞見不足」的問題，建議依以下五個方向進行結構性升級：</p>
+
+      <h3>1. 建立貫穿全書的理論整合框架（解決三篇論文斷裂感）</h3>
+      <ul>
+        <li><strong>修改位置：</strong><span class="loc-tag">P.15–17 (p.1–3), 第一章緒論</span> 與 <span class="loc-tag">P.132–133 (p.118–119), 第五章結論</span></li>
+        <li><strong>具體做法：</strong>以 <strong>Grossman (1972) 健康資本需求模型</strong> 為理論核心，繪製一張「宏觀—微觀雙層傳導路徑圖」：
+          <br>① <em>總體層次（第 2 章）</em>：經濟成長帶來所得提升（正面健康投資）與現代化職場壓力（負面健康折舊）的雙重拉鋸，導致跨國精神疾病盛行率呈現高度異質性；
+          <br>② <em>微觀部門層次（第 3 章）</em>：當個體心理健康資本受損時，面臨市場競爭壓力的私部門會產生統計性歧視與篩選，而公部門的定額進用制度則提供制度性緩衝；
+          <br>③ <em>微觀集約邊際層次（第 4 章）</em>：即便患者未被完全逐出勞動市場，健康折舊仍迫使其從「標準薪資工作」退守至「低薪邊緣就業」，形成隱性的就業貧窮陷阱。
+        </li>
+      </ul>
+
+      <h3>2. 在第二章補做「制度與醫療資源調節效應（Interaction Effects）」</h3>
+      <ul>
+        <li><strong>修改位置：</strong><span class="loc-tag">P.23 (p.9), L.24–27</span> 與 <span class="loc-tag">P.38–41 (p.24–27), 2.4.3 敏感性分析</span></li>
+        <li><strong>具體做法：</strong>作者在 P.23 已抓取「經常性醫療支出占 GDP 比例」與「每千人醫師數」，但僅將其當作控制變數進行敏感性分析。建議新增一組<strong>「人均 GDP × 醫療財務支出比例」交乘項模型</strong>。</li>
+        <li><strong>預期貢獻：</strong>可實證檢驗「經濟成長本身不會自動降低精神疾病，<strong>唯有當經濟成果轉化為實質的公共醫療資源投入時</strong>，心理健康負擔才會顯著改善」。這將使第一篇從「沒有一致結論的探索性研究」，昇華為具有明確政策槓桿的發展經濟學論文。</li>
+      </ul>
+
+      <h3>3. 在第三、四章新增「醫療介入與教育程度之機制檢驗（Mechanism Analysis）」</h3>
+      <ul>
+        <li><strong>修改位置：</strong><span class="loc-tag">P.79 (p.65), 第三章異質性分析</span> 與 <span class="loc-tag">P.116–117 (p.102–103), 第四章穩健性檢驗</span></li>
+        <li><strong>具體做法：</strong>2005 年 NHIS 問卷中同時記錄了受訪者「是否實際接受精神科門診/藥物治療」以及「教育程度」。建議利用現有資料跑兩組分組迴歸（Subgroup Regressions）：
+          <br>① 比較<strong>「有規律就醫治療」vs.「未接受治療」</strong>的精神疾病患者，在私部門就業與低薪陷阱上的懲罰幅度差異；
+          <br>② 比較<strong>「大學以上高學歷」vs.「高中職以下低學歷」</strong>患者的就業衝擊差異（檢驗高人力資本或白領工作是否具備較高的職務調整彈性）。
+        </li>
+        <li><strong>預期貢獻：</strong>直接回答口試委員最愛問的「Why &amp; How」，並為第 3 章結論（<span class="loc-tag">P.80 (p.66), L.10–13</span>）所提之「強化醫療可近性可改善長期就業能力」提供直接的微觀計量證據。</li>
+      </ul>
+
+      <h3>4. 補做「排除壞控制（Bad Controls）之敏感度測試」與「Lind-Mehlum 倒 U 檢定」</h3>
+      <ul>
+        <li><strong>修改位置：</strong><span class="loc-tag">P.34 (p.20), L.6–17</span>（第 2 章）與 <span class="loc-tag">P.74 (p.60), L.22</span>、<span class="loc-tag">P.101 (p.87), L.11–13</span>（第 3、4 章）</li>
+        <li><strong>具體做法：</strong>
+          <br>① 在第 2 章補做 <strong>Lind &amp; Mehlum (2010) 正式極值點檢定</strong>，證明當轉折點（如 <code>ln GDP = 6.166</code>）貼近樣本低端時，並非真正的倒 U 型曲線；
+          <br>② 在第 3、4 章附錄補報一組<strong>「排除婚姻狀況與撫養小孩變數」</strong>的精簡迴歸，說明婚姻與生育本身會受精神疾病影響（屬於結果變數 / Bad Controls, Angrist &amp; Pischke, 2009），藉此估計精神疾病對就業的「總效果（Total Effect）」。
+        </li>
+      </ul>
+
+      <h3>5. 精簡並刪除不具理論正當性的脆弱穩健性檢驗</h3>
+      <ul>
+        <li><strong>修改位置：</strong><span class="loc-tag">P.102 (p.88), L.8–12</span>、<span class="loc-tag">P.117 (p.103), L.20–24</span> 與 <span class="loc-tag">P.130 (p.116), L.20–32</span></li>
+        <li><strong>具體做法：</strong>刪除「區域飼養寵物盛行率」與「區域宗教信仰比例」作為額外工具變數的測試。在僅有 23 個縣市群聚單位的資料中，這兩個變數高度反映城鄉農業結構，反而會成為口試委員攻擊工具變數外生性的標靶；刪除後可使論文防線更加緊密。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 4: 口試提問參考 -->
+  <section id="tab-questions" class="tab-content">
+    <div class="card">
+      <h2>四、 口試委員質詢提問參考與答辯攻防重點</h2>
+      <p>以下題庫依章節與方法論分類，皆附有對應之論文頁碼與行數，供口試委員提問或作者進行模擬答辯演練。</p>
+
+      <div class="q-box">
+        <div class="q-title">Q1（第 2 章｜資料生成過程 DGP 循環論證）：<span class="loc-tag">P.23 (p.9), L.21–23</span> &amp; <span class="loc-tag">P.42 (p.28), L.27–29</span></div>
+        <p><strong>提問內容：</strong>「第 2 章使用的 GBD 精神疾病盛行率並非各國臨床普查數據，而是 IHME 團隊利用 DisMod-MR 模型，<strong>本身就已經放入『人均 GDP』作為預測變數</strong>所推估出來的數值。你用 WDI 的人均 GDP 去迴歸一個『由人均 GDP 預測出來的指標』，這在計量上屬於『用模型擬合另一個模型（Model-on-Model）』。請問你如何說服我們，你估計出來的曲線不是 GBD 內部公式的機械式反映？」</p>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">Q2（第 2 章｜Dynamic GMM 非平穩爆炸性根）：<span class="loc-tag">P.33 (p.19), L.2</span> &amp; <span class="loc-tag">P.46 (p.32), L.10–18</span></div>
+        <p><strong>提問內容：</strong>「請看表 2.2 的 System GMM 結果，整體精神疾病的落後一期與落後二期係數加總高達 <strong>1.195（對數）</strong> 與 <strong>1.155（原始值）</strong>，表 2.5 躁鬱症也達到 <strong>1.0003</strong>。在動態面板模型中，自迴歸係數總和 ≥ 1 代表系統具有單位根甚至『爆炸性（Explosive）』，不滿足均值平穩性假設。在系統不收斂的情況下，System GMM 的動差條件已經失效，請問該如何補救？」</p>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">Q3（第 3 章｜工具變數排除限制與群組平均陷阱）：<span class="loc-tag">P.79 (p.65), L.15–17</span> &amp; <span class="loc-tag">P.103 (p.89), L.11–13</span></div>
+        <p><strong>提問內容：</strong>「你使用『23 縣市的精神疾病盛行率』作為個人罹患精神疾病的工具變數。但一個縣市的精神疾病盛行率高，往往反映該地區<strong>失業率高、產業衰退、低薪資或醫療資源匱乏</strong>——這些區域總體特徵本身就會<strong>直接影響</strong>個人在公私部門的就業機會。這明顯違反工具變數的『排除限制（Exclusion Restriction）』，你如何辯護這個工具變數的外生性？」</p>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">Q4（第 3 章｜統計檢定與結論自相矛盾、過度識別檢定誤用）：<span class="loc-tag">P.79 (p.65), L.18–23</span> &amp; <span class="loc-tag">P.88 (p.74), L.27–35</span></div>
+        <p><strong>提問內容：</strong>「你在 3.3.3 節明確寫道：增廣殘差檢定顯示『男、女性樣本均無統計顯著的內生性問題』。既然統計檢定告訴你精神疾病可以視為外生變數，為什麼你不用更有效率的外生 MNP 模型（-27.74%）作為主要結論，反而要去採信一個殘差不顯著、但邊際效果暴增兩倍以上（-65.21%）的內生模型？此外，你在表 3.A1 只有 1 個工具變數，『過度識別檢定』究竟是如何執行的？」</p>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">Q5（第 4 章｜核心應變數「全職/兼職」之嚴重測量偏誤）：<span class="loc-tag">P.100 (p.86), L.22–24</span> &amp; <span class="loc-tag">P.113 (p.99), L.28–30</span></div>
+        <p><strong>提問內容：</strong>「第 4 章因為 2005 年 NHIS 沒有工時資料，直接用『月薪是否滿 15,000 元』來切分全職與部分工時工作。但精神疾病患者在職場上最常遭遇的困境，往往是<strong>做著全職的工時（如清潔、保全、庇護工場），卻只領低於基本工資的薪水</strong>。在你的定義下，這些人全被歸類為『部分工時』。你怎麼確定男性精神疾病患者增加 34.39% 的機率是『工時減少（兼職）』，而不是『落入低薪全職陷阱』？」</p>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">Q6（第 3、4 章｜資料時代性與政策外推性）：<span class="loc-tag">P.5 (p.iv), L.9</span> &amp; <span class="loc-tag">P.100 (p.86), L.2–3, 25–27</span></div>
+        <p><strong>提問內容：</strong>「本論文預計於 2027 年畢業，但第二、三篇使用的卻是 <strong>2005 年（距今超過 20 年）</strong> 的調查資料。臺灣在 2007 年大幅修訂了《身心障礙者權益保障法》（2009 年實施新制），且過去二十年間精神醫療去污名化與勞動型態劇變。僅以『2009 年後申請資料需經衛福部與 IRB 審查』為由避用新資料，在博士論文層級如何說服審查委員其政策參考價值？」</p>
+      </div>
+
+      <div class="q-box">
+        <div class="q-title">Q7（全書架構｜三篇論文之理論連貫性）：<span class="loc-tag">P.2–4 (p.i–iii)</span> &amp; <span class="loc-tag">P.132 (p.118)</span></div>
+        <p><strong>提問內容：</strong>「第一篇論文探討全球 161 國的總體發展，結論是『經濟發展與精神疾病沒有一致的倒 U 型關係』；第二、三篇則跳到 2005 年臺灣的微觀就業選擇。如果第一篇的結論是否定的，它如何為第二、三篇提供理論基礎？這三篇論文究竟是如何構成一個有機整體，而不是三篇獨立實證習作的拼湊？」</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 新增引用文獻 APA -->
+  <section id="tab-apa" class="tab-content">
+    <div class="card">
+      <h2>五、 本次審查與修改建議新增引用之學術文獻（APA 第七版格式）</h2>
+      <p>以下文獻為本次審查評論及修改建議中所援引、且<strong>尚未收錄於原論文參考文獻（P.134–144 / 內文 p.120–130）</strong>之重要計量經濟學與健康經濟學經典文獻，已依 APA 第七版格式排序，可直接併入論文文末參考文獻清單：</p>
+
+      <div class="apa-list">
+        Angrist, J. D., &amp; Pischke, J.-S. (2009). <em>Mostly harmless econometrics: An empiricist’s companion</em>. Princeton University Press. https://doi.org/10.1515/9781400829828
+      </div>
+
+      <div class="apa-list">
+        Grossman, M. (1972). On the concept of health capital and the demand for health. <em>Journal of Political Economy</em>, 80(2), 223–255. https://doi.org/10.1086/259880
+      </div>
+
+      <div class="apa-list">
+        Lind, J. T., &amp; Mehlum, H. (2010). With or without U? The appropriate test for a U-shaped relationship. <em>Oxford Bulletin of Economics and Statistics</em>, 72(1), 109–118. https://doi.org/10.1111/j.1468-0084.2009.00569.x
+      </div>
+
+      <div class="apa-list">
+        Manski, C. F. (1993). Identification of endogenous social effects: The reflection problem. <em>The Review of Economic Studies</em>, 60(3), 531–542. https://doi.org/10.2307/2298123
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function openTab(evt, tabId) {
+  const contents = document.getElementsByClassName("tab-content");
+  for (let i = 0; i < contents.length; i++) {
+    contents[i].classList.remove("active");
+  }
+  const buttons = document.getElementsByClassName("tab-btn");
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  document.getElementById(tabId).classList.add("active");
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

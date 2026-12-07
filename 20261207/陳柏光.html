@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳柏光 論文研究討論與專案會報 (2026/12/07 當週)</title>
+    <style>
+        :root {
+            --primary-color: #0f766e;
+            --secondary-color: #14b8a6;
+            --accent-color: #0284c7;
+            --warning-color: #d97706;
+            --purple-color: #7c3aed;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .formula-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--accent-color);
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-family: "Georgia", "Cambria", "Courier New", serif;
+            font-size: 16px;
+            font-style: italic;
+            color: #0f172a;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .highlight-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .warning-box {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--warning-color);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--accent-color);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .extend-box {
+            background-color: #f5f3ff;
+            border-left: 4px solid var(--purple-color);
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #ccfbf1;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+
+        .badge-ext {
+            display: inline-block;
+            background-color: #ede9fe;
+            color: var(--purple-color);
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="../index.html" class="btn-back">⬅ 回學術研討總目錄 (index.html)</a>
+
+    <header>
+        <h1>陳柏光 研究討論與專案會報 (2026/12/07 當週)</h1>
+        <p>主題：1 月 vs. 7 月薪資時點對齊與 GDP 遞延效應、三組學門價值穩健性檢驗、以及研究轉向「人力運用調查」分齡追蹤策略</p>
+    </header>
+
+    <div class="grid">
+        <!-- 本週核心進度 1：1月與7月薪資成長率 vs. 經濟成長率 -->
+        <div class="card card-full">
+            <h2>📈 本週進度一：純學士實質工資成長率（1 月 vs. 7 月）與 GDP 關聯檢驗</h2>
+            <div class="highlight-box">
+                <strong>時間軸精準對齊後，1 月薪資成長率與年度 GDP 相關性高於 7 月：</strong><br>
+                柏光本週補齊畢業隔年 1 月與後年 1 月的純學士實質薪資數列，並與台灣經濟成長率（GDP）進行對照。結果發現：雖然兩者相關係數均未超過 0.5，但<strong>1 月實質薪資成長率與年度 GDP 的相關性明顯高於 7 月</strong>，主因在於年度 GDP 統計至 12 月 31 日，隔年 1 月薪資在時間點上更能直接對齊年度景氣表現。
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>觀察現象</th>
+                        <th>實證數據表現</th>
+                        <th>指導教授經濟學解讀</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>學士薪資成長率 &gt; GDP 成長率</strong></td>
+                        <td>幾乎各年度純學士實質薪資增幅皆高於總體經濟成長率。</td>
+                        <td><strong>人力資本篩選效應：</strong>樣本僅涵蓋全國學士（排除無大學學歷之基層技術工），屬於相對高階人力資本，薪資成長動能自然高於全體勞動平均與總體 GDP。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>景氣傳導的「遞延效應」<br>(Lag Effect)</strong></td>
+                        <td>當年 GDP 與當年薪資同步相關係數低於 0.5。</td>
+                        <td>企業通常在<strong>去年獲利成長確認後，才於隔年調薪</strong>；建議計量模型應檢驗「前一期經濟成長率（GDP<sub>t-1</sub>）」對當期起薪的遞延推升效果。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 本週核心進度 2：三組時點配對的學門市場總價值測試 -->
+        <div class="card card-full">
+            <h2>📊 本週進度二：三組時間配對敏感度測試與學門消長</h2>
+            <div class="info-box">
+                <strong>三組配對驗證（1 月最高 &gt; 兩月均薪 &gt; 7 月）與學門分化：</strong><br>
+                將年底就職人數分別乘以「1 月薪資」、「7 月薪資」及「1 與 7 月均薪」後，三條曲線趨勢一致，且因畢業後至隔年 1 月多出半年求職期、就業人數更充裕，<strong>1 月市場總價值穩居最高</strong>。在 11 大學門中，「安全服務、醫藥衛生、社會福利」等基礎社會需求學門穩步上升；而「餐旅、環境、理論知識型與部分製造相關學門」則呈現下降。
+            </div>
+        </div>
+
+        <!-- 重大研究策略轉折：引入「人力運用調查」與 Stanford 基準化方法 -->
+        <div class="card card-full">
+            <h2>🔄 重大研究策略轉折：導入主計總處《人力運用調查》與標準化指數法</h2>
+            <div class="warning-box">
+                <strong>突破大專畢業生資料庫更新滯後（僅至 112 年、尚未涵蓋 AI 衝擊期）的瓶頸：</strong><br>
+                受限於大專畢業生追蹤資料最新年份仍停留在 2023 年底，且日、韓、香港公開青年數據仍在比對中，指導教授與柏光確立<strong>引入台灣主計總處《人力運用調查》（Manpower Utilization Survey）</strong>（具完整年齡層與薪資、就業變數，且資料已更新至 2025 年），直接複現美國史丹佛大學（Stanford）最新研究架構：
+            </div>
+            <div class="formula-box">
+                標準化就業指數 (Index<sub>a,t</sub>) = ( 年齡層 a 在 t 期之就業人數 / 年齡層 a 在基準期 [2022年11月] 之就業人數 ) &times; 100
+            </div>
+            <ul>
+                <li><span class="badge">立即申請資料</span> 向學術研究資料庫（如 SRDA 或主計總處）申請 <strong>2000 年至最新年度（2025 年）之《人力運用調查》個體微觀資料</strong>（以碩士論文研究計畫名義申請即可順利核准）。</li>
+                <li><span class="badge">分齡結構對照</span> 參考美國勞工統計局（BLS / ADP）與 Stanford 研究圖表，將 2022 年 11 月（ChatGPT 發布時點）設為基期 100，比較「剛入職場年輕族群」與「資深高齡族群」在 2022 年底後的就業人數與薪資相對變化率。</li>
+            </ul>
+        </div>
+
+        <!-- 延伸研究與計量建議 -->
+        <div class="card card-full">
+            <h2>💡 指導延伸建議：提升實證嚴謹度與論文亮點設計</h2>
+            <div class="extend-box">
+                <strong>針對現有分析與《人力運用調查》新資料的四項具體深化建議：</strong>
+                <ol>
+                    <li>
+                        <span class="badge-ext">計量模型建議</span> <strong>加入「前一期經濟成長率（GDP<sub>t-1</sub>）」進行遞延迴歸檢驗：</strong><br>
+                        針對本週發現 GDP 與薪資同步相關性低於 0.5 的現象，建議計算「去年 GDP 成長率與今年 1 月／7 月實質薪資成長率」的交叉相關係數（Cross-correlation），實證驗證企業調薪的遞延反應機制。
+                    </li>
+                    <li>
+                        <span class="badge-ext">基準期設定建議</span> <strong>採用「季節調整」或「同月比較」消除畢業季波動：</strong><br>
+                        在以 2022 年 11 月為基期（=100）繪製《人力運用調查》分齡就業指數時，需注意台灣每年 6–8 月畢業季會帶來年輕族群就業人口的季節性跳升。建議對月度／年度序列進行<strong>同比（YoY）比較</strong>或平滑處理，避免季節性波動干擾 AI 轉折點的判讀。
+                    </li>
+                    <li>
+                        <span class="badge-ext">職業暴露度分類</span> <strong>善用《人力運用調查》中的「行業別（ISIC）」與「職業別（ISCO）」交叉分組：</strong><br>
+                        《人力運用調查》同時記錄受訪者的年齡、教育程度、職業代碼與每月主要工作收入。可直接對照國際文獻（如 Felten et al. 的 AIOE 職業 AI 暴露度指標），檢驗「高 AI 暴露職業 × 年輕年齡層（20–29 歲）」在 2023–2025 年是否出現類似美國的「年輕人就業銳減、資深者不受影響」結構斷裂。
+                    </li>
+                    <li>
+                        <span class="badge-ext">跨國比較策略</span> <strong>建立「台、日、韓、港」四地青年（20–29 歲）標準化就業指數對照圖：</strong><br>
+                        各國統計口徑不一，但只要統一以 <strong>2022 年 Q4（或 11 月）= 100</strong> 進行指數化標準處理，即可將台灣《人力運用調查》與日本總務省《勞動力調查》、韓國統計廳（KOSTAT）及香港統計處的青年就業趨勢放在同一張圖表中直觀比較，大幅提升論文國際視野。
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 近期工作待辦清單 -->
+        <div class="card card-full">
+            <h2>📋 近期工作待辦清單 (Action Items)</h2>
+            <ol>
+                <li>
+                    <strong>遞交《人力運用調查》（2000–2025 年）資料申請：</strong><br>
+                    本週內備妥碩士論文研究計畫摘要，申請 2000 年至最新年度之《人力運用調查》微觀資料，取得完整分齡、分職業之就業與薪資數據。
+                </li>
+                <li>
+                    <strong>以「2022 年 11 月 = 100」建構分齡就業與薪資標準化指數：</strong><br>
+                    資料核准後，依年齡層切分計算相對於 2022 年底的百分比變化指數，檢視生成式 AI 問世後台灣年輕勞動者的結構性轉折。
+                </li>
+                <li>
+                    <strong>整合日、韓、港公開統計並執行標準化指數對比：</strong><br>
+                    將已蒐集的日本、韓國、香港青年就業與薪資數據統一換算為 2022 年底基期指數，完成東亞四經濟體與美國 Stanford 研究的跨國對照初稿。
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 淡江大學 經濟學系 - 陳柏光 研究專案紀錄</p>
+    </footer>
+</div>
+
+</body>
+</html>

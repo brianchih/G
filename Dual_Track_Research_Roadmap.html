@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>研究推進雙軌藍圖：既有國科會計畫進度 × 2027 新提案構想</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --purple: #5b21b6;
+      --purple-light: #f5f3ff;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.72rem;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.1rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    /* Sticky Progress */
+    .progress-wrapper {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.75rem 0;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .progress-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 220px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #0d9488);
+      transition: width 0.3s ease;
+    }
+    .progress-text {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.35rem 0 1rem 0;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.52rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.45rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.18rem;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.1rem;
+    }
+    .track-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      background: #ffffff;
+    }
+    .track-a { border-top: 4px solid #2563eb; background: #f8fafc; }
+    .track-b { border-top: 4px solid #7c3aed; background: #faf5ff; }
+    .track-card h3 { margin: 0 0 0.5rem 0; font-size: 1.05rem; }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+    }
+    .callout.purple {
+      background: var(--purple-light);
+      border-left-color: var(--purple);
+    }
+    .callout.ok {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+    .callout.warn {
+      background: var(--warn-light);
+      border-left-color: var(--warn);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9rem 0;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.78rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+    .tag {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; }
+    .tag-teal { background: #ccfbf1; color: #115e59; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+
+    /* Interactive Proposal Builder / Selector */
+    .direction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .dir-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+    }
+    .dir-card:hover { border-color: #93c5fd; }
+    .dir-card.active {
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+    .dir-card h4 { margin: 0 0 0.35rem 0; font-size: 0.98rem; color: var(--purple); }
+    .dir-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    /* Action Item Checklist */
+    .action-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.8rem;
+      background: #fff;
+    }
+    .action-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+    .action-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    .step-num.purple { background: var(--purple); }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      padding: 0.28rem 0.65rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input { width: 15px; height: 15px; accent-color: var(--accent); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.83rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 95px;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>研究推進雙軌藍圖：既有國科會計畫進度 × 2027 新提案構想</h1>
+    <p>淡江大學經濟學系 池秉聰教授研究室 — 定期研究討論與計畫佈局整合工作板</p>
+    <div class="meta-bar">
+      <span class="badge">討論日期：2026-12-10</span>
+      <span class="badge">Track A：少子女化 ABM 與 PSFD 實證校準（執行中）</span>
+      <span class="badge">Track B：2027 年度新國科會／研究計畫提案（構思啟動）</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrapper">
+  <div class="container progress-flex">
+    <span class="progress-text" id="progressLabel">雙軌行動清單進度：0 / 8 項完成 (0%)</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <button class="btn-primary" onclick="resetProgress()" style="background:#64748b;">重設勾選</button>
+  </div>
+</div>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(event, 'tab-overview')">1. 雙軌研究總覽（承先啟後）</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-track-a')">2. Track A：既有 PSFD × ABM 進度與修補</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-track-b')">3. Track B：新提案四大延伸方向（互動探索）</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-synergy')">4. 資料與模型複用矩陣（一魚多吃）</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-actions')">5. 下週雙軌行動與討論筆記區</button>
+  </div>
+
+  <!-- TAB 1: Overview -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="card">
+      <h2>為什麼現在要同步規劃「既有進度（Track A）」與「新提案方向（Track B）」？</h2>
+      <p>每年 12 月底至隔年 1 月初是國科會專題研究計畫申請的關鍵窗口（2026 年底籌備 2027 年度計畫）。我們目前在 PSFD 與 ABM 上建立的「個體代理人萃取管線」與「多層次社會網絡模擬引擎」，不應該只服務單一題目，而應成為研究室未來兩年的<strong>核心基礎設施（Research Infrastructure）</strong>。</p>
+
+      <div class="grid-2">
+        <div class="track-card track-a">
+          <span class="tag tag-blue">Track A：既有主軸推進（2027 夏季研討會完稿）</span>
+          <h3 style="margin-top:0.5rem;">《少子女化之「社會風向」與「文明規則演化」》</h3>
+          <ul style="margin:0.5rem 0 0 0; padding-left:1.2rem; font-size:0.9rem;">
+            <li><strong>目前成果</strong>：已從 PSFD 萃取出 RI 主樣本（5,494 人）與 RCI 子代樣本（14,660 人）之 20–30 歲初始代理人池。</li>
+            <li><strong>本週發現</strong>：需解決「跨波次態度回填（目前有效率僅 5–6%）」、「補撈養老制度依賴度（<code>theta_pension</code>）」、「建立真實配偶 <code>partner_id</code> 與親子 <code>parent_id</code> 連結」及「產出 2005/2015/2023 時間斷層切片」。</li>
+          </ul>
+        </div>
+
+        <div class="track-card track-b">
+          <span class="tag tag-purple">Track B：新提案構想（2027 新年度計畫申請）</span>
+          <h3 style="margin-top:0.5rem;">從「人口微觀機制」邁向「制度衝擊、代間財富或 AI 互動」</h3>
+          <ul style="margin:0.5rem 0 0 0; padding-left:1.2rem; font-size:0.9rem;">
+            <li><strong>核心策略</strong>：直接複用美妃已經摸透的 PSFD 貫時資料庫（RI + RCI 親子配對）與我們剛建好的 Python/Mesa 個體代理人框架。</li>
+            <li><strong>討論目標</strong>：在「婚姻市場與房價／所得不均」、「高齡化照護與代間移轉」、「Generative Agents（LLM 代理人）行為校準」等方向中，聚焦最具學術原創性與審查亮點的新題目。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout ok" style="margin-top:1.1rem;">
+        <strong>團隊分工黃金法則：</strong><br>
+        • <strong>美妃（實證與資料工程）</strong>：集中火力完成 Track A 的 PSFD 資料修補（跨波回填＋親子/配偶連結＋時間斷層），這份乾淨的貫時關係庫將同時成為 Track B 新提案的「前導實證（Pilot Study）」數據！<br>
+        • <strong>老師（模型架構與新提案寫作）</strong>：一邊將修補後的 CSV 灌入 Python ABM 引擎跑出模擬結果，一邊從 Track B 四大方向中選定新計畫題目並撰寫計畫書。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Track A -->
+  <section id="tab-track-a" class="tab-panel">
+    <div class="card">
+      <h2>Track A 復盤總結：本週確認事項與下週修補重點</h2>
+      <p>本週檢視美妃透過 Codex 產出的分佈圖與有效率統計表，確認雙樣本初始池（20–30 歲入場）的年齡、薪資（約 3 萬上下）與單身比例（約 80%）皆高度符合台灣現實，但也精準抓出四個必須修補的技術缺口：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>診斷項目</th>
+            <th>本週現況</th>
+            <th>下週修正動作（交付美妃）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 態度變數低有效率</strong></td>
+            <td><code>theta_norm</code> (5.1%)、<code>parent_pressure</code> (6.4%)、<code>theta_pension</code> (0%) 有效值過低，因態度題非每年詢問。</td>
+            <td>改採<strong>跨波次前後回填（<code>bfill().ffill()</code>）</strong>抓取受訪者最近一次有效作答，並從問卷補撈「老年經濟來源預期（子女 vs. 退休金/儲蓄）」。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 關係網絡斷裂</strong></td>
+            <td><code>partner_id</code> 目前全空，5,494 + 14,660 名代理人彼此是孤島，無法計算雙薪所得與代間觀念遺傳。</td>
+            <td>利用 PSFD 家庭成員表與 RI–RCI 親子追蹤碼，填入真實的<strong>配偶 <code>partner_id</code></strong> 與<strong>父母 <code>parent_id</code></strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 時間切面與編碼核對</strong></td>
+            <td>目前為歷年入場池疊加圖；另 2004–2005 出現 <code>Union unspecified</code>，2018→2023 RI 樣本低分區比例略降。</td>
+            <td>(1) 額外產出 <strong>2005、2015、2023 年橫斷面電腦斷層圖</strong>；<br>(2) 核對 2004–2005 伴侶選項編碼及 2018/2023 反向題方向。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 樣本放大倍率</strong></td>
+            <td>PSFD 無家庭收支調查之「戶量放大權數」。</td>
+            <td>無需乘上戶量權數，ABM 直接採用<strong>比例尺縮放（例如 1 Agent = 1,000 人）</strong>並對照內政部人口比率校準即可。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: Track B Interactive Explorer -->
+  <section id="tab-track-b" class="tab-panel">
+    <div class="card">
+      <h2>Track B：2027 新提案四大延伸方向（點擊卡片切換深入討論）</h2>
+      <p>基於我們現有的<strong>「PSFD 貫時親子資料庫 ＋ 個體代理人 ABM 引擎」</strong>，以下整理四個最能發揮比較優勢的新提案方向供今天討論聚焦：</p>
+
+      <div class="direction-grid">
+        <div class="dir-card active" onclick="selectDirection(0, this)">
+          <h4>方向一：雙重擠壓下的高齡照護與「三明治世代」資源配置 ABM</h4>
+          <p>從「少生」延伸到「老後誰來顧」：探討少子女化與高齡化交會下的長照制度替代與家庭照護崩解。</p>
+        </div>
+        <div class="dir-card" onclick="selectDirection(1, this)">
+          <h4>方向二：居住成本、教育軍備競賽與「階層複製型」婚姻配對演化</h4>
+          <p>結合家庭收支調查與 PSFD：分析高房價與精緻育兒門檻如何加劇教育同質婚與所得不均的代間固化。</p>
+        </div>
+        <div class="dir-card" onclick="selectDirection(2, this)">
+          <h4>方向三：大型語言模型代理人（LLM Agents）與 PSFD 實證行為校準</h4>
+          <p>方法論前沿突破：用真實 PSFD 個人畫像初始化 Generative Agents，比較傳統效用函數與 LLM 推理的婚育決策差異。</p>
+        </div>
+        <div class="dir-card" onclick="selectDirection(3, this)">
+          <h4>方向四：家庭結構相變對總體財政、年金永續與勞動供給的動態衝擊</h4>
+          <p>從微觀人口數位雙生（Digital Twin）往上接軌總體經濟：模擬單身化與頂客化對未來 20 年稅基與勞保基金的壓力測試。</p>
+        </div>
+      </div>
+
+      <div id="directionDetail" class="callout purple" style="margin-top:0.5rem;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Synergy Matrix -->
+  <section id="tab-synergy" class="tab-panel">
+    <div class="card">
+      <h2>「一魚多吃」複用矩陣：既有資產如何直接支撐新提案？</h2>
+      <p>透過架構模組化，我們本學期建立的每一個資料表與程式碼模組，都能在 Track A 與 Track B 之間無縫複用：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>既有研究資產</th>
+            <th>在 Track A（少子女化計畫）的角色</th>
+            <th>在 Track B（新提案）的複用價值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PSFD 個人初始池與跨波回填管線</strong><br>（<code>PSFD_Agent_Init_Pool.csv</code>）</td>
+            <td>提供 1950s–1990s 五個世代的真實起薪、教育程度與婚育規範初始分佈。</td>
+            <td>直接作為新提案<strong>「前導研究（Pilot Analysis）」</strong>的實證數據，證明計畫團隊已掌握台灣最完整的貫時微觀資料。</td>
+          </tr>
+          <tr>
+            <td><strong>RI–RCI 親子與配偶關係網</strong><br>（<code>partner_id</code> &amp; <code>parent_id</code>）</td>
+            <td>驗證父母生男壓力（<code>C01</code>）與傳統家庭觀念是否代間傳遞給子女。</td>
+            <td>若新提案選擇<strong>「三明治世代長照」</strong>或<strong>「階層複製與財富不均」</strong>，這條親子連結正是計算代間時間／金錢移轉的核心骨幹！</td>
+          </tr>
+          <tr>
+            <td><strong>Python / Mesa 個體代理人核心引擎</strong><br>（指針連結＋可插拔決策模組）</td>
+            <td>掛載「婚育與社會風向決策規則」，模擬 2005–2024 年台灣生育率相變。</td>
+            <td>無需重寫底層人口演化與網絡模組！只需替換<strong>策略模組（Strategy Module）</strong>（例如加入長照時間分配、房貸約束或 LLM 決策接口），即可快速建構新模型。</td>
+          </tr>
+          <tr>
+            <td><strong>家庭收支調查（FIES）結構對照表</strong></td>
+            <td>補充 PSFD 缺乏的戶量放大權數與家戶消費結構基準。</td>
+            <td>與 PSFD 進行<strong>「雙資料庫微觀模擬對接（Statistical Matching）」</strong>，這本身就是國科會審查委員極為青睞的方法論亮點。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 5: Action Plan & Notes -->
+  <section id="tab-actions" class="tab-panel">
+    <div class="card">
+      <h2>下週雙軌推進檢核清單（可勾選追蹤）</h2>
+
+      <h3 style="color:var(--primary); font-size:1rem; margin-bottom:0.6rem;">Track A：PSFD 資料修補與 ABM 對接（美妃主責）</h3>
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num">A1</span><strong>跨波次態度回填（<code>bfill</code>/<code>ffill</code>）並補撈養老制度依賴度（<code>theta_pension</code>）</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">解決目前態度變數有效率僅 5%–6% 與退休金預期 0% 的問題，並重新核對 2018/2023 反向題編碼。</p>
+      </div>
+
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num">A2</span><strong>建立真實配偶（<code>partner_id</code>）與父母（<code>parent_id</code>）關係連結</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">串接 RI 主樣本與 RCI 子代樣本的家族關係，讓個體代理人具備真實家戶所得加總與代間傳承連結。</p>
+      </div>
+
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num">A3</span><strong>產出 2005、2015、2023 年「電腦斷層橫斷面圖」並統一 2004–2005 婚姻編碼</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">提供三個歷史時間切面作為 ABM 校準靶心，並釐清 2004–2005 年 <code>Union unspecified</code> 選項定義。</p>
+      </div>
+
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num">A4</span><strong>將修補後的 <code>PSFD_Agent_Init_Pool_v2.csv</code> 匯入老師的 Python ABM 框架試跑</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">驗證模擬跑出來的跨世代不婚率與平均子女數是否貼合 PSFD 歷史斷層切片。</p>
+      </div>
+
+      <h3 style="color:var(--purple); font-size:1rem; margin:1.2rem 0 0.6rem 0;">Track B：2027 新提案構思與架構定案（老師與團隊共同討論）</h3>
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num purple">B1</span><strong>從四大延伸方向中拍板新提案核心題目與理論缺口</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">確認新提案是走「三明治世代長照資源擠壓」、「高房價與教育軍備競賽之階層固化」，還是「LLM Generative Agents 行為校準」。</p>
+      </div>
+
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num purple">B2</span><strong>繪製新提案之「概念架構圖（Conceptual Framework）」與雙資料庫對接設計</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">明確界定新提案如何複用 PSFD 親子關係庫與現有 ABM 引擎，突顯三年期計畫的延續性與累加價值。</p>
+      </div>
+
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num purple">B3</span><strong>跑出 2–3 張新提案專用的「前導實證（Pilot Study）」描述統計圖</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">請美妃從 PSFD 順手拉出新提案所需的關鍵交叉表（例如：代間時間／金錢奉養隨手足人數的變化），放進新計畫書初稿。</p>
+      </div>
+
+      <div class="action-item">
+        <div class="action-header">
+          <div class="action-title"><span class="step-num purple">B4</span><strong>擬定 2027 年歐洲研討會（WEHIA / SASE / EEA）摘要投稿與新計畫撰寫時程表</strong></div>
+          <label class="check-label"><input type="checkbox" class="dual-check" onchange="updateProgress()" /> 完成</label>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">對齊 12 月底計畫申請截止日與明年初國際研討會摘要死線。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>今日會議新提案靈感與決議筆記區（自動儲存於本機瀏覽器）</h2>
+      <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">可直接在此記錄今天討論新提案時的關鍵想法、變數靈感或分工決議：</p>
+      <textarea id="meetingNotes" placeholder="在此輸入今天討論的新提案構想、關鍵問題或給美妃的補充指令..." oninput="saveNotes()"></textarea>
+    </div>
+  </section>
+</main>
+
+<footer>
+  淡江大學經濟學系 池秉聰教授研究室 ｜ 雙軌研究推進與 2027 新提案工作板（2026-12-10）
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(evt, tabId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  // Progress Checklist
+  const checks = document.querySelectorAll('.dual-check');
+  function loadState() {
+    const saved = JSON.parse(localStorage.getItem('dual_track_checks_202612') || '[]');
+    checks.forEach((cb, idx) => { cb.checked = !!saved[idx]; });
+    updateProgress(false);
+
+    const savedNotes = localStorage.getItem('dual_track_notes_202612') || '';
+    document.getElementById('meetingNotes').value = savedNotes;
+  }
+  function updateProgress(save = true) {
+    const state = Array.from(checks).map(c => c.checked);
+    const done = state.filter(Boolean).length;
+    const total = checks.length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progressLabel').textContent = `雙軌行動清單進度：${done} / ${total} 項完成 (${pct}%)`;
+    document.getElementById('progressFill').style.width = pct + '%';
+    if (save) localStorage.setItem('dual_track_checks_202612', JSON.stringify(state));
+  }
+  function resetProgress() {
+    checks.forEach(c => c.checked = false);
+    updateProgress();
+  }
+  function saveNotes() {
+    localStorage.setItem('dual_track_notes_202612', document.getElementById('meetingNotes').value);
+  }
+
+  // Direction Details
+  const directions = [
+    {
+      title: "方向一：雙重擠壓下的高齡照護與「三明治世代」資源配置 ABM",
+      html: `<h3 style="margin-top:0; color:var(--purple);">方向一：雙重擠壓下的高齡照護與「三明治世代」資源配置 ABM</h3>
+             <p><strong>核心問題意識：</strong>當 1970s–1980s 獨生子女或少子世代步入中年，面對「上無手足分擔父母長照、下有精緻育兒高負擔」的雙重擠壓，傳統家庭照護網絡會在哪個臨界點發生「相變崩解」？</p>
+             <ul>
+               <li><strong>如何複用現有資產：</strong>直接利用美妃下週串接出來的 <strong>RI 父母–RCI 子代親子連結（<code>parent_id</code>）</strong>，計算每個中年代理人背負的「父母人數 vs. 兄弟姊妹分攤人數（扶老比）」，並萃取 PSFD 中的「代間時間陪伴與金錢奉養」數據校準。</li>
+               <li><strong>政策模擬亮點：</strong>可模擬長照 3.0 喘息服務補助、外籍看護配額放寬或企業彈性工時，如何緩解中年女性退出職場與抑制生育的連鎖效應。</li>
+             </ul>`
+    },
+    {
+      title: "方向二：居住成本、教育軍備競賽與「階層複製型」婚姻配對演化",
+      html: `<h3 style="margin-top:0; color:var(--purple);">方向二：居住成本、教育軍備競賽與「階層複製型」婚姻配對演化</h3>
+             <p><strong>核心問題意識：</strong>美妃先前跑出的「教育同質婚」與「教育支出佔比」趨勢，若放進「雙北高房價與學區競爭」的空間結構中，是否會使婚姻變成高所得階層的「資本合併遊戲」，同時把中低所得青年擠出婚育市場？</p>
+             <ul>
+               <li><strong>如何複用現有資產：</strong>結合 PSFD 的<strong>教育程度（<code>edu_level</code>）、實質薪資（<code>income_real</code>）與教育期待（<code>V06</code>）</strong>，再嫁接家庭收支調查（FIES）的居住支出與地區房價指標，將 ABM 的配對池加入「空間與階層門檻」。</li>
+               <li><strong>政策模擬亮點：</strong>比較「直接發放育兒津貼」與「社會住宅／學區資源均質化」哪一種政策更能打破階級複製焦慮、提升中產階級生育意願。</li>
+             </ul>`
+    },
+    {
+      title: "方向三：大型語言模型代理人（LLM Agents）與 PSFD 實證行為校準",
+      html: `<h3 style="margin-top:0; color:var(--purple);">方向三：大型語言模型代理人（LLM Agents）與 PSFD 實證行為校準</h3>
+             <p><strong>核心問題意識：</strong>傳統 ABM 依賴研究者設定的效用函數，難以捕捉「社群媒體流行文化」、「對未來的模糊焦慮」等非線性心理轉折。若我們用 PSFD 個人畫像賦予 LLM Agents 人格與世代記憶，它們在虛擬社交網絡中展現的婚育選擇是否更貼近真實台灣？</p>
+             <ul>
+               <li><strong>如何複用現有資產：</strong>將 <code>PSFD_Agent_Init_Pool.csv</code> 中的 12 個個人屬性直接轉化為 LLM Agent 的系統提示詞（Persona Profile），在小型驗證網絡中讓 Agents 進行多輪對話與同儕互動。</li>
+               <li><strong>學術審查亮點：</strong>具備極高的方法論創新性（Computational Social Science 前沿），可系統性比較「規則型 ABM」與「LLM 驅動 ABM」在解釋台灣 2010–2024 年生育率驟降上的預測力與偏差。</li>
+             </ul>`
+    },
+    {
+      title: "方向四：家庭結構相變對總體財政、年金永續與勞動供給的動態衝擊",
+      html: `<h3 style="margin-top:0; color:var(--purple);">方向四：家庭結構相變對總體財政、年金永續與勞動供給的動態衝擊</h3>
+             <p><strong>核心問題意識：</strong>我們的「人口數位雙生（Digital Twin）」已經能模擬出單身化、晚婚化與少子化的長期人口結構演變。下一步若將這個微觀家戶結構往上接軌總體財政部門，未來 20 年台灣的所得稅基、健保保費與勞保年金會面臨什麼樣的結構性缺口？</p>
+             <ul>
+               <li><strong>如何複用現有資產：</strong>直接以 Track A 校準完成的人口數位雙生作為底層引擎，輸出每年不同年齡、性別與家戶型態（單身戶、頂客戶、雙薪育兒戶）的人口分佈，對接總體世代交疊（OLG）或財政精算模組。</li>
+               <li><strong>政策模擬亮點：</strong>評估「延後退休年齡」、「單身與家戶所得稅制改革」與「高齡女性勞動參與率提升」對財政永續的緩衝效果。</li>
+             </ul>`
+    }
+  ];
+
+  function selectDirection(idx, el) {
+    document.querySelectorAll('.dir-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('directionDetail').innerHTML = directions[idx].html;
+  }
+
+  loadState();
+  selectDirection(0, document.querySelector('.dir-card'));
+</script>
+</body>
+</html>

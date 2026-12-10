@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PSFD 社會網絡建構與 20 年生命週期互動機制操作指引</title>
+     <!-- MathJax for clean equation rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -348,7 +358,9 @@
     <p>鎖定 20–30 歲世代追蹤至 40–50 歲（20 年生命週期）：指導美妃萃取真實關係結構並定義 ABM 互動規則</p>
     <div class="meta-bar">
       <span class="badge">核心突破：脫離「獨立個體擲骰子」的機率模型</span>
-      <span class="badge">追蹤窗口：20–30 歲入場 $ightarrow$ 歷經 20 年 $ightarrow$ 40–50 歲定型</span>
+      <span class="badge">追蹤窗口：20–30 歲入場 $
+ightarrow$ 歷經 20 年 $
+ightarrow$ 40–50 歲定型</span>
       <span class="badge">交付產物：nodes_agents.csv ＋ edges_network.csv</span>
     </div>
   </div>
@@ -462,7 +474,8 @@
         <div class="step-header">
           <div class="step-title">
             <span class="step-num">1</span>
-            <strong>第一步：鎖定「20 年追蹤世代群（20–30 歲 $ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
+            <strong>第一步：鎖定「20 年追蹤世代群（20–30 歲 $
+ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
           </div>
           <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
         </div>
@@ -515,7 +528,8 @@
         <p style="margin:0; font-size:0.89rem;">
           請美妃搜尋 PSFD 歷年問卷（特別是社會網絡專題波次，如 2004、2009、2014、2019 等年份）中關於<strong>「平時最常往來／討論心事的 3–5 位親友（討論網 Ego-network）」</strong>以及<strong>「與父母／朋友聯絡頻率」</strong>的變數。我們需要從中萃取出兩個關鍵網絡參數：
           <br>• <strong>同質性權重（Homophily Weight）</strong>：台灣年輕人的朋友有多高比例是「同性別、同年齡層、同教育程度」？
-          <br>• <strong>社會影響敏感度（Social Susceptibility）</strong>：親戚壓力 vs. 同儕風向，哪一個隨年齡增長（25 歲 $ightarrow$ 35 歲）影響力變強或變弱？
+          <br>• <strong>社會影響敏感度（Social Susceptibility）</strong>：親戚壓力 vs. 同儕風向，哪一個隨年齡增長（25 歲 $
+ightarrow$ 35 歲）影響力變強或變弱？
         </p>
       </div>
 
@@ -540,7 +554,8 @@
   <!-- TAB 4: 20-Year Life Course Interaction Simulator -->
   <section id="tab-interact" class="tab-panel">
     <div class="card">
-      <h2>20 年生命週期（20–30 歲 $ightarrow$ 40–50 歲）網絡互動規則設計預覽</h2>
+      <h2>20 年生命週期（20–30 歲 $
+ightarrow$ 40–50 歲）網絡互動規則設計預覽</h2>
       <p>當美妃把上述四層網絡建好後，老師的 Python ABM 引擎將不再用「固定機率」驅動，而是讓代理人在 20 年（80 季或 20 年步長）中依照以下<strong>結構化網絡互動機制</strong>演化。調整下方參數，檢視不同網絡結構如何改變 20 年後的行為定型：</p>
 
       <div class="sim-controls">

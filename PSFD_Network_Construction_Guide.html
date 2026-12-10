@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSFD 社會網絡建構與 20 年生命週期互動機制操作指引</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --purple: #5b21b6;
+      --purple-light: #f5f3ff;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.72rem;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.1rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    /* Sticky Progress */
+    .progress-wrapper {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.75rem 0;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .progress-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 220px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      transition: width 0.3s ease;
+    }
+    .progress-text {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.35rem 0 1rem 0;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.52rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.45rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.18rem;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+    }
+    .callout.teal {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+    .callout.purple {
+      background: var(--purple-light);
+      border-left-color: var(--purple);
+    }
+    .callout.amber {
+      background: var(--amber-light);
+      border-left-color: var(--amber);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9rem 0;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.78rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+    .tag {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; }
+    .tag-teal { background: #ccfbf1; color: #115e59; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+
+    /* Network Layer Cards */
+    .net-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .net-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+    }
+    .net-card:hover { border-color: #93c5fd; }
+    .net-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .net-card h4 { margin: 0.4rem 0 0.35rem 0; font-size: 0.98rem; color: var(--primary); }
+    .net-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    /* Step Checklist */
+    .step-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+      background: #fff;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      padding: 0.28rem 0.65rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input { width: 15px; height: 15px; accent-color: var(--accent); }
+
+    /* Code */
+    .code-wrap { position: relative; margin: 0.85rem 0; }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Interactive Life-Course Simulator */
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .sim-controls label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    select, input[type="range"] {
+      width: 100%;
+      padding: 0.42rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .sim-output {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.83rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>從「機率抽樣」走向「真實網絡互動」：PSFD 四層社會網絡建構與 20 年演化指引</h1>
+    <p>鎖定 20–30 歲世代追蹤至 40–50 歲（20 年生命週期）：指導美妃萃取真實關係結構並定義 ABM 互動規則</p>
+    <div class="meta-bar">
+      <span class="badge">核心突破：脫離「獨立個體擲骰子」的機率模型</span>
+      <span class="badge">追蹤窗口：20–30 歲入場 $ightarrow$ 歷經 20 年 $ightarrow$ 40–50 歲定型</span>
+      <span class="badge">交付產物：nodes_agents.csv ＋ edges_network.csv</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrapper">
+  <div class="container progress-flex">
+    <span class="progress-text" id="progressLabel">美妃網絡確認與萃取進度：0 / 5 步驟完成 (0%)</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <button class="btn-primary" onclick="resetProgress()" style="background:#64748b;">重設勾選</button>
+  </div>
+</div>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(event, 'tab-why')">1. 為何建立網絡是脫離機率模型的關鍵？</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-layers')">2. PSFD 四層真實網絡架構（點擊詳解）</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-sop')">3. 美妃一步步確認網絡的五步驟 SOP</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-interact')">4. 20 年生命週期互動規則模擬器</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-code')">5. 產出節點與邊（Nodes & Edges）Python 範本</button>
+  </div>
+
+  <!-- TAB 1: Why Network -->
+  <section id="tab-why" class="tab-panel active">
+    <div class="card">
+      <h2>方法論轉折：從「均質機率模型」邁向「結構化網絡互動 ABM」</h2>
+      <p>如果我們的模擬只是讓每個 20–30 歲的個人每年根據「總體平均結婚率或生育機率」去擲骰子，那本質上只是<strong>蒙地卡羅機率模型（Stochastic Probability Model）</strong>，無法解釋為什麼台灣會在短短 20 年內發生「不婚與少子化的集體相變」。</p>
+      
+      <div class="callout">
+        <strong>真正讓 ABM 脫離機率模型的關鍵：</strong><br>
+        我們已經鎖定 <strong>20–30 歲</strong> 的年輕世代，準備追蹤他們歷經 <strong>20 年走到 40–50 歲</strong>（生育與婚姻定型期）的觀念與行為演化。在這 20 年裡，一個人會不會結婚、生不生小孩，取決於他<strong>嵌在什麼樣的「真實關係網絡」裡</strong>，以及網絡中的其他人做了什麼決定！
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>比較維度</th>
+            <th>傳統機率模型思維（我們要脫離的）</th>
+            <th>PSFD 實證網絡 ABM（我們要建立的）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>個體狀態</strong></td>
+            <td>彼此獨立的點（目前 <code>partner_id</code> 全空），互不影響。</td>
+            <td>每個個體同時嵌在<strong>原生家庭、伴侶家戶、同儕圈、職場/教育圈</strong>四張網中。</td>
+          </tr>
+          <tr>
+            <td><strong>觀念演化動力</strong></td>
+            <td>外生給定每年態度分數下降幾個百分點。</td>
+            <td><strong>內生社會風向傳染</strong>：25 歲時身邊 70% 同儕未婚或頂客，導致個體對「婚姻必要性」的信念（<code>theta_norm</code>）在 30–35 歲間內生瓦解。</td>
+          </tr>
+          <tr>
+            <td><strong>婚育決策機制</strong></td>
+            <td>個人所得與年齡代入羅吉斯迴歸（Logit）算機率。</td>
+            <td><strong>雙邊協商與代間拉扯</strong>：原生父母催生（<code>C01</code>）＋ 伴侶雙方所得加總與育兒門檻比較 ＋ 兄弟姊妹長照分攤能力。</td>
+          </tr>
+          <tr>
+            <td><strong>20 年追蹤驗證</strong></td>
+            <td>只能對照橫斷面平均值。</td>
+            <td>利用 PSFD 貫時追蹤特性，直接比對同一批人從 <strong>20–30 歲（Wave $t$）走到 40–50 歲（Wave $t+20$）</strong>的真實軌跡！</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: 4 Network Layers -->
+  <section id="tab-layers" class="tab-panel">
+    <div class="card">
+      <h2>利用現有 PSFD 資料可建構的「四層真實社會網絡」</h2>
+      <p>美妃不需要憑空捏造虛擬網絡！PSFD 問卷本身就藏有極豐富的關係線索，請點擊下方四張網絡卡片，檢視如何從 PSFD 萃取「顯性網絡」與「半顯性同質網絡」：</p>
+
+      <div class="net-grid">
+        <div class="net-card active" onclick="showLayer(0, this)">
+          <span class="tag tag-blue">第一層：顯性垂直網（硬連結）</span>
+          <h4>原生家庭與手足網絡（Kinship & Sibling Net）</h4>
+          <p>父母–子代（RI–RCI 對應）＋ 兄弟姊妹人數與性別結構。決定催生壓力與未來長照負擔。</p>
+        </div>
+        <div class="net-card" onclick="showLayer(1, this)">
+          <span class="tag tag-teal">第二層：顯性水平網（硬連結）</span>
+          <h4>配偶與核心家戶網絡（Spouse / Dyad Net）</h4>
+          <p>夫妻雙邊配對（<code>partner_id</code>）與同住家人。決定雙薪資源池、家務分工與婚內生育協商。</p>
+        </div>
+        <div class="net-card" onclick="showLayer(2, this)">
+          <span class="tag tag-purple">第三層：問卷親友支持網（自我中心網）</span>
+          <h4>重要他人與日常往來網絡（Social Support Net）</h4>
+          <p>PSFD 特定波次詢問的「遇到困難找誰商量／往來最密切的朋友與親戚」互動頻率與同質性。</p>
+        </div>
+        <div class="net-card" onclick="showLayer(3, this)">
+          <span class="tag tag-amber">第四層：實證同質性投影網（校準生成）</span>
+          <h4>同世代同儕與教育／地區圈（Peer Cohort Net）</h4>
+          <p>依 PSFD「同出生世代 × 同教育程度 × 同居住縣市」建構的同儕參考群體，驅動流行文化與風向擴散。</p>
+        </div>
+      </div>
+
+      <div id="layerDetail" class="callout" style="margin-top:0.5rem;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 5-Step SOP for Meifei -->
+  <section id="tab-sop" class="tab-panel">
+    <div class="card">
+      <h2>指導美妃一步步確認與建立網絡的「五步驟檢核 SOP」</h2>
+      <p>請美妃依照以下順序，逐層把 PSFD 中原本隱藏的關係線索「顯性化」，最終輸出標準的<strong>節點表（<code>nodes.csv</code>）</strong>與<strong>關係邊表（<code>edges.csv</code>）</strong>：</p>
+
+      <!-- Step 1 -->
+      <div class="step-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">1</span>
+            <strong>第一步：鎖定「20 年追蹤世代群（20–30 歲 $ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
+          </div>
+          <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
+        </div>
+        <p style="margin:0; font-size:0.89rem;">
+          從合併後的 RI 與 RCI 資料中，篩選出<strong>「首次受訪年齡介於 20–30 歲」</strong>的樣本（即目前確認的 5,494 + 14,660 人），並計算每個人在 PSFD 裡<strong>實際被追蹤了幾年（例如追蹤滿 10 年、15 年、20 年的人數各有多少）</strong>。這群追蹤超過 15–20 年的受訪者，就是我們驗證「20 歲觀念如何演變成 40 歲行為」的黃金校準組！
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">2</span>
+            <strong>第二步：挖掘第一層「原生家庭與手足網絡」（<code>parent_id</code> & <code>n_siblings</code>）</strong>
+          </div>
+          <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
+        </div>
+        <p style="margin:0; font-size:0.89rem;">
+          檢查 PSFD 的家族識別碼規則：
+          <br>1. <strong>親子連結</strong>：找出 RCI 子代樣本對應的 RI 父親/母親編號，建立 <code>parent_id</code> 邊（可檢驗父母的 <code>theta_norm</code> 與生男壓力 <code>C01</code> 是否直接影響子女 20 年後的婚育選擇）。
+          <br>2. <strong>手足結構</strong>：萃取問卷中「共有幾個兄弟姊妹（<code>n_siblings</code>）」與「家中排行」，因為獨生子女 vs. 多手足家庭在「傳宗接代壓力」與「未來扶養父母負擔」上有截然不同的網絡約束。
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">3</span>
+            <strong>第三步：挖掘第二層「配偶與家戶核心網絡」（<code>partner_id</code> & 伴侶特徵）</strong>
+          </div>
+          <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
+        </div>
+        <p style="margin:0; font-size:0.89rem;">
+          解決目前 <code>partner_id</code> 為 0% 的問題，分兩軌處理：
+          <br>1. <strong>樣本內真實配對</strong>：若配偶同為 PSFD 追蹤樣本（如主樣本配偶或 RCI 夫妻），直接寫入雙向 <code>partner_id</code>。
+          <br>2. <strong>問卷配偶模組屬性</strong>：若配偶未單獨受訪，PSFD 每年仍會詢問受訪者「配偶的出生年、教育程度、就業狀態與月收入」！請美妃把這些欄位萃出，讓每個已婚代理人都能掛載一個「具實質教育與所得屬性的配偶節點」，以計算真實的「教育同質婚比例」與「雙薪所得池」。
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">4</span>
+            <strong>第四步：盤點 PSFD 歷年「社會網絡與親友往來題組」校準同儕影響力</strong>
+          </div>
+          <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
+        </div>
+        <p style="margin:0; font-size:0.89rem;">
+          請美妃搜尋 PSFD 歷年問卷（特別是社會網絡專題波次，如 2004、2009、2014、2019 等年份）中關於<strong>「平時最常往來／討論心事的 3–5 位親友（討論網 Ego-network）」</strong>以及<strong>「與父母／朋友聯絡頻率」</strong>的變數。我們需要從中萃取出兩個關鍵網絡參數：
+          <br>• <strong>同質性權重（Homophily Weight）</strong>：台灣年輕人的朋友有多高比例是「同性別、同年齡層、同教育程度」？
+          <br>• <strong>社會影響敏感度（Social Susceptibility）</strong>：親戚壓力 vs. 同儕風向，哪一個隨年齡增長（25 歲 $ightarrow$ 35 歲）影響力變強或變弱？
+        </p>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">5</span>
+            <strong>第五步：輸出標準「多層網絡檔案（<code>nodes_agents.csv</code> ＋ <code>edges_network.csv</code>）」</strong>
+          </div>
+          <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
+        </div>
+        <p style="margin:0; font-size:0.89rem;">
+          不再只給單一平面表格，而是輸出可直接讓 Python <code>NetworkX</code> 與 <code>Mesa</code> 讀取的圖結構雙檔：
+          <br>• <code>nodes_agents.csv</code>：包含 20–30 歲入場個人屬性、手足數、居住縣市（都市化程度）及跨波回填後的初始信念。
+          <br>• <code>edges_network.csv</code>：欄位為 <code>source_id, target_id, layer_type (kinship / spouse / peer), weight</code>，讓老師的 ABM 引擎一讀入就自動長出真實的台灣社會網絡！
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 20-Year Life Course Interaction Simulator -->
+  <section id="tab-interact" class="tab-panel">
+    <div class="card">
+      <h2>20 年生命週期（20–30 歲 $ightarrow$ 40–50 歲）網絡互動規則設計預覽</h2>
+      <p>當美妃把上述四層網絡建好後，老師的 Python ABM 引擎將不再用「固定機率」驅動，而是讓代理人在 20 年（80 季或 20 年步長）中依照以下<strong>結構化網絡互動機制</strong>演化。調整下方參數，檢視不同網絡結構如何改變 20 年後的行為定型：</p>
+
+      <div class="sim-controls">
+        <div>
+          <label for="simAgeStage">生命週期階段（時間推進）</label>
+          <select id="simAgeStage" onchange="updateLifeSim()">
+            <option value="25" selected>階段一：25 歲（剛入場，同儕社交網主導）</option>
+            <option value="32">階段二：32 歲（適婚衝撞期，原生家庭 vs 同儕拉扯）</option>
+            <option value="40">階段三：40 歲（育兒與長照雙重擠壓期）</option>
+            <option value="48">階段四：48 歲（行為定型與網絡回饋期）</option>
+          </select>
+        </div>
+        <div>
+          <label for="simPeerSingle">同儕網絡中「未婚／頂客」比例：<span id="peerVal">65%</span></label>
+          <input type="range" id="simPeerSingle" min="10" max="90" value="65" oninput="updateLifeSim()" />
+        </div>
+        <div>
+          <label for="simKinPress">原生家庭催婚生子壓力（C01）：<span id="kinVal">0.40</span></label>
+          <input type="range" id="simKinPress" min="0" max="100" value="40" oninput="updateLifeSim()" />
+        </div>
+      </div>
+
+      <div id="lifeSimOutput" class="sim-output"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: Python Code Template -->
+  <section id="tab-code" class="tab-panel">
+    <div class="card">
+      <h2>美妃可直接使用的「PSFD 多層網絡萃取（Nodes & Edges）」Python 範本</h2>
+      <p>這段程式碼示範如何從 PSFD 貫時資料中同時萃取出<strong>顯性親屬/配偶邊（Explicit Edges）</strong>與<strong>依 PSFD 同質性規則生成的同儕網絡邊（Empirical Peer Edges）</strong>：</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('netScript', this)">複製程式碼</button>
+        <pre id="netScript">import pandas as pd
+import numpy as np
+
+# 1. 讀取已完成跨波次態度回填的 PSFD 長格式資料
+df = pd.read_csv("psfd_long_filled.csv")
+
+# 2. 篩選「20-30 歲入場」之追蹤世代群，並計算每個人被追蹤的總年數
+df_sorted = df.sort_values(["agent_id", "survey_year"])
+entry_agents = (
+    df_sorted[(df_sorted["age"] >= 20) & (df_sorted["age"] <= 30)]
+    .groupby("agent_id")
+    .first()
+    .reset_index()
+)
+track_span = df.groupby("agent_id")["survey_year"].agg(lambda s: s.max() - s.min()).rename("tracked_years")
+nodes = entry_agents.merge(track_span, on="agent_id", how="left")
+
+# 輸出節點表 (nodes_agents.csv)
+nodes.to_csv("nodes_agents.csv", index=False, encoding="utf-8-sig")
+
+# 3. 建立關係邊表 (edges_network.csv)
+edges_list = []
+
+# 3A. 第一層：顯性親子連結 (RI 父母 -> RCI 子代)
+kin_df = nodes.dropna(subset=["parent_id"])
+for _, row in kin_df.iterrows():
+    edges_list.append({
+        "source_id": row["parent_id"],
+        "target_id": row["agent_id"],
+        "layer_type": "kinship_parent_child",
+        "weight": row.get("parent_pressure", 0.5)
+    })
+
+# 3B. 第二層：顯性配偶連結 (雙向 partner_id)
+spouse_df = nodes.dropna(subset=["partner_id"])
+for _, row in spouse_df.iterrows():
+    edges_list.append({
+        "source_id": row["agent_id"],
+        "target_id": row["partner_id"],
+        "layer_type": "spouse_dyad",
+        "weight": 1.0
+    })
+
+# 3C. 第四層：依 PSFD 同質性規則建立同儕社交網絡 (同世代 ±3歲 × 同教育程度 × 同縣市)
+rng = np.random.default_rng(42)
+for (cohort, edu, region), group in nodes.groupby(["cohort", "edu_level", "region"]):
+    ids = group["agent_id"].values
+    if len(ids) > 1:
+        # 每位代理人依 PSFD 自我中心網平均規模 (約 4-6 位密切同儕) 建立連結
+        k = min(5, len(ids) - 1)
+        for uid in ids:
+            peers = rng.choice(ids[ids != uid], size=k, replace=False)
+            for pid in peers:
+                edges_list.append({
+                    "source_id": uid,
+                    "target_id": pid,
+                    "layer_type": "peer_homophily",
+                    "weight": 0.6  # 可由 PSFD 親友聯絡頻率變數校準
+                })
+
+edges_df = pd.DataFrame(edges_list).drop_duplicates(subset=["source_id", "target_id", "layer_type"])
+edges_df.to_csv("edges_network.csv", index=False, encoding="utf-8-sig")
+print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 條多層關係邊。")</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  淡江大學經濟學系 池秉聰教授研究室 ｜ PSFD 社會網絡建構與 20 年演化 ABM 工作指引（2026-12-10）
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(evt, tabId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  // Checklist progress
+  const checks = document.querySelectorAll('.net-check');
+  function loadProgress() {
+    const saved = JSON.parse(localStorage.getItem('psfd_network_sop_checks') || '[]');
+    checks.forEach((cb, idx) => { cb.checked = !!saved[idx]; });
+    updateProgress(false);
+  }
+  function updateProgress(save = true) {
+    const state = Array.from(checks).map(c => c.checked);
+    const done = state.filter(Boolean).length;
+    const total = checks.length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progressLabel').textContent = `美妃網絡確認與萃取進度：${done} / ${total} 步驟完成 (${pct}%)`;
+    document.getElementById('progressFill').style.width = pct + '%';
+    if (save) localStorage.setItem('psfd_network_sop_checks', JSON.stringify(state));
+  }
+  function resetProgress() {
+    checks.forEach(c => c.checked = false);
+    updateProgress();
+  }
+
+  // Copy code
+  function copyCode(elId, btn) {
+    const text = document.getElementById(elId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '已複製！';
+      setTimeout(() => btn.textContent = orig, 1800);
+    });
+  }
+
+  // Layer Details
+  const layerData = [
+    {
+      html: `<h3 style="margin-top:0; color:var(--primary);">第一層：原生家庭與手足網絡（顯性垂直網）</h3>
+             <p><strong>PSFD 資料來源：</strong>RI 主樣本與 RCI 子代樣本的家族對照碼、家庭成員表（Roster）中的兄弟姊妹人數與排行。</p>
+             <ul>
+               <li><strong>在 20 年演化中的互動功能：</strong>
+                 <br>1. <strong>規範遺傳（20–30 歲）</strong>：父母的傳統家庭信念與生男壓力（<code>C01</code>）透過 <code>parent_id</code> 邊施加給子女。
+                 <br>2. <strong>資源與長照分攤（40–50 歲）</strong>：當代理人走到 40–50 歲，手足人數（<code>n_siblings</code>）決定了父母老後照護是由一人獨擔還是多人分攤，直接影響中年育兒與工作精力。</li>
+             </ul>`
+    },
+    {
+      html: `<h3 style="margin-top:0; color:var(--accent);">第二層：配偶與核心家戶網絡（顯性水平網）</h3>
+             <p><strong>PSFD 資料來源：</strong>雙向 <code>partner_id</code>，以及問卷每年追蹤的「配偶出生年、最高學歷、工作狀態與月收入」。</p>
+             <ul>
+               <li><strong>在 20 年演化中的互動功能：</strong>
+                 <br>1. <strong>雙邊資源與門檻計算</strong>：結婚／同居後，雙方透過 <code>partner_id</code> 合併計算實質家戶總所得，並共同面對「精緻育兒門檻（<code>child_cost_ratio</code>）」。
+                 <br>2. <strong>夫妻內部協商</strong>：若一方高度傳統（<code>theta_norm = 0.8</code>）、另一方高度個人主義（<code>0.2</code>），生育決策取決於雙方的議價權（如相對所得高低）與母職職場衝突（<code>V04</code>）。</li>
+             </ul>`
+    },
+    {
+      html: `<h3 style="margin-top:0; color:var(--purple);">第三層：問卷親友支持網（自我中心討論網 Ego-Network）</h3>
+             <p><strong>PSFD 資料來源：</strong>PSFD 歷年社會網絡模組（詢問受訪者遇到心事或重大決定時，最常商量的 3–5 位親友之關係、性別、年齡、教育程度與聯絡頻率）。</p>
+             <ul>
+               <li><strong>在 20 年演化中的互動功能：</strong>
+                 <br>這是讓 ABM <strong>脫離隨意假設網絡結構</strong>的實證依據！美妃可從這些題組算出台灣青壯年「討論網中同齡同教育朋友佔比（同質性係數）」以及「親戚 vs. 朋友的聯絡頻率比」，用來校準第四層模擬網絡的拓撲結構與權重。</li>
+             </ul>`
+    },
+    {
+      html: `<h3 style="margin-top:0; color:var(--amber);">第四層：同世代同儕與教育／地區圈（實證同質性投影網）</h3>
+             <p><strong>PSFD 資料來源：</strong>依受訪者的 <code>cohort（出生年±3歲） × edu_level（教育程度） × region（居住縣市/都市化）</code>，並根據第三層算出的同質性係數進行連接。</p>
+             <ul>
+               <li><strong>在 20 年演化中的互動功能：</strong>
+                 <br><strong>驅動「理想生活樣板」相變的核心引擎！</strong>每個代理人每年都會觀察自己同儕網絡中的「已婚率」與「有子率」。當同儕圈出現「不婚／頂客臨界質量」時，個體不婚的社會偏離成本（Stigma）會迅速歸零，使原本猶豫的代理人也轉向不婚或不生。</li>
+             </ul>`
+    }
+  ];
+
+  function showLayer(idx, el) {
+    document.querySelectorAll('.net-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('layerDetail').innerHTML = layerData[idx].html;
+  }
+
+  // Life-course simulator preview
+  function updateLifeSim() {
+    const stage = parseInt(document.getElementById('simAgeStage').value, 10);
+    const peerSingle = parseInt(document.getElementById('simPeerSingle').value, 10);
+    const kinPress = parseInt(document.getElementById('simKinPress').value, 10) / 100;
+
+    document.getElementById('peerVal').textContent = peerSingle + '%';
+    document.getElementById('kinVal').textContent = kinPress.toFixed(2);
+
+    // Dynamic weights across life course
+    let wPeer = stage === 25 ? 0.65 : (stage === 32 ? 0.50 : (stage === 40 ? 0.30 : 0.15));
+    let wKin = stage === 25 ? 0.25 : (stage === 32 ? 0.45 : (stage === 40 ? 0.20 : 0.10));
+    let wInst = +(1 - wPeer - wKin).toFixed(2);
+
+    const peerEffect = ((100 - peerSingle) / 100) * wPeer;
+    const kinEffect = kinPress * wKin;
+    const updatedNorm = Math.min(1, Math.max(0, +(peerEffect + kinEffect + 0.15 * wInst).toFixed(2)));
+
+    let stageDesc = "";
+    if (stage === 25) {
+      stageDesc = "【25 歲入場期】同儕社交網絡權重最高（65%），個體剛出社會，對婚姻的態度高度取決於身邊同齡朋友的單身比例。";
+    } else if (stage === 32) {
+      stageDesc = "【32 歲適婚衝撞期】原生家庭催婚生子壓力達到峰值（權重 45%），與同儕不婚風向（50%）產生強烈拉扯；若此時未在局部網絡找到配偶，婚育信念將加速向下修正。";
+    } else if (stage === 40) {
+      stageDesc = "【40 歲雙重擠壓期】制度與經濟約束權重躍升（50%），已婚者面對精緻育兒門檻與父母初老照護（手足分攤網絡啟動），決定是否生第二胎或成為一胎/頂客定型。";
+    } else {
+      stageDesc = "【48 歲行為定型與網絡回饋期】個人婚育軌跡已定型，此時該代理人本身轉變為年輕世代眼中的「中生代範例節點」，將其選擇回饋進社會風向場中！";
+    }
+
+    document.getElementById('lifeSimOutput').innerHTML = `
+      <div style="color:#38bdf8; font-weight:700; margin-bottom:0.4rem;">${stageDesc}</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:0.6rem; margin-top:0.7rem; background:rgba(255,255,255,0.06); padding:0.75rem; border-radius:8px;">
+        <div><strong>同儕網絡權重：</strong> ${(wPeer*100).toFixed(0)}%</div>
+        <div><strong>原生家庭權重：</strong> ${(wKin*100).toFixed(0)}%</div>
+        <div><strong>制度/經濟權重：</strong> ${(wInst*100).toFixed(0)}%</div>
+        <div style="color:#34d399;"><strong>演化後婚育信念 (theta_norm)：</strong> ${updatedNorm}</div>
+      </div>
+    `;
+  }
+
+  loadProgress();
+  showLayer(0, document.querySelector('.net-card'));
+  updateLifeSim();
+</script>
+</body>
+</html>

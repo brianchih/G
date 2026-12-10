@@ -4,17 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PSFD 社會網絡建構與 20 年生命週期互動機制操作指引</title>
-     <!-- MathJax for clean equation rendering -->
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            },
-            svg: { fontCache: 'global' }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- MathJax Configuration for clean inline & display math rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -175,6 +177,14 @@
     .callout.amber {
       background: var(--amber-light);
       border-left-color: var(--amber);
+    }
+    .math-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin: 0.85rem 0;
+      overflow-x: auto;
     }
 
     table {
@@ -359,9 +369,7 @@
     <p>鎖定 20–30 歲世代追蹤至 40–50 歲（20 年生命週期）：指導美妃萃取真實關係結構並定義 ABM 互動規則</p>
     <div class="meta-bar">
       <span class="badge">核心突破：脫離「獨立個體擲骰子」的機率模型</span>
-      <span class="badge">追蹤窗口：20–30 歲入場 $
-ightarrow$ 歷經 20 年 $
-ightarrow$ 40–50 歲定型</span>
+      <span class="badge">追蹤窗口：20–30 歲入場 $\rightarrow$ 歷經 20 年 $\rightarrow$ 40–50 歲定型</span>
       <span class="badge">交付產物：nodes_agents.csv ＋ edges_network.csv</span>
     </div>
   </div>
@@ -383,7 +391,7 @@ ightarrow$ 40–50 歲定型</span>
     <button class="tab-btn" onclick="switchTab(event, 'tab-layers')">2. PSFD 四層真實網絡架構（點擊詳解）</button>
     <button class="tab-btn" onclick="switchTab(event, 'tab-sop')">3. 美妃一步步確認網絡的五步驟 SOP</button>
     <button class="tab-btn" onclick="switchTab(event, 'tab-interact')">4. 20 年生命週期互動規則模擬器</button>
-    <button class="tab-btn" onclick="switchTab(event, 'tab-code')">5. 產出節點與邊（Nodes & Edges）Python 範本</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-code')">5. 產出節點與邊（Nodes &amp; Edges）Python 範本</button>
   </div>
 
   <!-- TAB 1: Why Network -->
@@ -414,7 +422,7 @@ ightarrow$ 40–50 歲定型</span>
           <tr>
             <td><strong>觀念演化動力</strong></td>
             <td>外生給定每年態度分數下降幾個百分點。</td>
-            <td><strong>內生社會風向傳染</strong>：25 歲時身邊 70% 同儕未婚或頂客，導致個體對「婚姻必要性」的信念（<code>theta_norm</code>）在 30–35 歲間內生瓦解。</td>
+            <td><strong>內生社會風向傳染</strong>：25 歲時身邊 70% 同儕未婚或頂客，導致個體對「婚姻必要性」的信念（$\theta_{\text{norm}}$）在 30–35 歲間內生瓦解。</td>
           </tr>
           <tr>
             <td><strong>婚育決策機制</strong></td>
@@ -440,7 +448,7 @@ ightarrow$ 40–50 歲定型</span>
       <div class="net-grid">
         <div class="net-card active" onclick="showLayer(0, this)">
           <span class="tag tag-blue">第一層：顯性垂直網（硬連結）</span>
-          <h4>原生家庭與手足網絡（Kinship & Sibling Net）</h4>
+          <h4>原生家庭與手足網絡（Kinship &amp; Sibling Net）</h4>
           <p>父母–子代（RI–RCI 對應）＋ 兄弟姊妹人數與性別結構。決定催生壓力與未來長照負擔。</p>
         </div>
         <div class="net-card" onclick="showLayer(1, this)">
@@ -475,8 +483,7 @@ ightarrow$ 40–50 歲定型</span>
         <div class="step-header">
           <div class="step-title">
             <span class="step-num">1</span>
-            <strong>第一步：鎖定「20 年追蹤世代群（20–30 歲 $
-ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
+            <strong>第一步：鎖定「20 年追蹤世代群（20–30 歲 $\rightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
           </div>
           <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
         </div>
@@ -490,13 +497,13 @@ ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
         <div class="step-header">
           <div class="step-title">
             <span class="step-num">2</span>
-            <strong>第二步：挖掘第一層「原生家庭與手足網絡」（<code>parent_id</code> & <code>n_siblings</code>）</strong>
+            <strong>第二步：挖掘第一層「原生家庭與手足網絡」（<code>parent_id</code> &amp; <code>n_siblings</code>）</strong>
           </div>
           <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
         </div>
         <p style="margin:0; font-size:0.89rem;">
           檢查 PSFD 的家族識別碼規則：
-          <br>1. <strong>親子連結</strong>：找出 RCI 子代樣本對應的 RI 父親/母親編號，建立 <code>parent_id</code> 邊（可檢驗父母的 <code>theta_norm</code> 與生男壓力 <code>C01</code> 是否直接影響子女 20 年後的婚育選擇）。
+          <br>1. <strong>親子連結</strong>：找出 RCI 子代樣本對應的 RI 父親/母親編號，建立 <code>parent_id</code> 邊（可檢驗父母的 $\theta_{\text{norm}}$ 與生男壓力 <code>C01</code> 是否直接影響子女 20 年後的婚育選擇）。
           <br>2. <strong>手足結構</strong>：萃取問卷中「共有幾個兄弟姊妹（<code>n_siblings</code>）」與「家中排行」，因為獨生子女 vs. 多手足家庭在「傳宗接代壓力」與「未來扶養父母負擔」上有截然不同的網絡約束。
         </p>
       </div>
@@ -506,7 +513,7 @@ ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
         <div class="step-header">
           <div class="step-title">
             <span class="step-num">3</span>
-            <strong>第三步：挖掘第二層「配偶與家戶核心網絡」（<code>partner_id</code> & 伴侶特徵）</strong>
+            <strong>第三步：挖掘第二層「配偶與家戶核心網絡」（<code>partner_id</code> &amp; 伴侶特徵）</strong>
           </div>
           <label class="check-label"><input type="checkbox" class="net-check" onchange="updateProgress()" /> 美妃已確認</label>
         </div>
@@ -529,8 +536,7 @@ ightarrow$ 40–50 歲）」並盤點追蹤長度</strong>
         <p style="margin:0; font-size:0.89rem;">
           請美妃搜尋 PSFD 歷年問卷（特別是社會網絡專題波次，如 2004、2009、2014、2019 等年份）中關於<strong>「平時最常往來／討論心事的 3–5 位親友（討論網 Ego-network）」</strong>以及<strong>「與父母／朋友聯絡頻率」</strong>的變數。我們需要從中萃取出兩個關鍵網絡參數：
           <br>• <strong>同質性權重（Homophily Weight）</strong>：台灣年輕人的朋友有多高比例是「同性別、同年齡層、同教育程度」？
-          <br>• <strong>社會影響敏感度（Social Susceptibility）</strong>：親戚壓力 vs. 同儕風向，哪一個隨年齡增長（25 歲 $
-ightarrow$ 35 歲）影響力變強或變弱？
+          <br>• <strong>社會影響敏感度（Social Susceptibility）</strong>：親戚壓力 vs. 同儕風向，哪一個隨年齡增長（25 歲 $\rightarrow$ 35 歲）影響力變強或變弱？
         </p>
       </div>
 
@@ -555,9 +561,16 @@ ightarrow$ 35 歲）影響力變強或變弱？
   <!-- TAB 4: 20-Year Life Course Interaction Simulator -->
   <section id="tab-interact" class="tab-panel">
     <div class="card">
-      <h2>20 年生命週期（20–30 歲 $
-ightarrow$ 40–50 歲）網絡互動規則設計預覽</h2>
-      <p>當美妃把上述四層網絡建好後，老師的 Python ABM 引擎將不再用「固定機率」驅動，而是讓代理人在 20 年（80 季或 20 年步長）中依照以下<strong>結構化網絡互動機制</strong>演化。調整下方參數，檢視不同網絡結構如何改變 20 年後的行為定型：</p>
+      <h2>20 年生命週期（20–30 歲 $\rightarrow$ 40–50 歲）網絡互動規則設計預覽</h2>
+      <p>當美妃把上述四層網絡建好後，老師的 Python ABM 引擎將不再用「固定機率」驅動，而是讓代理人在 20 年中依照多層網絡動態加權演化：</p>
+
+      <div class="math-box">
+        <strong>個體信念演化方程式（隨年齡 $a_i(t)$ 動態調整三層網絡權重）：</strong>
+        $$\theta_{\text{norm}, i}(t+1) = (1 - \lambda_i) \theta_{\text{norm}, i}(t) + \lambda_i \Big[ w_{\text{peer}}(a_i) \cdot \bar{S}_{\text{peer}, i}(t) + w_{\text{kin}}(a_i) \cdot P_{\text{kin}, i}(t) + w_{\text{inst}}(a_i) \cdot I_{\text{econ}, i}(t) \Big]$$
+        <div style="font-size:0.85rem; color:var(--muted); margin-top:0.35rem;">
+          其中 $\bar{S}_{\text{peer}, i}(t)$ 為同儕網絡已婚／育兒比例，$P_{\text{kin}, i}(t)$ 為原生家庭催生壓力，$I_{\text{econ}, i}(t)$ 為家戶資源與制度門檻指標，且 $w_{\text{peer}}(a_i) + w_{\text{kin}}(a_i) + w_{\text{inst}}(a_i) = 1$。
+        </div>
+      </div>
 
       <div class="sim-controls">
         <div>
@@ -586,7 +599,7 @@ ightarrow$ 40–50 歲）網絡互動規則設計預覽</h2>
   <!-- TAB 5: Python Code Template -->
   <section id="tab-code" class="tab-panel">
     <div class="card">
-      <h2>美妃可直接使用的「PSFD 多層網絡萃取（Nodes & Edges）」Python 範本</h2>
+      <h2>美妃可直接使用的「PSFD 多層網絡萃取（Nodes &amp; Edges）」Python 範本</h2>
       <p>這段程式碼示範如何從 PSFD 貫時資料中同時萃取出<strong>顯性親屬/配偶邊（Explicit Edges）</strong>與<strong>依 PSFD 同質性規則生成的同儕網絡邊（Empirical Peer Edges）</strong>：</p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode('netScript', this)">複製程式碼</button>
@@ -663,12 +676,16 @@ print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 
 </footer>
 
 <script>
-  // Tab switching
+  // Tab switching (re-typeset MathJax when hidden tabs become visible)
   function switchTab(evt, tabId) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
+    const panel = document.getElementById(tabId);
+    panel.classList.add('active');
     evt.currentTarget.classList.add('active');
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([panel]);
+    }
   }
 
   // Checklist progress
@@ -719,7 +736,7 @@ print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 
              <ul>
                <li><strong>在 20 年演化中的互動功能：</strong>
                  <br>1. <strong>雙邊資源與門檻計算</strong>：結婚／同居後，雙方透過 <code>partner_id</code> 合併計算實質家戶總所得，並共同面對「精緻育兒門檻（<code>child_cost_ratio</code>）」。
-                 <br>2. <strong>夫妻內部協商</strong>：若一方高度傳統（<code>theta_norm = 0.8</code>）、另一方高度個人主義（<code>0.2</code>），生育決策取決於雙方的議價權（如相對所得高低）與母職職場衝突（<code>V04</code>）。</li>
+                 <br>2. <strong>夫妻內部協商</strong>：若一方高度傳統（$\\theta_{\\text{norm}} = 0.8$）、另一方高度個人主義（$0.2$），生育決策取決於雙方的議價權（如相對所得高低）與母職職場衝突（<code>V04</code>）。</li>
              </ul>`
     },
     {
@@ -732,7 +749,7 @@ print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 
     },
     {
       html: `<h3 style="margin-top:0; color:var(--amber);">第四層：同世代同儕與教育／地區圈（實證同質性投影網）</h3>
-             <p><strong>PSFD 資料來源：</strong>依受訪者的 <code>cohort（出生年±3歲） × edu_level（教育程度） × region（居住縣市/都市化）</code>，並根據第三層算出的同質性係數進行連接。</p>
+             <p><strong>PSFD 資料來源：</strong>依受訪者的 <code>cohort</code>（出生年 $\\pm 3$ 歲）$\\times$ <code>edu_level</code>（教育程度）$\\times$ <code>region</code>（居住縣市/都市化），並根據第三層算出的同質性係數進行連接。</p>
              <ul>
                <li><strong>在 20 年演化中的互動功能：</strong>
                  <br><strong>驅動「理想生活樣板」相變的核心引擎！</strong>每個代理人每年都會觀察自己同儕網絡中的「已婚率」與「有子率」。當同儕圈出現「不婚／頂客臨界質量」時，個體不婚的社會偏離成本（Stigma）會迅速歸零，使原本猶豫的代理人也轉向不婚或不生。</li>
@@ -743,7 +760,11 @@ print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 
   function showLayer(idx, el) {
     document.querySelectorAll('.net-card').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
-    document.getElementById('layerDetail').innerHTML = layerData[idx].html;
+    const detailEl = document.getElementById('layerDetail');
+    detailEl.innerHTML = layerData[idx].html;
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([detailEl]);
+    }
   }
 
   // Life-course simulator preview
@@ -755,7 +776,6 @@ print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 
     document.getElementById('peerVal').textContent = peerSingle + '%';
     document.getElementById('kinVal').textContent = kinPress.toFixed(2);
 
-    // Dynamic weights across life course
     let wPeer = stage === 25 ? 0.65 : (stage === 32 ? 0.50 : (stage === 40 ? 0.30 : 0.15));
     let wKin = stage === 25 ? 0.25 : (stage === 32 ? 0.45 : (stage === 40 ? 0.20 : 0.10));
     let wInst = +(1 - wPeer - wKin).toFixed(2);
@@ -775,15 +795,19 @@ print(f"網絡建構完成！共 {len(nodes)} 個個體節點，{len(edges_df)} 
       stageDesc = "【48 歲行為定型與網絡回饋期】個人婚育軌跡已定型，此時該代理人本身轉變為年輕世代眼中的「中生代範例節點」，將其選擇回饋進社會風向場中！";
     }
 
-    document.getElementById('lifeSimOutput').innerHTML = `
+    const outEl = document.getElementById('lifeSimOutput');
+    outEl.innerHTML = `
       <div style="color:#38bdf8; font-weight:700; margin-bottom:0.4rem;">${stageDesc}</div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:0.6rem; margin-top:0.7rem; background:rgba(255,255,255,0.06); padding:0.75rem; border-radius:8px;">
         <div><strong>同儕網絡權重：</strong> ${(wPeer*100).toFixed(0)}%</div>
         <div><strong>原生家庭權重：</strong> ${(wKin*100).toFixed(0)}%</div>
         <div><strong>制度/經濟權重：</strong> ${(wInst*100).toFixed(0)}%</div>
-        <div style="color:#34d399;"><strong>演化後婚育信念 (theta_norm)：</strong> ${updatedNorm}</div>
+        <div style="color:#34d399;"><strong>演化後婚育信念 ($\\theta_{\\text{norm}}$)：</strong> ${updatedNorm}</div>
       </div>
     `;
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([outEl]);
+    }
   }
 
   loadProgress();

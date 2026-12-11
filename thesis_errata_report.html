@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博士論文學術審查與 AI 痕跡勘誤表</title>
+    <style>
+        :root {
+            --primary-color: #1e293b;
+            --accent-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --badge-high-bg: #fee2e2;
+            --badge-high-text: #991b1b;
+            --badge-med-bg: #fef3c7;
+            --badge-med-text: #92400e;
+            --badge-low-bg: #e0f2fe;
+            --badge-low-text: #075985;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 2.5rem 2.5rem 2rem;
+        }
+
+        header h1 {
+            margin: 0 0 0.75rem 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        header .meta {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .summary-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem 2.5rem;
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-box {
+            background: #ffffff;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-box .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 0.25rem;
+        }
+
+        .filter-bar {
+            padding: 1.25rem 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            background-color: #ffffff;
+        }
+
+        .filter-bar span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.45rem 1rem;
+            border: 1px solid var(--border-color);
+            background-color: #f8fafc;
+            color: var(--text-main);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 2.5rem 2.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid #cbd5e1;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1.1rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-high {
+            background-color: var(--badge-high-bg);
+            color: var(--badge-high-text);
+        }
+
+        .badge-med {
+            background-color: var(--badge-med-bg);
+            color: var(--badge-med-text);
+        }
+
+        .badge-low {
+            background-color: var(--badge-low-bg);
+            color: var(--badge-low-text);
+        }
+
+        .location-tag {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .quote-box {
+            background-color: #f1f5f9;
+            border-left: 3px solid #94a3b8;
+            padding: 0.5rem 0.75rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #475569;
+            border-radius: 0 4px 4px 0;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85em;
+            color: #dc2626;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            background-color: #f8fafc;
+        }
+
+        @media print {
+            body { padding: 0; background: #fff; }
+            .container { box-shadow: none; border: none; }
+            .filter-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>博士論文深度審查與 LLM 生成痕跡勘誤表</h1>
+        <div class="meta">
+            <span><strong>論文題目：</strong>Web3 數位資產三維監管架構：STO+ 動態模型與以太坊鏈上實證</span>
+            <span><strong>審查定位：</strong>經濟學系博士論文標準 × AI 生成文本鑑識</span>
+        </div>
+    </header>
+
+    <div class="summary-bar">
+        <div class="stat-box" style="border-left-color: #dc2626;">
+            <div class="label">結構與理論硬傷（極高優先級）</div>
+            <div class="value">5 項</div>
+        </div>
+        <div class="stat-box" style="border-left-color: #d97706;">
+            <div class="label">LLM 文本痕跡與邏輯矛盾（高優先級）</div>
+            <div class="value">6 項</div>
+        </div>
+        <div class="stat-box" style="border-left-color: #0284c7;">
+            <div class="label">引註瑕疵、事實核查與排版異常</div>
+            <div class="value">5 項</div>
+        </div>
+        <div class="stat-box" style="border-left-color: #059669;">
+            <div class="label">核心實證樣本設定</div>
+            <div class="value">2019–2025 日資料 (N=2,556)</div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <span>篩選問題類別：</span>
+        <button class="filter-btn active" onclick="filterTable('all')">全部顯示 (16)</button>
+        <button class="filter-btn" onclick="filterTable('econ')">經濟學理論與實證硬傷 (6)</button>
+        <button class="filter-btn" onclick="filterTable('llm')">LLM 生成文體與結構痕跡 (5)</button>
+        <button class="filter-btn" onclick="filterTable('logic')">論點矛盾與引註事實核查 (3)</button>
+        <button class="filter-btn" onclick="filterTable('format')">排版、標點與檔案完整性 (2)</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="errataTable">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">編號</th>
+                    <th style="width: 11%;">問題類別</th>
+                    <th style="width: 9%;">嚴重程度</th>
+                    <th style="width: 18%;">所在章節與具體位置</th>
+                    <th style="width: 28%;">問題描述與原文痕跡</th>
+                    <th style="width: 29%;">具體指正與修改方向</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 經濟學理論與實證硬傷 -->
+                <tr data-category="econ">
+                    <td><strong>#01</strong></td>
+                    <td>經濟學理論</td>
+                    <td><span class="badge badge-high">極高 (致命)</span></td>
+                    <td>
+                        <span class="location-tag">全篇架構</span><br>
+                        第一至五章（全篇約 100 餘頁）
+                    </td>
+                    <td>
+                        <strong>學科定位錯置（法學論文混充經濟學博士論文）</strong>：掛名經濟學系博士論文，但前五章幾乎全為美國證券法條文詮釋與法學分類論述，僅以「交易成本、資訊不對稱、激勵相容」作為文字修辭，完全缺乏形式化經濟模型與均衡推導。
+                    </td>
+                    <td>
+                        將理論錨定於<strong>資訊經濟學（機制設計）</strong>、<strong>雙邊市場代幣定價（Cong et al., 2021）</strong>與<strong>法經濟學（Rules vs. Standards / 剩餘控制權）</strong>，補入數學模型而非僅堆砌名詞。
+                    </td>
+                </tr>
+
+                <tr data-category="econ">
+                    <td><strong>#02</strong></td>
+                    <td>經濟學理論</td>
+                    <td><span class="badge badge-high">極高 (致命)</span></td>
+                    <td>
+                        <span class="location-tag">第四章 第六節</span><br>
+                        二、利益結構<br>
+                        四、反刷量、反套利機制
+                    </td>
+                    <td>
+                        <strong>「激勵相容」缺乏數學推導與分離均衡證明</strong>：定義了平台方、購買者、貢獻者、投機者四類主體，但僅以文字宣稱鎖定 180 日與實名驗證能防女巫攻擊，未證明參數如何抑制套利。
+                    </td>
+                    <td>
+                        建立<strong>兩期篩選賽局模型（Screening Game）</strong>：設定真實貢獻者與刷量投機者的成本函數與折現因子，求解誘因相容條件（IC），推導出達成<strong>分離均衡（Separating Equilibrium）</strong>的最低鎖定期 $T^*$ 與驗證準成本門檻 $C^*$。
+                    </td>
+                </tr>
+
+                <tr data-category="econ">
+                    <td><strong>#03</strong></td>
+                    <td>經濟學理論</td>
+                    <td><span class="badge badge-high">極高</span></td>
+                    <td>
+                        <span class="location-tag">第四章 第八、九節</span><br>
+                        五、KYC／AML 整合<br>
+                        二、監管成本／三、市場流動性
+                    </td>
+                    <td>
+                        <strong>「批次分帳」破壞同質性與缺乏社會福利分析</strong>：要求不同限制的單位「不得在單一可互換餘額內沖銷」且排除無許可流動池，這會摧毀代幣的同質性（Fungibility）與定價效率；第九節更直接坦承「尚無資料證明淨效益」。
+                    </td>
+                    <td>
+                        1. 建構<strong>微觀市場結構模型</strong>，權衡「資訊不對稱下降」與「批次分割帶來的流動性折價（Liquidity Discount）」。<br>
+                        2. 寫出執法監管、雙幣模型與 STO+ 的<strong>社會福利函數 $W$</strong>，透過參數校準比較各制度下的無謂損失（Deadweight Loss）。
+                    </td>
+                </tr>
+
+                <tr data-category="econ">
+                    <td><strong>#04</strong></td>
+                    <td>計量實證</td>
+                    <td><span class="badge badge-high">極高 (致命)</span></td>
+                    <td>
+                        <span class="location-tag">第六章 第六節</span><br>
+                        三～八小節（ETH 實證分析）
+                    </td>
+                    <td>
+                        <strong>計量模型過於簡陋且遺漏重要控制變數</strong>：僅用 <code>ADF + 單一方程式 OLS-HAC + 雙變數 Granger</code>（N=2,556），完全未控制 BTC 報酬、美股指數、無風險利率與波動率，存在嚴重遺漏變數偏誤，達不到博士論文計量門檻。
+                    </td>
+                    <td>
+                        1. 納入加密資產定價標準控制變數（BTC 報酬、市場因子、VIX、美債殖利率）。<br>
+                        2. 改採<strong>向量誤差修正模型（VECM）</strong>檢驗長期共整合關係，或利用協議升級作為<strong>自然實驗（DID / 結構斷點因果識別）</strong>。
+                    </td>
+                </tr>
+
+                <tr data-category="econ">
+                    <td><strong>#05</strong></td>
+                    <td>計量實證</td>
+                    <td><span class="badge badge-high">極高 (致命)</span></td>
+                    <td>
+                        <span class="location-tag">中文／英文提要</span><br>
+                        <span class="location-tag">第四章 第十一節</span><br>
+                        <span class="location-tag">第六章 第六節</span>
+                    </td>
+                    <td>
+                        <strong>實證「全軍覆沒」卻強行牽強附會（構念效度斷裂）</strong>：OLS-HAC 的 $R^2$ 僅 <strong>0.68%</strong>，21 項 Granger 檢定經 Bonferroni 校正後<strong>全數不顯著</strong>。拿「無許可公有鏈 ETH」跑出不顯著結果，卻硬圓成「支持許可制 STO+ 與內在性」。
+                    </td>
+                    <td>
+                        1. <strong>重新詮釋不顯著結果</strong>：在經濟學上，這證明「協議技術使用需求」與「二級市場投機報酬」在短期高度<strong>分離（Decoupled）</strong>，正是避免將技術功能證券化的依據。<br>
+                        2. 增補 15–20 種不同功能代幣的<strong>追蹤資料（Panel Data）</strong>比較基本面估值彈性。
+                    </td>
+                </tr>
+
+                <tr data-category="econ">
+                    <td><strong>#06</strong></td>
+                    <td>文獻對話</td>
+                    <td><span class="badge badge-med">高</span></td>
+                    <td>
+                        <span class="location-tag">第一章 第三節</span><br>
+                        文獻回顧（一～四小節）
+                    </td>
+                    <td>
+                        <strong>嚴重缺乏現代代幣經濟學頂尖期刊文獻</strong>：經濟學文獻僅引用 1990/2005 年的 Douglass North，完全漏引近年 <em>JF, RFS, JFE, AER</em> 關於 Tokenomics、Staking 與平台代幣定價的核心經濟學文獻。
+                    </td>
+                    <td>
+                        補入並對話 <strong>Cong, Li, & Wang (2021, <em>RFS</em>)</strong>、<strong>Sockin & Xiong (2023, <em>JF</em>)</strong>、<strong>Liu & Tsyvinski (2021, <em>RFS</em>)</strong> 等現代金融與代幣經濟學文獻。
+                    </td>
+                </tr>
+
+                <!-- LLM 生成文體與結構痕跡 -->
+                <tr data-category="llm">
+                    <td><strong>#07</strong></td>
+                    <td>LLM 文體痕跡</td>
+                    <td><span class="badge badge-med">高</span></td>
+                    <td>
+                        <span class="location-tag">中文／英文提要</span><br>
+                        摘要末段（第 3、4 段）
+                    </td>
+                    <td>
+                        <strong>「補丁式」人工拼貼痕跡明顯</strong>：摘要前兩段為流暢的宏觀綜述，但從「本文將 STO+ 限於採 KYC 實名綁定……」及「以三個協議升級日分別切分……」開始，語氣突變為生硬短句，且缺乏轉折銜接。
+                        <div class="quote-box">原文痕跡：「……國際監管競爭之間建立較具彈性與一致性之制度架構。 本文將 STO+ 限於採 KYC 實名綁定……」</div>
+                    </td>
+                    <td>
+                        明顯是為回應口委/審稿意見而要求 AI 生成限制條件後直接貼上。應重寫整份中英文摘要，將研究限制與實證發現有機融入敘事流中。
+                    </td>
+                </tr>
+
+                <tr data-category="llm">
+                    <td><strong>#08</strong></td>
+                    <td>LLM 結構痕跡</td>
+                    <td><span class="badge badge-med">高</span></td>
+                    <td>
+                        <span class="location-tag">第一章 第五、七節</span><br>
+                        <span class="location-tag">第二～六章 章末小結</span>
+                    </td>
+                    <td>
+                        <strong>無限循環的「自我總結」與高密度同義反覆</strong>：在第一章第五節、第七節，以及第二、三、四、五、六章的小結中，反覆背誦幾乎一字不差的「三原則、三維架構、STO+、活動本質測試、技術功能內在性」定義，全文重複逾十次。
+                    </td>
+                    <td>
+                        大刀闊斧刪減重複套話（預計可精簡 20%–30% 冗贅字數）。章末小結應聚焦「本章論證如何推導出下一章的具體假設」，而非重複背誦全篇大綱。
+                    </td>
+                </tr>
+
+                <tr data-category="llm">
+                    <td><strong>#09</strong></td>
+                    <td>LLM 結構痕跡</td>
+                    <td><span class="badge badge-med">高</span></td>
+                    <td>
+                        <span class="location-tag">第三章 第一節</span><br>
+                        三、理想類型與代幣類型化（一）～（五）
+                    </td>
+                    <td>
+                        <strong>極度僵化的「八股文模組化生成」</strong>：投資型、使用型、治理型、支付型、貢獻型五個子項，全部嚴格套用「定義 $ightarrow$ 重要功能 $ightarrow$ 傳統法律適用困難 $ightarrow$ 因此本文所稱之 XX 型代幣係指……」的相同模板。
+                    </td>
+                    <td>
+                        打破機械對稱結構，合併共通性的法理討論，改以<strong>經濟功能光譜表</strong>呈現五類代幣在權利內容、價值來源與風險結構上的差異。
+                    </td>
+                </tr>
+
+                <tr data-category="llm">
+                    <td><strong>#10</strong></td>
+                    <td>LLM 語言痕跡</td>
+                    <td><span class="badge badge-med">中</span></td>
+                    <td>
+                        <span class="location-tag">全篇多處</span><br>
+                        （如第一章第三節、第三章第一、二節、第四章第二節等）
+                    </td>
+                    <td>
+                        <strong>不自然的連接詞誤用與英文翻譯腔</strong>：在語意為「轉折對比」之處，頻繁誤用遞進連接詞「<strong>此外</strong>」或「<strong>同時</strong>」（英文 <em>while / however</em> 的硬譯）；亦出現「其所追問者，是……」等西化句型。
+                        <div class="quote-box">原文痕跡：「支持者認為……；但反對者則指出……」、「……；同時美國 SEC 與部分法院實務並未接受……」（誤用同時表轉折）</div>
+                    </td>
+                    <td>
+                        全面潤飾全篇連接詞，將誤用於轉折語境的「此外」、「同時」精確替換為「然而」、「惟」、「相較之下」或「反之」，消除翻譯腔。
+                    </td>
+                </tr>
+
+                <tr data-category="llm">
+                    <td><strong>#11</strong></td>
+                    <td>LLM 風格痕跡</td>
+                    <td><span class="badge badge-low">中低</span></td>
+                    <td>
+                        <span class="location-tag">第三章 第一節</span><br>
+                        一、資產本質原則之核心理念（第 2 段）
+                    </td>
+                    <td>
+                        <strong>AI 常見的「掉書袋」跨領域硬湊</strong>：在探討金融監管與區塊鏈資產定性時，突然引入亞里斯多德《範疇篇》（Categories）的「本質屬性與偶然屬性」，論證浮誇且與現代證券法經濟實質原則脫節。
+                    </td>
+                    <td>
+                        刪除亞里斯多德哲學段落，直接從法律經濟學的「經濟實質原則（Economic Substance Doctrine）」與財產權理論切入即可。
+                    </td>
+                </tr>
+
+                <!-- 論點矛盾與引註事實核查 -->
+                <tr data-category="logic">
+                    <td><strong>#12</strong></td>
+                    <td>論點內在矛盾</td>
+                    <td><span class="badge badge-high">高</span></td>
+                    <td>
+                        <span class="location-tag">第二章 第二節</span> vs.<br>
+                        <span class="location-tag">第五章 第四節</span> &amp;<br>
+                        <span class="location-tag">第六章 第二節</span>
+                    </td>
+                    <td>
+                        <strong>「去中心化」判準的雙重標準與自我矛盾</strong>：第二章第二節嚴厲批判「去中心化」因多維且動態而不可作為法律測試；但第五章安全港與第六章內在性判準，卻又重新把「控制分散性、無單方控制權」當作核心要件。
+                    </td>
+                    <td>
+                        明確界定概念轉化：說明本文否定的是技術外觀上的「節點數量去中心化」，而將其重構為法經濟學上的<strong>「剩餘控制權測試（Control &amp; Discretion Test）」</strong>，消除前後矛盾。
+                    </td>
+                </tr>
+
+                <tr data-category="logic">
+                    <td><strong>#13</strong></td>
+                    <td>事實與時間軸核查</td>
+                    <td><span class="badge badge-high">極高 (學術倫理)</span></td>
+                    <td>
+                        <span class="location-tag">第二章 第一節</span><br>
+                        一、執法監管的形成背景 &amp; <span class="location-tag">表 2-1</span>
+                    </td>
+                    <td>
+                        <strong>未來事件（2025–2026）之法規與官方文件真實性存疑</strong>：文中引用 <code>SEC, 2026</code>（加密資產聯邦證券法解釋）、<code>GENIUS Act</code>（2025/7/18 成法）及 <code>Digital Asset Market Clarity Act of 2025</code>（2026/5 參院銀行委員會通過）。需嚴防 LLM 編造未來立法進度與官方案號。
+                    </td>
+                    <td>
+                        逐一比對美國國會（Congress.gov）與聯邦公報（Federal Register）之真實法案名稱、通過日期與 SEC 官方 Release Number，確保無任何 AI 幻覺編造之引註。
+                    </td>
+                </tr>
+
+                <tr data-category="logic">
+                    <td><strong>#14</strong></td>
+                    <td>引註格式瑕疵</td>
+                    <td><span class="badge badge-med">中</span></td>
+                    <td>
+                        <span class="location-tag">表 2-1 資料來源</span><br>
+                        <span class="location-tag">第四章 第八節</span>（五、KYC／AML 整合）
+                    </td>
+                    <td>
+                        <strong>引註來源空泛與技術文獻標註不專業</strong>：<br>
+                        1. 表 2-1 資料來源籠統寫 <code>(U.S. SEC, Division of Enforcement, 2026)</code>，執法部門並無涵蓋國會立法的單一文件。<br>
+                        2. 引用 Uniswap v4 許可池標註為 <code>Uniswap Developers, n.d.</code>，博士論文引用核心技術白皮書不應使用「無日期」。
+                    </td>
+                    <td>
+                        1. 表 2-1 應分列 SEC 訴訟新聞稿、法院判決案號與國會法案編號。<br>
+                        2. 將 <code>Uniswap Developers, n.d.</code> 精確修正為 Uniswap v4 官方白皮書（Adams et al., 2023）或附有具體存取日期之技術文件版本。
+                    </td>
+                </tr>
+
+                <!-- 排版、標點與檔案完整性 -->
+                <tr data-category="format">
+                    <td><strong>#15</strong></td>
+                    <td>排版與標點異常</td>
+                    <td><span class="badge badge-low">中</span></td>
+                    <td>
+                        <span class="location-tag">中文提要</span><br>
+                        <span class="location-tag">第四章 第四、五節</span><br>
+                        <span class="location-tag">第六章 第二節（五）</span>
+                    </td>
+                    <td>
+                        <strong>批次取代與多視窗拼貼留下的空格殘骸</strong>：<br>
+                        1. 專有名詞前後殘留半形空格，如「才得列為 貢獻取得型代幣。」、「已驗證的 貢獻取得型代幣 初始列入」（英文 <em>Earned Token</em> 批次取代中文所致）。<br>
+                        2. 第六章第二節第五小點（內在性與監管對稱性）整段開頭多出半形空格縮排。
+                    </td>
+                    <td>
+                        使用文書軟體的「尋找與取代（正規表示法）」功能，全面清除中文全形字元與標點符號之間多餘的半形空格，並統一段落首行縮排格式。
+                    </td>
+                </tr>
+
+                <tr data-category="format">
+                    <td><strong>#16</strong></td>
+                    <td>檔案與目錄完整性</td>
+                    <td><span class="badge badge-high">高</span></td>
+                    <td>
+                        <span class="location-tag">目錄（第 55、133 頁）</span><br>
+                        <span class="location-tag">第六章 第六節（三）末尾</span>
+                    </td>
+                    <td>
+                        <strong>目錄頁碼重疊與文檔後半部截斷</strong>：<br>
+                        1. 目錄中第三章小結與第四章起始頁均為第 55 頁；第六章小結與第七章起始頁均為第 133 頁，顯示尚未完成最終分頁排版。<br>
+                        2. 本檔案在第六章第六節「三、資料庫、研究期間與樣本」末尾處突然截斷，表 6-1 至表 6-6 與第七章、參考文獻均未完整載入。
+                    </td>
+                    <td>
+                        確認原始完整 Word 檔，補齊第六章實證表格（表 6-1 至 6-6）、第七章結論與完整參考文獻列表，並在定稿前重新更新目錄頁碼。
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        產生日期：2026年12月11日 ｜ 審查標的：《Web3 數位資產三維監管架構：STO+ 動態模型與以太坊鏈上實證》
+    </footer>
+</div>
+
+<script>
+    function filterTable(category) {
+        // 更新按鈕狀態
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // 篩選表格列
+        const rows = document.querySelectorAll('#errataTable tbody tr');
+        rows.forEach(row => {
+            if (category === 'all' || row.getAttribute('data-category') === category) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

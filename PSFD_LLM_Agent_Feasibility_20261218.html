@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSFD × LLM Agent 互動模擬可行性與執行指南（池秉聰教授 × 美妃）</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --purple: #5b21b6;
+      --purple-light: #f5f3ff;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+    header h1 { margin: 0 0 0.45rem 0; font-size: 1.68rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .tabs {
+      display: flex; gap: 0.45rem; margin: 1.3rem 0 1rem 0; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;
+    }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent; padding: 0.5rem 0.95rem;
+      border-radius: 8px; font-size: 0.91rem; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.4rem; margin-bottom: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      margin-top: 0; font-size: 1.18rem; border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem; margin-bottom: 0.95rem;
+    }
+    .callout {
+      background: var(--primary-light); border-left: 4px solid var(--primary);
+      padding: 0.85rem 1.05rem; border-radius: 0 8px 8px 0; margin: 0.85rem 0; font-size: 0.92rem;
+    }
+    .callout.warn { background: var(--amber-light); border-left-color: var(--amber); }
+    .callout.ok { background: var(--accent-light); border-left-color: var(--accent); }
+    .callout.purple { background: var(--purple-light); border-left-color: var(--purple); }
+    table { width: 100%; border-collapse: collapse; margin: 0.85rem 0; font-size: 0.89rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.78rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+    .mini-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; background: #fafcff;
+    }
+    .mini-card h3 { margin: 0 0 0.45rem 0; font-size: 1.02rem; color: var(--primary); }
+    .tag {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 6px;
+      font-size: 0.76rem; font-weight: 700; margin-right: 0.35rem;
+    }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-teal { background: #ccfbf1; color: #115e59; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem; border-radius: 10px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.55; margin: 0.75rem 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .inline-code {
+      background: #e2e8f0; color: #0f172a; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em;
+    }
+    .step-box {
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 0.85rem; background: #fff;
+    }
+    .step-box strong { color: var(--accent); }
+    footer { text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>PSFD × LLM Agent 互動模擬可行性與執行指南</h1>
+    <p>淡江大學經濟學系 池秉聰教授研究室 — 給美妃的技術評估、地端開源模型部署與研究藍圖（2026-12-18）</p>
+    <div class="meta-bar">
+      <span class="badge">更新日期：2026-12-18</span>
+      <span class="badge">資料基礎：PSFD nodes (7,549 筆) ＋ edges (17,950 筆)</span>
+      <span class="badge">原型硬體：Mac mini 16GB ＋ Ollama 開源模型</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(event, 'tab-concept')">1. 為什麼要做？（概念與轉換）</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-challenges')">2. 三大挑戰與混合架構解法</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-macmini')">3. Mac mini 16G 地端實作指南</button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-roadmap')">4. 研究分工與對照實驗藍圖</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <section id="tab-concept" class="tab-panel active">
+    <div class="card">
+      <h2>將 PSFD 真實資料轉換成 AI 人格與多層社交網絡</h2>
+      <div class="callout ok">
+        <strong>核心結論：非常可行！</strong> 這正是目前運算社會科學與經濟學 ABM 最前沿的 <strong>LLM-empowered Agent-Based Modeling（Generative Agents）</strong> 方向，能彌補傳統數學效用函數難以捕捉的「心理轉折、語言協商與社群風向」。
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>① 靜態與動態屬性 $\rightarrow$ AI 人格卡 (System Prompt)</h3>
+          <p style="font-size:0.9rem; margin:0 0 0.5rem 0;">將 <span class="inline-code">nodes_agents.csv</span> 內的出生年、性別、教育程度、月薪、手足數（<span class="inline-code">only</span> / <span class="inline-code">two_plus</span>）、居住縣市、婚姻狀態與 <span class="inline-code">theta_norm</span> 分數，直接組合成自然語言背景：</p>
+          <div class="callout" style="margin:0; font-size:0.86rem;">
+            「你是一位 1990 年生、住台北市、大學畢業的女性上班族，目前單身，月薪 42,000 元，家裡有兩個兄弟姊妹，父母偶爾會催婚，但你對『一定要結婚』的信念偏低。」
+          </div>
+        </div>
+        <div class="mini-card">
+          <h3>② 多層關係邊 $\rightarrow$ 誰跟誰對話的權限與權重</h3>
+          <p style="font-size:0.9rem; margin:0 0 0.5rem 0;">透過 <span class="inline-code">edges_network.csv</span> 決定每輪（如每 1–2 年）的互動對象與影響權重：</p>
+          <ul style="font-size:0.89rem; margin:0; padding-left:1.2rem;">
+            <li><strong>原生家庭對話</strong>（<span class="inline-code">kinship</span> 權重 1.0）：接收父母催生壓力（<span class="inline-code">C01</span>）與傳統價值觀。</li>
+            <li><strong>伴侶協商</strong>（<span class="inline-code">spouse</span> 權重 1.0）：討論雙薪所得池、房租與育兒成本分配。</li>
+            <li><strong>同儕風向</strong>（<span class="inline-code">peer</span> 權重 0.6）：交換對單身、頂客、生子的真實焦慮與滿意度。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>每一輪 AI 的標準化輸出設計（方便 Python 統計與畫圖）</h2>
+      <p style="font-size:0.91rem; margin-top:0;">為了避免 AI 只吐出難以量化的長篇大論，建議在 Prompt 中要求每輪結束時同時輸出「簡短內心獨白」與「固定格式 JSON」：</p>
+      <pre><code>{
+  "year": 2012,
+  "agent_id": "100220",
+  "inner_thought": "今年雖然薪水小幅調升到 28,000，但身邊大學同學也幾乎都還沒結婚，感覺不用急。",
+  "new_theta_norm": 0.45,
+  "marriage_intent": "wait",
+  "fertility_intent": "none",
+  "key_reason": "economic_and_peer_norm"
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-challenges" class="tab-panel">
+    <div class="card">
+      <h2>實務必遇的 3 個挑戰與「混合架構（Hybrid ABM）」解法</h2>
+      <p style="font-size:0.91rem; margin-top:0;">若直接把 7,549 個 AI 同時丟進去自由聊天 20 輪（20 年），成本與不穩定性會過高，因此我們採用務實可控的混合架構：</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">挑戰項目</th>
+            <th style="width:35%;">實際風險</th>
+            <th style="width:45%;">務實解法（研究可落地）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Token 成本與運算時間</strong></td>
+            <td>7,549 人 $\times$ 20 年 $\times$ 每輪多次對話，若全數打雲端 API，費用與等待時間會暴增。</td>
+            <td><strong>分層抽樣 ＋ 地端開源模型</strong>：先抽 <strong>100–300 人</strong>的黃金追蹤群（20–30 歲滿 20 年子樣本）做 LLM 模擬，並利用 <strong>Mac mini + Ollama</strong> 零成本開發與測試。</td>
+          </tr>
+          <tr>
+            <td><strong>2. AI 自身的現代價值觀偏誤</strong></td>
+            <td>LLM 內建訓練資料偏 2020 年代都會進步價值觀，若直接模擬 2005 年的 25 歲青年，容易「過於不婚不生」。</td>
+            <td><strong>強制注入時代背景（Temporal Grounding）</strong>：每輪 Prompt 明確鎖定年份與當年環境，例如：「現在是 2005 年，當時多數人仍認為 30 歲前結婚是常態，尚未有智慧型手機與 IG。」</td>
+          </tr>
+          <tr>
+            <td><strong>3. 輸出不穩定（幻覺與難量化）</strong></td>
+            <td>自由文字難以直接彙整成「總生育率」或「信念演化曲線」做實證校準。</td>
+            <td><strong>強制結構化 JSON 輸出</strong>：規定模型輸出固定數值欄位（如 <span class="inline-code">new_theta_norm</span>、<span class="inline-code">marriage_intent</span>），由 Python 直接接手繪圖與統計檢定。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-macmini" class="tab-panel">
+    <div class="card">
+      <h2>Mac mini 16GB 地端開源模型配置與效能評估</h2>
+      <div class="callout">
+        <strong>硬體定位：</strong>Apple Silicon 統一記憶體架構非常適合跑地端 LLM。16GB 記憶體扣除 macOS 基本開銷後，尚有約 <strong>10–12 GB 可用空間</strong>，跑 <strong>7B–9B（4-bit 量化）</strong> 中文開源模型相當順暢且<strong>完全零 API 費用</strong>。
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>推薦模型（4-bit 量化）</th>
+            <th>記憶體佔用</th>
+            <th>優勢與適用情境</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Qwen2.5-7B-Instruct</strong><br><span class="tag tag-teal">首選推薦</span></td>
+            <td>約 5–6 GB</td>
+            <td>繁體中文語感與社會脈絡理解力最強，結構化 JSON 輸出穩定度高。</td>
+          </tr>
+          <tr>
+            <td><strong>Gemma-2-9B-it</strong></td>
+            <td>約 6–7 GB</td>
+            <td>邏輯推理與角色扮演細膩，適合「夫妻協商」與「父母催婚」心理拉鋸對話。</td>
+          </tr>
+          <tr>
+            <td><strong>Llama-3.1-8B-Instruct</strong></td>
+            <td>約 5–6 GB</td>
+            <td>對通用 JSON 指令遵守度高，適合後續直接串接批次統計分析。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:1.05rem; margin:1.1rem 0 0.5rem 0;">三階段標準學術算力工作流</h3>
+      <div class="step-box">
+        <strong>Stage 1｜原型開發與單家庭測試（Mac mini 16G）</strong><br>
+        挑選 <span class="inline-code">100200</span> 或 <span class="inline-code">100220</span> 等追蹤最完整的 3–5 人家庭個案，幾十秒到一兩分鐘即可跑完 10–20 輪互動，快速調校 System Prompt 與時代背景設定。
+      </div>
+      <div class="step-box">
+        <strong>Stage 2｜中規模前導模擬（100–300 人，Mac mini 16G 夜間批次）</strong><br>
+        確認格式零 bug 後，利用夜間掛機跑 100–300 人黃金樣本，省電、安靜且零額外費用。
+      </div>
+      <div class="step-box">
+        <strong>Stage 3｜大規模正式跑數（7,549 人全樣本，雲端 GPU / 國網中心）</strong><br>
+        將同一套已驗證的 Python 腳本移至 <strong>Google Colab（GPU）</strong> 或國科會／學校算力主機執行完整樣本與多組敏感度分析。
+      </div>
+
+      <h3 style="font-size:1.05rem; margin:1.1rem 0 0.4rem 0;">快速啟動指令（Ollama）</h3>
+      <pre><code># 1. 安裝 Ollama 後於終端機拉取並啟動模型
+ollama run qwen2.5:7b
+
+# 2. Python 即可透過本地端點呼叫
+# POST http://localhost:11434/api/chat</code></pre>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section id="tab-roadmap" class="tab-panel">
+    <div class="card">
+      <h2>2027 新研究計畫提案：方法論對照實驗藍圖</h2>
+      <div class="callout purple">
+        <strong>研究亮點：</strong>用同一批 PSFD 初始節點與四層網絡，系統性比較「數學公式型 ABM」與「LLM 人格互動型 ABM」從 20–30 歲推演 20 年到 40–50 歲的解釋力差異！
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>比較組別</th>
+            <th>核心機制</th>
+            <th>主要檢驗指標</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>對照組 A：規則型 ABM</strong></td>
+            <td>既有的 Python 數學權重模型（用公式更新 $\theta_{\text{norm}}$ 與婚育機率）。</td>
+            <td rowspan="2" style="vertical-align:middle;">比對 <strong>2005、2015、2023 年</strong>橫斷面與 20 年生命週期軌跡，檢驗兩者對台灣世代「不婚、晚婚、少子化」的貼合度與轉折點解釋力。</td>
+          </tr>
+          <tr>
+            <td><strong>實驗組 B：LLM 人格互動 ABM</strong></td>
+            <td>注入 PSFD 屬性與時代背景，透過 <span class="inline-code">kinship</span> / <span class="inline-code">spouse</span> / <span class="inline-code">peer</span> 對話演化並輸出 JSON。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>接下來可以馬上啟動的小步試跑（Pilot Test）</h2>
+      <ul style="font-size:0.92rem; padding-left:1.3rem; margin:0;">
+        <li><strong>先決資料準備（美妃）</strong>：持續推進前次會議清單（清理極端薪資值、確認 <span class="inline-code">theta_norm</span> 與 <span class="inline-code">C01</span> 來源），同時挑出 1–2 組資料最完整的追蹤家庭（如 <span class="inline-code">100200</span> 或 <span class="inline-code">100220</span>）作為第一批測試名單。</li>
+        <li><strong>極簡原型測試（老師 × Mac mini）</strong>：在 Mac mini 安裝 Ollama 並拉下 <span class="inline-code">qwen2.5:7b</span>，寫一支約 80 行的 Python 測試腳本，讓 3–5 位家庭成員進行對話並觀察輸出的 <span class="inline-code">inner_thought</span> 與 <span class="inline-code">new_theta_norm</span> 是否貼近台灣現實。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  淡江大學經濟學系 池秉聰教授研究室 ｜ PSFD × LLM Agent 互動模擬分享頁（2026-12-18）
+</footer>
+
+<script>
+  function switchTab(evt, tabId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById(tabId);
+    panel.classList.add('active');
+    evt.currentTarget.classList.add('active');
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([panel]);
+    }
+  }
+</script>
+</body>
+</html>

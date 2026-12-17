@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 國科會專題研究計畫討論紀要與執行藍圖（v3.0 勞動資料盤點與方向收斂版）</title>
+    <!-- MathJax for clean equation rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #0d9488;
+            --accent-bg: #f0fdfa;
+            --warn: #b45309;
+            --warn-bg: #fffbeb;
+            --alert: #be123c;
+            --alert-bg: #fff1f2;
+            --info: #1d4ed8;
+            --info-bg: #eff6ff;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.15);
+            margin-bottom: 2rem;
+        }
+        header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+        }
+        header p {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+            position: sticky;
+            top: 0.5rem;
+            z-index: 10;
+            background: rgba(248, 250, 252, 0.94);
+            backdrop-filter: blur(8px);
+            padding: 0.6rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .nav-pills a {
+            text-decoration: none;
+            color: var(--primary);
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .nav-pills a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .nav-pills a.new-tab {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-bg);
+        }
+        .nav-pills a.new-tab:hover {
+            background: var(--accent);
+            color: white;
+        }
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        section.highlight-sec {
+            border: 2px solid var(--accent);
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+        h3 {
+            color: var(--primary-light);
+            font-size: 1.1rem;
+            margin: 1.25rem 0 0.6rem 0;
+        }
+        p { margin-bottom: 0.9rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.45rem; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin: 1rem 0;
+        }
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            background: #fcfdfe;
+        }
+        .card.highlight {
+            border-color: var(--accent);
+            background: var(--accent-bg);
+        }
+        .card.info {
+            border-color: #60a5fa;
+            background: var(--info-bg);
+        }
+        .card.warn {
+            border-color: #f59e0b;
+            background: var(--warn-bg);
+        }
+        .card.alert {
+            border-color: #fb7185;
+            background: var(--alert-bg);
+        }
+        .card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.93rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.75rem 0.9rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        tr:nth-child(even) td { background-color: #fafbfc; }
+        .formula-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            background: #e2e8f0;
+            color: #334155;
+            margin-right: 0.35rem;
+        }
+        .tag.econ { background: #dbeafe; color: #1e40af; }
+        .tag.data { background: #ccfbf1; color: #0f766e; }
+        .tag.flex { background: #fef3c7; color: #92400e; }
+        .tag.fix { background: #ffe4e6; color: #be123c; }
+        details {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 0.75rem;
+            background: #ffffff;
+        }
+        summary {
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::before {
+            content: "▸ ";
+            color: var(--accent);
+            font-weight: bold;
+        }
+        details[open] summary::before { content: "▾ "; }
+        details .detail-body {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.6rem;
+            background: #fff;
+            transition: background 0.15s;
+        }
+        .checklist li:hover { background: #f8fafc; }
+        .checklist input[type="checkbox"] {
+            margin-top: 0.3rem;
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .editable-note {
+            width: 100%;
+            min-height: 90px;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 0.85rem;
+            font-family: inherit;
+            font-size: 0.94rem;
+            color: var(--text);
+            background: #fcfdfe;
+            margin-top: 0.5rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="badge">國科會（NSTC）經濟學門專題研究計畫・工作底稿與討論紀要（v3.0 勞動資料盤點與方向收斂版）</div>
+        <h1>先打底還是先用 AI？跨世代科技接觸歷程與人才梯隊斷層之代理人基模擬</h1>
+        <p>定位：<strong>H15B0 人力資源（主攻勞動經濟學）</strong>・整合「勞動部官方微觀調查 ＋ 跨世代追蹤資料」與「異質性代理人模型（ABM）」之動態政策模擬</p>
+    </header>
+
+    <nav class="nav-pills">
+        <a href="#sec-latest" class="new-tab">★ 本次討論：勞動端方向收斂與資料盤點</a>
+        <a href="#sec1">1. 核心問題與學門定位</a>
+        <a href="#sec2">2. 理論脈絡與核心假說</a>
+        <a href="#sec3">3. 微觀經濟數學模型</a>
+        <a href="#sec4">4. 勞動部與跨資料庫拼圖</a>
+        <a href="#sec5">5. 反事實政策模擬實驗</a>
+        <a href="#sec6">6. 接下來可執行任務清單</a>
+    </nav>
+
+    <!-- SECTION LATEST: CONVERGENCE ON LABOR ECONOMICS & DATA AUDIT -->
+    <section id="sec-latest" class="highlight-sec">
+        <h2>★ 本次討論最新進展：收斂至「勞動經濟學」與台灣勞動部微觀調查盤點</h2>
+        <p>本次師生對談進一步釐清了國科會申請學門的現實限制與資料策略：因經濟學門（H15）子領域中並無獨立的「教育」代碼，團隊決議將研究重心正式<strong>聚焦於勞動經濟學（<code>H15B0：人力資源</code>）</strong>，重新評估原有青少年／數位調查的比重，並全面盤點了多項可用於校準 ABM 企業與青年行為的<strong>勞動部／SRDA 官方調查資料</strong>。</p>
+
+        <div class="grid-2">
+            <div class="card info">
+                <h4><span class="tag econ">策略收斂</span> 聚焦勞動市場（H15B0）而非純教育</h4>
+                <p><strong>決策共識</strong>：經濟學門下最貼合本案的代碼為 <strong><code>H15B0：人力資源</code></strong>。因此，原本偏重學齡前與青少年的「青少年成長歷程／數位調查」將退居輔助背景，改把核心資料與模型資源集中於<strong>「初入職場青年（15–29 歲）之求職行為」與「企業端之招募、訓練、調薪與人員流動」</strong>。</p>
+            </div>
+
+            <div class="card warn">
+                <h4><span class="tag fix">關鍵盲點發現</span> 台灣官方調查「AI 指標落後時代」</h4>
+                <p><strong>現象觀察</strong>：檢視勞動部至 <strong>113–114 年（2024–2025 年）</strong>的最新調查問卷（包含職業訓練概況、青年就業狀況等），發現<strong>幾乎完全缺乏直接詢問 AI 衝擊或應用的題項</strong>（例如：離職原因或訓練困難皆未列 AI 選項）。</p>
+                <p><strong>研究價值轉化</strong>：這反而是計畫書中極佳的實證痛點論述——正因為台灣官方統計尚未即時追蹤 AI 衝擊，更凸顯本研究透過<strong>「O*NET/GPT 任務曝險指標 ＋ ABM 代理人基模型」</strong>進行前瞻性政策壓力測試的不可替代性。</p>
+            </div>
+        </div>
+
+        <h3>📊 本次新盤點之五大勞動端資料清單與可用性評估</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:22%;">調查資料庫名稱</th>
+                    <th style="width:14%;">期間 / 樣本</th>
+                    <th style="width:28%;">關鍵欄位與可萃取資訊</th>
+                    <th style="width:18%;">取得難易度 / 狀態</th>
+                    <th style="width:18%;">本計畫應用定位</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. 勞動部《15–29 歲青年勞工就業狀況調查》</strong></td>
+                    <td>113 年 (2024) 等歷年；約 <strong>4,000 人</strong></td>
+                    <td>求職管道、期望薪資、離職原因、<strong>初次尋職考量因素</strong>（工作穩定性最高，其餘為學以致用、學習技能、薪資福利、通勤；無 AI 選項；部分題項跳答多，有效樣本約 1,000–2,000 多筆）</td>
+                    <td><span class="tag data">可申請</span><br>SRDA 線上申請</td>
+                    <td>校準 ABM 中<strong>青年代理人之求職行為、保留工資與就業偏好</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>2. 勞動部《員工動向調查》</strong>（職類別／薪資／流動）</td>
+                    <td>歷年長序列（89–96 年起等公/民營）</td>
+                    <td>行業別、公司規模、<strong>進用男女人数、辭職／解僱／退休人數與學歷</strong>、內部員額結構、<strong>調薪第一順位原因</strong>（生產力與表現良好、留才與吸引人才）</td>
+                    <td><span class="tag data">可申請</span><br>SRDA 收藏可申請</td>
+                    <td>校準 ABM 中<strong>企業代理人之招募、離職、挖角與調薪誘因</strong>，並觀察歷年產業消長</td>
+                </tr>
+                <tr>
+                    <td><strong>3. 勞動部《職業訓練概況調查》</strong></td>
+                    <td>100–114 年 (2011–2025)</td>
+                    <td>事業單位僱用人數與年齡層分布、年度教育訓練辦理情況、<strong>職業訓練困難與原因</strong>、企業對員工技能之期待（114 年仍無 AI 相關題項）</td>
+                    <td><span class="tag data">可申請</span><br>SRDA 線上申請</td>
+                    <td>校準企業端<strong>「師徒培訓意願 $m_{j,t}$」與內部培訓成本／障礙參數</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>4. 勞動部《114 年 7 月職類別薪資調查》</strong></td>
+                    <td>114 年 7 月 (2025)</td>
+                    <td>各職業類別之薪資水準與結構分布</td>
+                    <td><span class="tag flex">公開統計／調查</span><br>已納入檢視</td>
+                    <td>對照不同職業 AI 曝險度，觀察<strong>薪資分化與降薪／減編風險</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>5. 教育部《大專校院畢業生流向追蹤調查》</strong></td>
+                    <td>跨學年度畢業生</td>
+                    <td>畢業生升學／就業流向與初入職場薪資銜接</td>
+                    <td><span class="tag fix">取得困難</span><br>學生申請遭拒，待老師評估是否發函詢問</td>
+                    <td>列為<strong>選配／強化項</strong>；若無法取得則改以 PSFD ＋ 青年就業調查替代</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="sec1">
+        <h2>一、 核心問題意識、題目與申請學門定位</h2>
+        <p>計畫正式定案由<strong>《先打底還是先用 AI？跨世代科技接觸歷程與人才梯隊斷層之代理人基模擬》</strong>出發，主攻國科會經濟學門 <strong><code>H15B0：人力資源</code>（勞動經濟學與人力資本）</strong>。核心痛點在於：自 2023 年生成式 AI 普及後，企業面臨「初階人才底層判斷力不足、表象書面能力虛胖」與「AI 算力成本驟降」的雙重變化，誘發<strong>「年資偏向型技術變革（Seniority-Biased Technological Change）」</strong>與<strong>「人才管線公地悲劇（Talent Pipeline Tragedy）」</strong>。</p>
+
+        <div class="grid-2">
+            <div class="card highlight">
+                <h4><span class="tag econ">主攻學門</span> H15B0：人力資源</h4>
+                <p>扣緊青年失業（整體 3 倍）、企業縮減初階招募與師徒培訓外部性（庇古學徒補貼）。審査委員對 PSFD、員工動向調查、青年就業調查等勞動資料庫最為熟悉。</p>
+            </div>
+            <div class="card">
+                <h4><span class="tag data">次選／方法特色</span> H15A3：數理與數量方法</h4>
+                <p>於摘要與關鍵字明確標註<strong>計算經濟學（ABM）</strong>與<strong>跨資料庫條件分布校準</strong>，凸顯方法論嚴謹性，並補足台灣官方調查缺乏 AI 指標的現實缺口。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec2">
+        <h2>二、 理論脈絡與核心研究假說（Core Hypotheses）</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:24%;">假說名稱</th>
+                    <th>核心經濟機制與預期實證／模擬結果</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>H1：技術接觸順序假說</strong><br><span class="tag data">跨世代差異</span></td>
+                    <td>相較於過早依賴數位輔助的世代，「先建立無輔助基礎認知與人際互動、於高教或初入職場始接觸數位工具」的世代，在面對 AI 產業轉型時展現最高的跨職類流動彈性與薪資成長動能。</td>
+                </tr>
+                <tr>
+                    <td><strong>H2：表象與真實產值背離假說</strong><br><span class="tag econ">勞動供需錯配</span></td>
+                    <td>若缺乏「無輔助能力驗證門檻」，初入職場青年雖能藉 AI 產出高水準書面報告（表象虛胖），但其真實邊際產值低於除錯監督成本與薪資預期，內生誘發企業削減初階職缺。</td>
+                </tr>
+                <tr>
+                    <td><strong>H3：人才管線公地悲劇假說</strong><br><span class="tag econ">跨期市場失靈</span></td>
+                    <td>在放任基準賽局下，企業搭便車（只挖資深、不養新人）導致短期青年失業攀升；進入第 $t+5$ 至 $t+10$ 期後，隨資深世代退休且公共人才池乾涸，全產業陷入資深人力枯竭與總產出下滑。</td>
+                </tr>
+                <tr>
+                    <td><strong>H4：雙軌政策互補假說</strong><br><span class="tag flex">政策最適解</span></td>
+                    <td>單靠無條件就業補貼無法扭轉企業誘因；唯有結合<strong>「教育／認證端：階段性無輔助能力考核」</strong>與<strong>「勞動端：綁定結構化師徒訓練之庇古學徒補貼」</strong>之雙軌政策，方能以最低財政成本恢復人才梯隊再生產。</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec3">
+        <h2>三、 微觀經濟數學模型設定（Micro-Foundation）</h2>
+        <div class="formula-box">
+            <strong>1. 工人養成期（$t=0$）：表象產出 vs. 真實底層判斷力</strong><br>
+            令 $\theta_i$ 為基礎能力與非認知資本，$\tau_i \in [0,1]$ 為養成期過早依賴 AI 輔助之強度：
+            $$Y_{i,0}^{\text{sup}} = \theta_i^{\alpha}(1 + \gamma \tau_i), \qquad h_{i,1} = A_0 \left[ \eta \theta_i^{\rho} + (1-\eta)(1-\tau_i)^{\rho} \right]^{\frac{1}{\rho}}, \quad \rho \le 1$$
+        </div>
+        <div class="formula-box">
+            <strong>2. 企業生產函數與人才管線演化（公地悲劇核心）</strong><br>
+            企業 $j$ 結合資深專家 $L_{j,t}^S$、初階員工 $L_{j,t}^J$ 與 AI 算力 $K_{j,t}^{\text{AI}}$ 生產，內部資深人才演化受外部挖角率 $q_j$ 影響：
+            $$Q_{j,t} = Z_j \left( L_{j,t}^S \right)^{\beta} \left[ \alpha_J \left( \bar{h}_{j,t}^J L_{j,t}^J \right)^{\sigma} + (1 - \alpha_J) \left( \psi K_{j,t}^{\text{AI}} \right)^{\sigma} \right]^{\frac{1-\beta}{\sigma}}$$
+            $$L_{j,t+1}^S = (1 - \delta_S - q_j) L_{j,t}^S + \pi(\bar{h}_{j,t}^J, m_{j,t}) L_{j,t}^J + H_{j,t}^{S,\text{ext}}$$
+        </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec4">
+        <h2>四、 勞動經濟導向之多源資料融合藍圖（已更新）</h2>
+        <p>因應計畫聚焦至 <strong>H15B0 勞動經濟學</strong>，資料骨架調整為<strong>「勞工供給端（PSFD ＋ 青年勞工調查）」×「企業需求端（員工動向 ＋ 職業訓練概況 ＋ 職類別薪資）」</strong>雙軌對接：</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:20%;">模型模組</th>
+                    <th style="width:30%;">核心對應資料庫</th>
+                    <th style="width:50%;">校準目標與參數萃取</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>勞工供給端與家庭脈絡</strong></td>
+                    <td><strong>PSFD</strong>（RI 5,494 人 ＋ RCI 14,660 人）<br>＋ <strong>勞動部《15–29 歲青年勞工就業狀況調查》</strong></td>
+                    <td>青年求職管道、期望薪資分布、初次尋職考量權重（穩定性、學以致用、學習技能、薪資）、跨世代教育與婚姻狀態背景。</td>
+                </tr>
+                <tr>
+                    <td><strong>企業需求端與培訓賽局</strong></td>
+                    <td><strong>勞動部《員工動向調查》</strong><br>＋ <strong>《職業訓練概況調查》</strong><br>＋ <strong>《職類別薪資調查》</strong></td>
+                    <td>企業規模與行業別分布、男女進用／辭職／退休人數與學歷、調薪原因（表現 vs. 留才）、職業訓練困難與成本。</td>
+                </tr>
+                <tr>
+                    <td><strong>AI 任務曝險與外部錨點</strong></td>
+                    <td><strong>O*NET / GPT 任務曝險指標</strong><br>＋ <strong>主計總處《人力資源調查》</strong></td>
+                    <td>彌補台灣官方調查缺乏 AI 題項之缺口；並以人力資源調查之年齡 $\times$ 性別 $\times$ 教育分布進行 IPF 事後分層加權。</td>
+                </tr>
+                <tr>
+                    <td><strong>輔助參考／選配</strong></td>
+                    <td>學姐既有「去技能化（Deskilling）」文獻與資料<br>＋ <strong>教育部畢業生流向（視取得狀況）</strong></td>
+                    <td>由博士生與老師共同確認學姐既有資料之可用性，作為 AI 認知退化參數之實證輔助依據。</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec5">
+        <h2>五、 反事實政策模擬實驗設計</h2>
+        <details open>
+            <summary>實驗一：勞動端單邊干預 —— 庇古學徒制薪資補貼（Pigouvian Apprenticeship Subsidy）</summary>
+            <div class="detail-body">
+                針對提供結構化師徒訓練（$m_{j,t} \ge \underline{m}$）的企業發放薪資補貼 $s_t$，透過網格搜尋找出使企業恢復招募新人的<strong>最小臨界補貼費率 $s^*$</strong>，並檢驗道德風險。
+            </div>
+        </details>
+        <details>
+            <summary>實驗二：教育端單邊干預 —— 認知保護期與無輔助能力驗證（Sequenced Scaffolding）</summary>
+            <div class="detail-body">
+                模擬高教與職業認證實施「分階段 AI 解鎖」與「無網路實作／口頭問答考核」，提升新生代底層判斷力 $h_{i,1}$，檢驗能否自發改善招募均衡。
+            </div>
+        </details>
+        <details>
+            <summary>實驗三：組織與制度創新 —— AI 對抗性審計訓練與產業公會共訓池</summary>
+            <div class="detail-body">
+                結合《職業訓練概況調查》之企業訓練困境，模擬由產業公會成立「新兵共訓聯盟」分攤單一企業被挖角風險（內部化 $q_j$）。
+            </div>
+        </details>
+        <details>
+            <summary>實驗四：雙軌最適組合與「不可逆臨界點（Point of No Return）」壓力測試</summary>
+            <div class="detail-body">
+                同步啟動教育門檻與學徒補貼，並測試延遲介入（衝擊後第 1、3、5、8 年），計算產業「初階／資深比例」跌破何種水位後陷入長期鎖定效應。
+            </div>
+        </details>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec6">
+        <h2>六、 接下來可執行的具體任務清單（Actionable Next Steps）</h2>
+        <p>依據本次對談結論，立即推進以下四項優先工作（可直接勾選追蹤進度）：</p>
+
+        <h3>📥 Phase 1：SRDA 勞動調查申請與既有資料確認（本週立即執行）</h3>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" id="t1">
+                <label for="t1"><strong>線上申請勞動部三大 SRDA 資料庫</strong>：由博士生透過學校帳號以「研究用途」提出申請——(1) <strong>《15–29 歲青年勞工就業狀況調查》</strong>、(2) <strong>《員工動向調查》</strong>（多年度）、(3) <strong>《職業訓練概況調查》</strong>，並記錄各年度問卷跳答邏輯與有效樣本數。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t2">
+                <label for="t2"><strong>追蹤「去技能化」學姐既有資料與畢業生流向</strong>：博士生先傳回目前已撰寫之進度文件；老師重新檢視國科會／學姐之前提供的「去技能化（Deskilling）」相關資料並同步給博士生；另由老師評估是否協助發函詢問教育部《大專校院畢業生流向追蹤調查》取得管道（目前學生柏光申請遭拒）。</label>
+            </li>
+        </ul>
+
+        <h3>🔧 Phase 2：PSFD 原型修正與勞動端變數對接（第 2 週）</h3>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" id="t3">
+                <label for="t3"><strong>完成 PSFD 分年份分布圖與家庭網絡修補</strong>：修正入場年齡截斷造成的跨波次混疊，利用家庭戶號串接 RI 與 RCI 補齊 <code>linked_partner</code> 與親子關聯，並對照《人力資源調查》計算 IPF 母體縮放權重。</label>
+            </li>
+            <li>
+                <input type="checkbox" id="t4">
+                <label for="t4"><strong>萃取勞動部調查之關鍵參數表</strong>：整理《15–29 歲青年勞工就業狀況調查》之期望薪資與尋職考量權重，以及《員工動向調查》之行業離職率／調薪原因，對接 O*NET/GPT AI 任務曝險指標。</label>
+            </li>
+        </ul>
+
+        <h3>💻 Phase 3：Python ABM 核心賽局原型（Toy Model）跑圖（第 3 週）</h3>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" id="t5">
+                <label for="t5"><strong>產出 CM03 計畫書「圖 6–圖 8」初步測試圖表</strong>：將企業跨期招募與 AI 替代賽局植入模擬框架，跑出 30 期迭代曲線，展示「無干預人才斷層」與「雙軌政策介入」之對比。</label>
+            </li>
+        </ul>
+
+        <label style="font-size:0.88rem; font-weight:600; color:var(--primary); display:block; margin-top:1rem;">📝 臨時備忘錄（可記錄申請進度或與老師對接事項）：</label>
+        <textarea class="editable-note" placeholder="在此記錄 SRDA 申請單號、學姐去技能化資料檔名、或下次 meeting 待確認問題..."></textarea>
+    </section>
+
+    <footer>
+        2026 國科會專題研究計畫討論整理文件（v3.0）・已納入勞動經濟學方向收斂與勞動部調查盤點・可隨時依申請與跑圖進度修訂
+    </footer>
+</div>
+</body>
+</html>

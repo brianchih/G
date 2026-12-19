@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美妃交辦事項互動工作台 v2｜SRDA 資料庫更新 × 五大主題篩選 × PSFD × 尼特啃老 × LLM Agent</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --purple: #5b21b6;
+      --purple-light: #f5f3ff;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #fff;
+      padding: 2rem 1.5rem 1.8rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    header h1 { margin: 0 0 0.4rem 0; font-size: 1.65rem; letter-spacing: 0.01em; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.95rem; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.81rem;
+    }
+
+    /* Sticky progress toolbar */
+    .toolbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.75rem 0;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+    }
+    .toolbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .progress-group { display: flex; align-items: center; gap: 0.85rem; flex: 1; min-width: 260px; }
+    .progress-text { font-weight: 700; font-size: 0.88rem; color: var(--primary); white-space: nowrap; }
+    .progress-bg { flex: 1; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      transition: width 0.28s ease;
+    }
+    .actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid transparent; border-radius: 8px; padding: 0.42rem 0.8rem;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-teal { background: var(--accent); color: #fff; }
+    .btn-teal:hover { background: #0d9488; }
+    .btn-ghost { background: #f8fafc; color: var(--muted); border-color: var(--border); }
+    .btn-ghost:hover { background: #e2e8f0; color: var(--text); }
+
+    /* Filters */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1rem 0; align-items: center;
+    }
+    .chip {
+      background: #fff; border: 1px solid var(--border); color: var(--muted);
+      padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Section cards */
+    .section-title {
+      font-size: 1.08rem; font-weight: 700; color: #1e293b;
+      margin: 1.35rem 0 0.65rem 0; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-red { background: var(--danger); }
+    .dot-amber { background: var(--amber); }
+    .dot-purple { background: var(--purple); }
+
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+      transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    }
+    .task-card:hover { box-shadow: 0 4px 12px rgba(15,23,42,0.07); }
+    .task-card[data-status="done"] {
+      background: #f0fdf4;
+      border-left-color: #16a34a;
+      opacity: 0.92;
+    }
+    .task-card[data-status="doing"] {
+      border-left-color: #d97706;
+    }
+    .task-card[data-status="blocked"] {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .task-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .task-left { display: flex; align-items: flex-start; gap: 0.7rem; flex: 1; min-width: 260px; }
+    .task-num {
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 0.82rem;
+      min-width: 30px; height: 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .task-num.cat-clean { background: var(--danger); }
+    .task-num.cat-research { background: var(--amber); }
+    .task-num.cat-llm { background: var(--purple); }
+    .task-heading { font-size: 1.03rem; font-weight: 700; margin: 0 0 0.25rem 0; }
+    .task-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      display: inline-block; padding: 0.12rem 0.5rem; border-radius: 6px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .tag-red { background: #fee2e2; color: #991b1b; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+    .tag-teal { background: #ccfbf1; color: #115e59; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+
+    .status-select {
+      padding: 0.32rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1;
+      font-size: 0.82rem; font-weight: 600; background: #fff; cursor: pointer;
+    }
+
+    .subtasks {
+      list-style: none; padding: 0; margin: 0.85rem 0 0.75rem 0;
+      display: grid; gap: 0.45rem;
+    }
+    .subtask-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      padding: 0.45rem 0.65rem; border-radius: 8px; background: #f8fafc;
+      border: 1px solid #e2e8f0; font-size: 0.89rem; cursor: pointer;
+    }
+    .subtask-item input {
+      margin-top: 0.28rem; width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer;
+    }
+    .subtask-item.checked span {
+      text-decoration: line-through; color: #64748b;
+    }
+
+    .note-area {
+      width: 100%; min-height: 54px; padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.86rem;
+      background: #fff; resize: vertical;
+    }
+    .note-label {
+      font-size: 0.79rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 0.25rem;
+    }
+
+    .files-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.2rem 1.35rem; margin: 1.4rem 0;
+    }
+    .files-card h3 { margin: 0 0 0.6rem 0; font-size: 1rem; color: var(--primary); }
+    .file-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.65rem; }
+    .file-pill {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;
+      padding: 0.65rem 0.85rem; font-size: 0.85rem;
+    }
+    .file-pill code { font-weight: 700; color: var(--primary); display: block; margin-bottom: 0.2rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      padding: 0.65rem 1.1rem; border-radius: 9px; font-size: 0.86rem; font-weight: 600;
+      opacity: 0; transform: translateY(10px); transition: all 0.25s; pointer-events: none; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { text-align: center; padding: 1.6rem 1rem 2.2rem 1rem; color: var(--muted); font-size: 0.83rem; }
+    @media print {
+      .toolbar, .filter-bar, .toast { display: none !important; }
+      .task-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>美妃交辦事項互動工作台（v2）</h1>
+    <p>淡江大學經濟學系 池秉聰教授研究室 ｜ SRDA 資料庫更新與五大主題篩選 × PSFD 資料清理 × 尼特／啃老分析 × SES 異質性 × LLM Agent 原型測試</p>
+    <div class="meta-bar">
+      <span class="badge">更新日期：2026-12-19</span>
+      <span class="badge">可勾選子任務 ＋ 狀態切換 ＋ 回報備忘自動儲存</span>
+      <span class="badge">支援一鍵複製回報摘要給老師</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="progress-group">
+      <span class="progress-text" id="progressText">總進度：0 / 16 子項 (0%)</span>
+      <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-teal" onclick="copyReport()">複製回報摘要</button>
+      <button class="btn btn-primary" onclick="exportJSON()">匯出紀錄 (JSON)</button>
+      <button class="btn btn-ghost" onclick="window.print()">列印 / 存 PDF</button>
+      <button class="btn btn-ghost" onclick="resetAll()">重設全部</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="filter-bar">
+    <button class="chip active" onclick="filterTasks('all', this)">全部任務 (6)</button>
+    <button class="chip" onclick="filterTasks('clean', this)">一、SRDA 資料庫更新與資料清理 (3)</button>
+    <button class="chip" onclick="filterTasks('research', this)">二、新議題資料萃取 (2)</button>
+    <button class="chip" onclick="filterTasks('llm', this)">三、LLM 前導測試配合 (1)</button>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-title" data-sec="clean"><span class="dot dot-red"></span> 一、SRDA 資料庫更新與既有資料清理（優先處理）</div>
+
+  <!-- Task 1 (Updated) -->
+  <article class="task-card" data-id="t1" data-cat="clean" data-status="todo">
+    <div class="task-top">
+      <div class="task-left">
+        <span class="task-num cat-clean">1</span>
+        <div>
+          <h3 class="task-heading">更新 SRDA 相關資料庫至 Google 雲端硬碟並產出五大主題篩選清單</h3>
+          <div class="task-tags">
+            <span class="tag tag-red">高優先</span>
+            <span class="tag tag-blue">SRDA 更新</span>
+            <span class="tag tag-teal">PSFD / TIGPS / KIT</span>
+          </div>
+        </div>
+      </div>
+      <select class="status-select" onchange="changeStatus('t1', this.value)">
+        <option value="todo">待處理</option>
+        <option value="doing">進行中</option>
+        <option value="blocked">卡住／待確認</option>
+        <option value="done">已完成</option>
+      </select>
+    </div>
+    <ul class="subtasks">
+      <li class="subtask-item"><input type="checkbox" id="t1_s1" onchange="toggleSub(this)"><span>請美妃協助將 <strong>SRDA</strong> 中相關的資料庫更新上傳至 <strong>Google 雲端硬碟</strong>（包含<strong>家庭動態調查 PSFD</strong>、<strong>TIGPS</strong> 與 <strong>KIT</strong> 等資料庫的最新波次與編碼檔）。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t1_s2" onchange="toggleSub(this)"><span>執行 <code>fix_psfd_mojibake_and_filter.py</code> 或對應檢索腳本，修復 <code>PSFD_變數與編碼表總整理.xlsx</code> 內早期波次的 Big5/Latin-1 亂碼（另存新檔）。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t1_s3" onchange="toggleSub(this)"><span>確認產出<strong>五大主題篩選清單</strong>：<strong>托育與育兒支出、親子陪伴與家務、工時與勞動時間、數位產品與網路、健康與醫療可近性</strong>。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t1_s4" onchange="toggleSub(this)"><span>檢查自動生成的互動式 HTML 清單內容是否完整、有無遺漏重要波次或關鍵字。</span></li>
+    </ul>
+    <label class="note-label">執行紀錄／遇到問題（自動儲存）：</label>
+    <textarea class="note-area" id="note_t1" placeholder="例如：已更新 PSFD/TIGPS/KIT 至 Google 雲端硬碟、五大主題變數篩選完成筆數..." oninput="saveState()"></textarea>
+  </article>
+
+  <!-- Task 2 -->
+  <article class="task-card" data-id="t2" data-cat="clean" data-status="todo">
+    <div class="task-top">
+      <div class="task-left">
+        <span class="task-num cat-clean">2</span>
+        <div>
+          <h3 class="task-heading">清理異常薪資值與釐清缺值定義</h3>
+          <div class="task-tags">
+            <span class="tag tag-red">高優先</span>
+            <span class="tag tag-teal">panel 資料</span>
+          </div>
+        </div>
+      </div>
+      <select class="status-select" onchange="changeStatus('t2', this.value)">
+        <option value="todo">待處理</option>
+        <option value="doing">進行中</option>
+        <option value="blocked">卡住／待確認</option>
+        <option value="done">已完成</option>
+      </select>
+    </div>
+    <ul class="subtasks">
+      <li class="subtask-item"><input type="checkbox" id="t2_s1" onchange="toggleSub(this)"><span>清理 <code>panel</code> 中極端月薪值（如 80 萬、100 萬、870 萬），並建立 2009–2010 等年份的級距（<code>band</code>）還原規則。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t2_s2" onchange="toggleSub(this)"><span>明確切分<strong>「確定無工作（0 元）」</strong>與<strong>「有工作但未填薪資（Missing）」</strong>，避免後續誤判失業率或尼特族比例。</span></li>
+    </ul>
+    <label class="note-label">執行紀錄／遇到問題：</label>
+    <textarea class="note-area" id="note_t2" placeholder="記錄清理筆數或級距還原方式..." oninput="saveState()"></textarea>
+  </article>
+
+  <!-- Task 3 -->
+  <article class="task-card" data-id="t3" data-cat="clean" data-status="todo">
+    <div class="task-top">
+      <div class="task-left">
+        <span class="task-num cat-clean">3</span>
+        <div>
+          <h3 class="task-heading">核對同戶配對、變數來源與模擬樣本差異</h3>
+          <div class="task-tags">
+            <span class="tag tag-red">高優先</span>
+            <span class="tag tag-blue">編碼核對</span>
+          </div>
+        </div>
+      </div>
+      <select class="status-select" onchange="changeStatus('t3', this.value)">
+        <option value="todo">待處理</option>
+        <option value="doing">進行中</option>
+        <option value="blocked">卡住／待確認</option>
+        <option value="done">已完成</option>
+      </select>
+    </div>
+    <ul class="subtasks">
+      <li class="subtask-item"><input type="checkbox" id="t3_s1" onchange="toggleSub(this)"><span>釐清 <code>1002</code> 戶同戶配對不一致原因（為何僅第 2 位小孩配到父母 ID）。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t3_s2" onchange="toggleSub(this)"><span>追溯 <code>theta_norm</code> 與 <code>C01</code> proxy 生成邏輯與原始問卷題號，並確認 <code>attribute</code>、<code>pay_conflict</code> 等欄位定義。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t3_s3" onchange="toggleSub(this)"><span>檢視互動模擬器「跨波回填」與「僅入交叉（278 筆）」兩組初始分數的母體篩選差異。</span></li>
+    </ul>
+    <label class="note-label">執行紀錄／遇到問題：</label>
+    <textarea class="note-area" id="note_t3" placeholder="記錄 Codex 回覆或編碼確認結果..." oninput="saveState()"></textarea>
+  </article>
+
+  <!-- SECTION 2 -->
+  <div class="section-title" data-sec="research"><span class="dot dot-amber"></span> 二、新議題資料萃取與分析準備</div>
+
+  <!-- Task 4 -->
+  <article class="task-card" data-id="t4" data-cat="research" data-status="todo">
+    <div class="task-top">
+      <div class="task-left">
+        <span class="task-num cat-research">4</span>
+        <div>
+          <h3 class="task-heading">「尼特族／啃老族」辨識標籤與狀態轉移矩陣</h3>
+          <div class="task-tags">
+            <span class="tag tag-amber">新議題</span>
+            <span class="tag tag-teal">貫時追蹤</span>
+          </div>
+        </div>
+      </div>
+      <select class="status-select" onchange="changeStatus('t4', this.value)">
+        <option value="todo">待處理</option>
+        <option value="doing">進行中</option>
+        <option value="blocked">卡住／待確認</option>
+        <option value="done">已完成</option>
+      </select>
+    </div>
+    <ul class="subtasks">
+      <li class="subtask-item"><input type="checkbox" id="t4_s1" onchange="toggleSub(this)"><span>依操作化定義標記出<strong>尼特族（NEET）</strong>、<strong>同住依賴型啃老族</strong>與<strong>微薪啃老族</strong>。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t4_s2" onchange="toggleSub(this)"><span>回 PSFD 原始問卷檢索<strong>「是否接受父母金錢資助／經濟援助」</strong>題組，補足「離家但拿錢」盲點。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t4_s3" onchange="toggleSub(this)"><span>用現有追蹤樣本試跑<strong>「20–30 歲 → 40–50 歲 尼特／啃老狀態轉移矩陣」</strong>，交叉比較父母所得、手足數（<code>only/one/two_plus</code>）與單身／無子率。</span></li>
+    </ul>
+    <label class="note-label">執行紀錄／初步觀察：</label>
+    <textarea class="note-area" id="note_t4" placeholder="記錄找到的資助題號或轉移矩陣初步趨勢..." oninput="saveState()"></textarea>
+  </article>
+
+  <!-- Task 5 -->
+  <article class="task-card" data-id="t5" data-cat="research" data-status="todo">
+    <div class="task-top">
+      <div class="task-left">
+        <span class="task-num cat-research">5</span>
+        <div>
+          <h3 class="task-heading">SES 多維度異質性指標對應</h3>
+          <div class="task-tags">
+            <span class="tag tag-amber">新議題</span>
+            <span class="tag tag-blue">SRDA 題號對齊</span>
+          </div>
+        </div>
+      </div>
+      <select class="status-select" onchange="changeStatus('t5', this.value)">
+        <option value="todo">待處理</option>
+        <option value="doing">進行中</option>
+        <option value="blocked">卡住／待確認</option>
+        <option value="done">已完成</option>
+      </select>
+    </div>
+    <ul class="subtasks">
+      <li class="subtask-item"><input type="checkbox" id="t5_s1" onchange="toggleSub(this)"><span>確認如何以<strong>父母教育程度 × 家戶所得與工時型態 × 居住城鄉</strong>建立多維度 SES 分群。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t5_s2" onchange="toggleSub(this)"><span>將「育兒時間擠壓」、「數位陪伴型態（學習型 vs. 疲憊型數位保母）」與「基本健康醫療可近性」對齊到 PSFD / TIGPS / KIT 具體問卷題號。</span></li>
+    </ul>
+    <label class="note-label">執行紀錄／對應題號：</label>
+    <textarea class="note-area" id="note_t5" placeholder="記錄各構面已找到的題號..." oninput="saveState()"></textarea>
+  </article>
+
+  <!-- SECTION 3 -->
+  <div class="section-title" data-sec="llm"><span class="dot dot-purple"></span> 三、前導測試配合事項（LLM Agent 互動模擬）</div>
+
+  <!-- Task 6 -->
+  <article class="task-card" data-id="t6" data-cat="llm" data-status="todo">
+    <div class="task-top">
+      <div class="task-left">
+        <span class="task-num cat-llm">6</span>
+        <div>
+          <h3 class="task-heading">挑選黃金追蹤家庭名單（供 Mac mini Ollama 原型測試）</h3>
+          <div class="task-tags">
+            <span class="tag tag-purple">LLM 實驗</span>
+            <span class="tag tag-teal">qwen2.5:7b</span>
+          </div>
+        </div>
+      </div>
+      <select class="status-select" onchange="changeStatus('t6', this.value)">
+        <option value="todo">待處理</option>
+        <option value="doing">進行中</option>
+        <option value="blocked">卡住／待確認</option>
+        <option value="done">已完成</option>
+      </select>
+    </div>
+    <ul class="subtasks">
+      <li class="subtask-item"><input type="checkbox" id="t6_s1" onchange="toggleSub(this)"><span>從追蹤最完整的樣本中，挑出 1–2 組代表性家庭個案（如 <code>100200</code> 或 <code>100220</code>）。</span></li>
+      <li class="subtask-item"><input type="checkbox" id="t6_s2" onchange="toggleSub(this)"><span>確認家庭成員基本屬性齊全（父母、子女、手足），方便老師在 Mac mini 16G 上進行 3–5 人對話與信念演化原型測試。</span></li>
+    </ul>
+    <label class="note-label">挑選的家庭戶號／備註：</label>
+    <textarea class="note-area" id="note_t6" placeholder="填入建議的戶號與樣本特色..." oninput="saveState()"></textarea>
+  </article>
+
+  <!-- Reference Files -->
+  <section class="files-card">
+    <h3>相關參考檔案（可同步檢視）</h3>
+    <div class="file-list">
+      <div class="file-pill">
+        <code>PSFD_Meeting_Tasks_v2_20261219.html</code>
+        完整復盤與 T1–T10 任務進度追蹤板
+      </div>
+      <div class="file-pill">
+        <code>PSFD_LLM_Agent_Feasibility_20261218.html</code>
+        LLM 互動模擬可行性與 Mac mini 地端部署指南
+      </div>
+      <div class="file-pill">
+        <code>fix_psfd_mojibake_and_filter.py</code>
+        Big5 亂碼修復與五大主題變數篩選 Colab 腳本
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">已複製！</div>
+
+<footer>
+  淡江大學經濟學系 池秉聰教授研究室 ｜ 美妃交辦事項互動工作台 v2（資料自動儲存在本機瀏覽器）
+</footer>
+
+<script>
+  const STORAGE_KEY = 'meifei_action_board_v2_20261219';
+  const subCheckboxes = Array.from(document.querySelectorAll('.subtasks input[type="checkbox"]'));
+  const taskCards = Array.from(document.querySelectorAll('.task-card'));
+  const noteAreas = Array.from(document.querySelectorAll('.note-area'));
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function updateProgress() {
+    const total = subCheckboxes.length;
+    const done = subCheckboxes.filter(c => c.checked).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progressText').textContent = `總進度：${done} / ${total} 子項 (${pct}%)`;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function toggleSub(cb) {
+    cb.closest('.subtask-item').classList.toggle('checked', cb.checked);
+    const card = cb.closest('.task-card');
+    const cbs = Array.from(card.querySelectorAll('.subtasks input[type="checkbox"]'));
+    const sel = card.querySelector('.status-select');
+    if (cbs.every(x => x.checked)) {
+      sel.value = 'done';
+      card.dataset.status = 'done';
+    } else if (cbs.some(x => x.checked) && card.dataset.status === 'todo') {
+      sel.value = 'doing';
+      card.dataset.status = 'doing';
+    } else if (!cbs.some(x => x.checked) && card.dataset.status === 'done') {
+      sel.value = 'todo';
+      card.dataset.status = 'todo';
+    }
+    updateProgress();
+    saveState();
+  }
+
+  function changeStatus(taskId, status) {
+    const card = document.querySelector(`.task-card[data-id="${taskId}"]`);
+    card.dataset.status = status;
+    saveState();
+  }
+
+  function filterTasks(cat, btn) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    taskCards.forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+    document.querySelectorAll('.section-title').forEach(sec => {
+      sec.style.display = (cat === 'all' || sec.dataset.sec === cat) ? '' : 'none';
+    });
+  }
+
+  function saveState() {
+    const state = { checks: {}, status: {}, notes: {} };
+    subCheckboxes.forEach(c => state.checks[c.id] = c.checked);
+    taskCards.forEach(card => state.status[card.dataset.id] = card.dataset.status);
+    noteAreas.forEach(n => state.notes[n.id] = n.value);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadState() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) { updateProgress(); return; }
+    try {
+      const state = JSON.parse(raw);
+      subCheckboxes.forEach(c => {
+        c.checked = !!(state.checks && state.checks[c.id]);
+        c.closest('.subtask-item').classList.toggle('checked', c.checked);
+      });
+      taskCards.forEach(card => {
+        const st = (state.status && state.status[card.dataset.id]) || 'todo';
+        card.dataset.status = st;
+        card.querySelector('.status-select').value = st;
+      });
+      noteAreas.forEach(n => {
+        if (state.notes && state.notes[n.id] !== undefined) n.value = state.notes[n.id];
+      });
+    } catch (e) {}
+    updateProgress();
+  }
+
+  function buildReportText() {
+    const statusMap = { todo: '待處理', doing: '進行中', blocked: '卡住/待確認', done: '已完成' };
+    const total = subCheckboxes.length;
+    const done = subCheckboxes.filter(c => c.checked).length;
+    let lines = [`【美妃交辦事項進度回報】(${new Date().toLocaleDateString('zh-TW')})`, `整體子項進度：${done}/${total} (${Math.round((done/total)*100)}%)`, ''];
+    taskCards.forEach(card => {
+      const num = card.querySelector('.task-num').textContent;
+      const title = card.querySelector('.task-heading').textContent;
+      const st = statusMap[card.dataset.status] || '待處理';
+      const cbs = Array.from(card.querySelectorAll('.subtasks input[type="checkbox"]'));
+      const d = cbs.filter(x => x.checked).length;
+      lines.push(`${num}. ${title} — [${st}] (${d}/${cbs.length})`);
+      const note = card.querySelector('.note-area').value.trim();
+      if (note) lines.push(`   備註：${note}`);
+    });
+    return lines.join('\n');
+  }
+
+  function copyReport() {
+    const text = buildReportText();
+    navigator.clipboard.writeText(text).then(() => showToast('已複製進度回報摘要，可直接貼給老師！'))
+      .catch(() => { alert(text); });
+  }
+
+  function exportJSON() {
+    saveState();
+    const data = localStorage.getItem(STORAGE_KEY) || '{}';
+    const blob = new Blob([data], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'meifei_tasks_v2_backup_20261219.json';
+    a.click();
+    showToast('已匯出 JSON 紀錄檔');
+  }
+
+  function resetAll() {
+    if (!confirm('確定要清除所有勾選與備註嗎？')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    subCheckboxes.forEach(c => {
+      c.checked = false;
+      c.closest('.subtask-item').classList.remove('checked');
+    });
+    taskCards.forEach(card => {
+      card.dataset.status = 'todo';
+      card.querySelector('.status-select').value = 'todo';
+    });
+    noteAreas.forEach(n => n.value = '');
+    updateProgress();
+    showToast('已重設全部項目');
+  }
+
+  loadState();
+</script>
+</body>
+</html>

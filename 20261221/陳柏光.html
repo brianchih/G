@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳柏光 論文研究討論與專案會報 (2026/12/21 當週)</title>
+    <style>
+        :root {
+            --primary-color: #0f766e;
+            --secondary-color: #14b8a6;
+            --accent-color: #0284c7;
+            --warning-color: #d97706;
+            --purple-color: #7c3aed;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .warning-box {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--warning-color);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--accent-color);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .extend-box {
+            background-color: #f5f3ff;
+            border-left: 4px solid var(--purple-color);
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #ccfbf1;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+
+        .badge-ext {
+            display: inline-block;
+            background-color: #ede9fe;
+            color: var(--purple-color);
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="../index.html" class="btn-back">⬅ 回學術研討總目錄 (index.html)</a>
+
+    <header>
+        <h1>陳柏光 研究討論與專案會報 (2026/12/21 當週)</h1>
+        <p>主題：SRDA《人力運用調查》2000–2025 年實證、AI 暴露度 Q1–Q5 分群對照、少子化干擾剝離與工時結構演變</p>
+    </header>
+
+    <div class="grid">
+        <!-- 本週核心進度 1：AI 暴露度 Q1-Q5 與美國 Stanford 研究差異 -->
+        <div class="card card-full">
+            <h2>📊 本週進度一：AI 暴露度 (Q1–Q5) 分群與美國 Stanford 研究比較</h2>
+            <div class="highlight-box">
+                <strong>台灣 Q1（最低暴露度）下降幅度反超 Q5（最高暴露度），主因受少子化與職業分類顆粒度影響：</strong><br>
+                柏光自 SRDA 取得 <strong>2000–2025 年《人力運用調查》</strong>（每年 5 月家戶抽樣，約 5 萬筆／年），並參考史丹佛大學（Stanford）分類法將台灣職業分為 Q1（最低暴露，如基礎農林、組裝）至 Q5（最高暴露，如文書、會計、商業），以 <strong>2022 年為基期（=100）</strong>繪製就業指數。初步結果與美國呈現顯著差異：
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>比較面向</th>
+                        <th>美國（Stanford / ADP 資料）</th>
+                        <th>台灣（SRDA 人力運用調查）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>資料頻率與抽樣</strong></td>
+                        <td>月資料，固定追蹤大型企業（約 500 家）全職員工，樣本量龐大。</td>
+                        <td>年資料，家戶抽樣（每年約 5 萬筆），初期含打工／兼職。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>職業分類顆粒度</strong></td>
+                        <td>6 碼細分，達數百種職業別。</td>
+                        <td>分類較粗，僅約 <strong>38 類職業</strong>，可能稀釋單一職類衝擊。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q1 vs. Q5 趨勢</strong></td>
+                        <td>高暴露度（Q5）且年輕族群就業下降最快。</td>
+                        <td><strong>Q1 下降最多，其次為 Q5</strong>，Q2–Q4 相較 2022 年皆為上升；排除打工／兼職改為純全職後，Q1 與 Q5 差距縮小、趨勢更貼近美國，但顯著性仍偏低。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>年輕族群下降主因</strong></td>
+                        <td>反映 AI 替代與初階職缺縮減。</td>
+                        <td>40 歲以下就業人數下降比例（約 7% 多）與台灣<strong>少子化</strong>造成之年輕就業人口佔比降幅幾乎一致。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 本週核心進度 2：2000-2025 長期結構、產業消長與工時 -->
+        <div class="card">
+            <h2>🏭 2000–2025 長期結構與產業消長</h2>
+            <div class="info-box">
+                <strong>總體就業趨勢與 AI 相關產業觀察：</strong><br>
+                • <strong>長期曲線：</strong>2000–2025 年就業總數整體穩步上升，僅在 2000 年網路泡沫、2008 年金融海嘯及新冠疫情期間出現明顯回檔（註：2000 年初有一段為月資料，已加總轉為年平均處理）。<br>
+                • <strong>農林漁牧萎縮：</strong>主要產業中幾乎皆呈成長（住宿餐飲、教育等增幅明顯），僅農林漁牧大幅下滑；主因為<strong>農業機械化與農地集中轉型</strong>（早期工業化替代，而非 AI）。<br>
+                • <strong>AI 相關產業與工程師：</strong>「半導體與電子零組件」大幅上升，「電腦程式設計與資訊服務」穩步成長，僅「電腦電子及光學製品」微幅下滑；2010 年代職業分類改版後，拆出的<strong>「科學、工程與資通訊專業人員」</strong>呈明顯上升趨勢。
+            </div>
+        </div>
+
+        <!-- 本週核心進度 3：工時演變與資料限制 -->
+        <div class="card">
+            <h2>⏱️ 工時結構演變與調查資料限制</h2>
+            <div class="warning-box">
+                <strong>週工時下滑與 2025 年薪資欄位缺漏：</strong><br>
+                • <strong>每週工時趨勢：</strong>2000 年後每週工時收斂至約 44 小時（週休二日、加班減少），工作 50 小時以上比例持續下降；2021 年出現半數樣本僅 30 小時，判斷與<strong>疫情衝擊</strong>高度相關。<br>
+                • <strong>AI 產業工時與白領差異：</strong>AI 相關產業工時雖略高於平均，但因含「電子零組件」產線輪班，尚未拉開顯著差距。白領受惠 AI 提升效率後可能減少實質工作負荷，但難以單從工時數字衡量「摸魚／工作生活品質提升」。<br>
+                • <strong>2025 年問卷變動：</strong>2025 年調查改採問卷加網路調查，<strong>取消薪資調查欄位</strong>，後續若要剝離少子化改看收入結構，目前僅能分析至 <strong>2024 年</strong>。
+            </div>
+        </div>
+
+        <!-- 延伸建議與後續深化方向 -->
+        <div class="card card-full">
+            <h2>💡 指導延伸建議：剝離少子化干擾與深化論文識別</h2>
+            <div class="extend-box">
+                <ol>
+                    <li>
+                        <span class="badge-ext">剝離少子化</span> <strong>改用「薪資份額／加權收入」或「勞動參與率」分析（截至 2024 年）：</strong><br>
+                        因 2025 年缺乏薪資數據，建議先利用 2000–2024 年資料計算「分齡×AI 暴露度」的<strong>實質薪資變化率</strong>與<strong>各年齡層勞動參與率／失業率</strong>，藉此消除「年輕人母體人數變少」的少子化干擾。
+                    </li>
+                    <li>
+                        <span class="badge-ext">全職樣本對齊</span> <strong>全面固定為「全職工作者」並對照「DID 雙重差分」設計：</strong><br>
+                        本週已證實排除打工／兼職後結果更貼近美國。建議固定全職樣本，將 2022 年後（2023–2025）設為政策介入期，比較「高暴露年輕人 (Q5×Young)」相較於「高暴露資深者 (Q5×Senior)」及「低暴露年輕人」的相對變化。
+                    </li>
+                    <li>
+                        <span class="badge-ext">資料缺口註記</span> <strong>明確記錄 SRDA 資料改版與分類斷點：</strong><br>
+                        在論文研究方法章節中，應清楚交代三大資料特性：(1) 2000 年初月資料轉換為年平均之處理方式；(2) 2010 年代職業分類改版前後的銜接（拆分資通訊專業人員）；(3) 2025 年問卷改制導致缺乏薪資欄位之限制。
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 近期工作待辦清單 -->
+        <div class="card card-full">
+            <h2>📋 近期工作待辦清單 (Action Items)</h2>
+            <ol>
+                <li>
+                    <strong>進行 2000–2024 年分齡薪資與加權收入分析：</strong><br>
+                    針對 2024 年以前的薪資資料進行 CPI 平減，檢驗各年齡層與暴露度組別在剔除少子化人數影響後的真實薪資變化。
+                </li>
+                <li>
+                    <strong>固定「純全職樣本」重繪核心指數圖表：</strong><br>
+                    將排除兼職與打工後的 Q1–Q5 分群指數圖、年齡×暴露度交叉圖定稿，確認與美國 Stanford 研究趨勢之異同。
+                </li>
+                <li>
+                    <strong>補齊日、韓、港比較或完善台灣分類說明：</strong><br>
+                    清楚彙整「台灣僅 38 類職業分類」導致 Q1/Q5 差異稀釋的論述，強化碩士論文的實證貢獻。
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 淡江大學 經濟學系 - 陳柏光 研究專案紀錄</p>
+    </footer>
+</div>
+
+</body>
+</html>

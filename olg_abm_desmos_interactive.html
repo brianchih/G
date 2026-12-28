@@ -164,12 +164,12 @@
     <h2>模組一：巢狀 CES 生產函數（AI 如何取代初階、互補資深？）</h2>
     <p>在計畫書「二、研究方法」中，企業 $j$ 結合資深人力 $H^S$、初階人力 $H^J$ 與 AI 算力資本 $K^{AI}$ 之產出函數為：</p>
     <div class="formula-box">
-      $$Y_{j,t} = A_j \left[ lpha_S \left(H_{j,t}^Sight)^ho + (1-lpha_S) \left( \gamma \left(H_{j,t}^Jight)^\sigma + (1-\gamma) \left(\phi_t K_{j,t}^{AI}ight)^\sigma ight)^{ho/\sigma} ight]^{1/ho}$$
+      $$Y_{j,t} = A_j \left[ \alpha_S \left(H_{j,t}^S\right)^\rho + (1-\alpha_S) \left( \gamma \left(H_{j,t}^J\right)^\sigma + (1-\gamma) \left(\phi_t K_{j,t}^{AI}\right)^\sigma \right)^{\rho/\sigma} \right]^{1/\rho}$$
     </div>
     <div class="param-grid">
       <div class="param-item"><strong>$\sigma \in (0, 1]$（AI–初階替代彈性）：</strong>越接近 $1$，代表 AI 與初階標準化任務越容易<strong>完全替代</strong>；越接近 $0$ 越互補。</div>
       <div class="param-item"><strong>$\phi_t$（AI 效率／成本崩跌）：</strong>$\phi_t$ 越高代表同樣預算能買到越多 AI 算力（呼應推理成本年跌 13–50 倍）。</div>
-      <div class="param-item"><strong>$ho &lt; 0$（資深互補性）：</strong>控制資深人力與「AI–初階複合體」之間的互補程度；負值越深，AI 越強越凸顯資深判斷力稀缺。</div>
+      <div class="param-item"><strong>$\rho &lt; 0$（資深互補性）：</strong>控制資深人力與「AI–初階複合體」之間的互補程度；負值越深，AI 越強越凸顯資深判斷力稀缺。</div>
     </div>
 
     <div class="btn-row">
@@ -192,10 +192,10 @@
     <h2>模組二：企業培訓之期望淨現值 ENPV（挖角風險 $q$ 與只挖不養均衡）</h2>
     <p>企業決定「要不要花錢從零培訓新人」，取決於期望淨現值（ENPV）是否大於 $0$：</p>
     <div class="formula-box">
-      $$	ext{ENPV}_j^{	ext{train}} = eta (1 - q_{j,t}) \left[ MP_{j,t+1}^S - w_{t+1}^S ight] - \left[ C_j^{	ext{train}} + \left(w_t^J - MP_{j,t}^Jight) ight]$$
+      $$\text{ENPV}_j^{\text{train}} = \beta (1 - q_{j,t}) \left[ MP_{j,t+1}^S - w_{t+1}^S \right] - \left[ C_j^{\text{train}} + \left(w_t^J - MP_{j,t}^J\right) \right]$$
     </div>
     <div class="param-grid">
-      <div class="param-item"><strong>$q$（外部挖角風險，橫軸）：</strong>員工成為熟手後被高薪挖角的機率。台灣青年轉職意願約 $30.2\% \sim 33.9\%$（即 $q pprox 0.30 \sim 0.34$）。</div>
+      <div class="param-item"><strong>$q$（外部挖角風險，橫軸）：</strong>員工成為熟手後被高薪挖角的機率。台灣青年轉職意願約 $30.2\% \sim 33.9\%$（即 $q \approx 0.30 \sim 0.34$）。</div>
       <div class="param-item"><strong>$C$（單位培訓成本）：</strong>微型企業缺乏專責部門，成本高於大企業；<strong>B0 共訓補貼</strong>就是直接壓低 $C$。</div>
       <div class="param-item"><strong>$S_b$（留任掛鉤補貼）：</strong>若勞工留任滿期，政府補貼企業，相當於拉高有效留任收益、讓臨界挖角率往右移。</div>
     </div>
@@ -211,7 +211,7 @@
     </div>
 
     <div class="guide-tip">
-      <strong>怎麼看這張圖？</strong> 橫軸是<strong>外部挖角風險 $q$（$0$ 到 $1$）</strong>，縱軸是企業培訓新人的<strong>期望淨現值 $	ext{ENPV}(q)$</strong>。黑色虛線標示台灣實證轉職意願區間（<strong>$q = 0.32$</strong>）。只要藍線在 $q = 0.32$ 處<strong>低於 $0$（落入紅底虧損區）</strong>，單一企業的理性選擇就是「<strong>停招新人、直接挖角熟手</strong>」！點擊「<strong>B0 共訓＋留任補貼</strong>」觀察直線如何上移，讓 $q=0.32$ 重新回到獲利培訓區。
+      <strong>怎麼看這張圖？</strong> 橫軸是<strong>外部挖角風險 $q$（$0$ 到 $1$）</strong>，縱軸是企業培訓新人的<strong>期望淨現值 $\text{ENPV}(q)$</strong>。黑色虛線標示台灣實證轉職意願區間（<strong>$q = 0.32$</strong>）。只要藍線在 $q = 0.32$ 處<strong>低於 $0$（落入紅底虧損區）</strong>，單一企業的理性選擇就是「<strong>停招新人、直接挖角熟手</strong>」！點擊「<strong>B0 共訓＋留任補貼</strong>」觀察直線如何上移，讓 $q=0.32$ 重新回到獲利培訓區。
     </div>
   </section>
 
@@ -234,11 +234,8 @@
     lockViewport: false
   });
 
-  // 設定初始視窗範圍
   calcCES.setMathBounds({ left: -0.5, right: 10, bottom: -0.3, top: 8.5 });
 
-  // 使用 Desmos 支援的單字母參數：
-  // s = sigma (AI-初階替代彈性), r = rho (資深互補), p = phi (AI效率), k = K_AI, H = H^S (資深), a = alpha_S, g = gamma
   calcCES.setExpressions([
     { id: 'H_val', latex: 'H = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
     { id: 'k_val', latex: 'k = 1.5', sliderBounds: { min: 0.1, max: 5, step: 0.1 } },
@@ -247,11 +244,8 @@
     { id: 'r_val', latex: 'r = -0.5', sliderBounds: { min: -2.0, max: -0.05, step: 0.05 } },
     { id: 'a_val', latex: 'a = 0.5', sliderBounds: { min: 0.1, max: 0.9, step: 0.05 } },
     { id: 'g_val', latex: 'g = 0.5', sliderBounds: { min: 0.1, max: 0.9, step: 0.05 } },
-    // 產出函數 Y(x)，其中 x = H^J (初階人力)
-    { id: 'Y_fn', latex: 'Y(x) = \left( a H^r + (1-a) \left( g x^s + (1-g)(p k)^s \right)^{r/s} \right)^{1/r}', color: '#1e3a5f', lineWidth: 3 },
-    // 邊際產出 MP^J(x) = dY/dx
-    { id: 'MP_fn', latex: 'M(x) = \frac{d}{dx} Y(x)', color: '#be123c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
-    // 標示參考點 x = 2
+    { id: 'Y_fn', latex: 'Y(x) = \\left( a H^{r} + (1-a) \\left( g x^{s} + (1-g)(p k)^{s} \\right)^{r/s} \\right)^{1/r}', color: '#1e3a5f', lineWidth: 3 },
+    { id: 'MP_fn', latex: 'M(x) = \\frac{d}{dx} Y(x)', color: '#be123c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
     { id: 'ref_pt', latex: '(2, Y(2))', color: '#0f766e', label: '參考僱用量 (H^J=2)', showLabel: true }
   ]);
 
@@ -282,21 +276,15 @@
 
   calcENPV.setMathBounds({ left: -0.05, right: 1.02, bottom: -4.5, top: 6.0 });
 
-  // 橫軸 x = q (挖角機率 0~1)
-  // b = beta (折現因子), V = MP^S - w^S (熟手剩餘價值), C = 培訓成本, d = w^J - MP^J (初階淨損失), z = 留任補貼 s_j
   calcENPV.setExpressions([
     { id: 'b_val', latex: 'b = 0.95', sliderBounds: { min: 0.7, max: 1.0, step: 0.01 } },
     { id: 'V_val', latex: 'V = 5.5', sliderBounds: { min: 2.0, max: 10.0, step: 0.1 } },
     { id: 'C_val', latex: 'C = 2.5', sliderBounds: { min: 0.5, max: 5.0, step: 0.1 } },
     { id: 'd_val', latex: 'd = 1.5', sliderBounds: { min: 0.0, max: 4.0, step: 0.1 } },
     { id: 'z_val', latex: 'z = 0.0', sliderBounds: { min: 0.0, max: 3.0, step: 0.1 } },
-    // ENPV(x) 曲線，加上留任補貼 z
     { id: 'E_fn', latex: 'E(x) = b(1-x)(V + z) - (C + d)', color: '#1e3a5f', lineWidth: 3.2 },
-    // 虧損區網底 (y < 0)
-    { id: 'loss_zone', latex: 'y < 0 \{0 \le x \le 1\}', color: '#fecdd3', fillOpacity: 0.35, lines: false },
-    // 台灣實證轉職意願參考線 q = 0.32
+    { id: 'loss_zone', latex: 'y < 0 \\left\\{0 \\le x \\le 1\\right\\}', color: '#fecdd3', fillOpacity: 0.35, lines: false },
     { id: 'tw_q', latex: 'x = 0.32', color: '#475569', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
-    // 交點 (0.32, E(0.32))
     { id: 'tw_pt', latex: '(0.32, E(0.32))', color: '#be123c', label: '台灣實證 q≈32%', showLabel: true }
   ]);
 

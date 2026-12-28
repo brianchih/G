@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLG-ABM 模型數學直覺解析｜Desmos 互動模擬器</title>
+<!-- MathJax 3 for crisp LaTeX rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<!-- Desmos API v1.9 -->
+<script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f4f6f9;
+    color: #1e293b;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #ffffff;
+    padding: 28px 34px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  }
+  header .badge {
+    display: inline-block;
+    background: #be123c;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  header h1 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 800;
+  }
+  header p {
+    margin: 0;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: #1e3a5f;
+    border-left: 5px solid #be123c;
+    padding-left: 12px;
+  }
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    overflow-x: auto;
+    font-size: 15px;
+  }
+  .param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px 0;
+  }
+  .param-item {
+    background: #f1f5f9;
+    border-left: 3px solid #1e3a5f;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+  }
+  .param-item strong { color: #0f172a; }
+  .calculator-wrap {
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .calculator {
+    width: 100%;
+    height: 460px;
+  }
+  .guide-tip {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: #78350f;
+    margin-top: 14px;
+  }
+  .guide-tip strong { color: #92400e; }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  button.preset {
+    background: #1e3a5f;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button.preset:hover { background: #be123c; }
+  button.preset.secondary { background: #475569; }
+  button.preset.secondary:hover { background: #0f766e; }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: #64748b;
+    padding: 12px 0 24px 0;
+  }
+  @media (max-width: 720px) {
+    body { padding: 12px; }
+    .card { padding: 18px; }
+    .calculator { height: 380px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">國科會 116 年度 CM03 計畫書｜互動教學與參數直覺模組</div>
+    <h1>OLG-ABM 模型核心數學式與 Desmos 參數視覺化</h1>
+    <p>透過即時滑桿拖曳，直觀理解「Nested CES 生產函數」如何產生資深偏向型 AI 衝擊，以及「挖角風險 <em>q</em>」如何導致企業落入只挖不養的培訓失靈均衡。</p>
+  </header>
+
+  <!-- 模組一：Nested CES 生產函數 -->
+  <section class="card">
+    <h2>模組一：巢狀 CES 生產函數（AI 如何取代初階、互補資深？）</h2>
+    <p>在計畫書「二、研究方法」中，企業 $j$ 結合資深人力 $H^S$、初階人力 $H^J$ 與 AI 算力資本 $K^{AI}$ 之產出函數為：</p>
+    <div class="formula-box">
+      $$Y_{j,t} = A_j \left[ lpha_S \left(H_{j,t}^Sight)^ho + (1-lpha_S) \left( \gamma \left(H_{j,t}^Jight)^\sigma + (1-\gamma) \left(\phi_t K_{j,t}^{AI}ight)^\sigma ight)^{ho/\sigma} ight]^{1/ho}$$
+    </div>
+    <div class="param-grid">
+      <div class="param-item"><strong>$\sigma \in (0, 1]$（AI–初階替代彈性）：</strong>越接近 $1$，代表 AI 與初階標準化任務越容易<strong>完全替代</strong>；越接近 $0$ 越互補。</div>
+      <div class="param-item"><strong>$\phi_t$（AI 效率／成本崩跌）：</strong>$\phi_t$ 越高代表同樣預算能買到越多 AI 算力（呼應推理成本年跌 13–50 倍）。</div>
+      <div class="param-item"><strong>$ho &lt; 0$（資深互補性）：</strong>控制資深人力與「AI–初階複合體」之間的互補程度；負值越深，AI 越強越凸顯資深判斷力稀缺。</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="preset" onclick="setCESPreset('baseline')">基準情境（AI 普及前：φ=1, σ=0.5）</button>
+      <button class="preset" onclick="setCESPreset('ai_shock')">AI 爆發衝擊（φ=3.5, σ=0.85）</button>
+      <button class="preset secondary" onclick="setCESPreset('a9_policy')">A9 教育打底（降低可替代性 σ=0.25）</button>
+    </div>
+
+    <div class="calculator-wrap">
+      <div id="calc-ces" class="calculator"></div>
+    </div>
+
+    <div class="guide-tip">
+      <strong>怎麼看這張圖？</strong> 橫軸是企業雇用的<strong>初階新人數量 $H^J$（代表 $x$）</strong>，藍線是<strong>總產出 $Y(x)$</strong>，紅虛線是<strong>初階新人的邊際產出（斜率 $MP^J$）</strong>。試著點擊「<strong>AI 爆發衝擊</strong>」或自行把 $p$（代表 $\phi_t$）和 $s$（代表 $\sigma$）拉高：你會看到藍線整體墊高，但<strong>初階新人的邊際產出（紅線）大幅扁平化</strong>——這就是企業不願意多請新人、甚至初階薪資停滯的數學直覺！
+    </div>
+  </section>
+
+  <!-- 模組二：ENPV 培訓決策與挖角風險 q -->
+  <section class="card">
+    <h2>模組二：企業培訓之期望淨現值 ENPV（挖角風險 $q$ 與只挖不養均衡）</h2>
+    <p>企業決定「要不要花錢從零培訓新人」，取決於期望淨現值（ENPV）是否大於 $0$：</p>
+    <div class="formula-box">
+      $$	ext{ENPV}_j^{	ext{train}} = eta (1 - q_{j,t}) \left[ MP_{j,t+1}^S - w_{t+1}^S ight] - \left[ C_j^{	ext{train}} + \left(w_t^J - MP_{j,t}^Jight) ight]$$
+    </div>
+    <div class="param-grid">
+      <div class="param-item"><strong>$q$（外部挖角風險，橫軸）：</strong>員工成為熟手後被高薪挖角的機率。台灣青年轉職意願約 $30.2\% \sim 33.9\%$（即 $q pprox 0.30 \sim 0.34$）。</div>
+      <div class="param-item"><strong>$C$（單位培訓成本）：</strong>微型企業缺乏專責部門，成本高於大企業；<strong>B0 共訓補貼</strong>就是直接壓低 $C$。</div>
+      <div class="param-item"><strong>$S_b$（留任掛鉤補貼）：</strong>若勞工留任滿期，政府補貼企業，相當於拉高有效留任收益、讓臨界挖角率往右移。</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="preset" onclick="setENPVPreset('baseline')">現行基準（無補貼：C=2.5, s=0）</button>
+      <button class="preset" onclick="setENPVPreset('b0_policy')">B0 共訓＋留任補貼（C=1.3, s=1.2）</button>
+      <button class="preset secondary" onclick="setENPVPreset('sme_crisis')">微型企業高成本困境（C=3.8, s=0）</button>
+    </div>
+
+    <div class="calculator-wrap">
+      <div id="calc-enpv" class="calculator"></div>
+    </div>
+
+    <div class="guide-tip">
+      <strong>怎麼看這張圖？</strong> 橫軸是<strong>外部挖角風險 $q$（$0$ 到 $1$）</strong>，縱軸是企業培訓新人的<strong>期望淨現值 $	ext{ENPV}(q)$</strong>。黑色虛線標示台灣實證轉職意願區間（<strong>$q = 0.32$</strong>）。只要藍線在 $q = 0.32$ 處<strong>低於 $0$（落入紅底虧損區）</strong>，單一企業的理性選擇就是「<strong>停招新人、直接挖角熟手</strong>」！點擊「<strong>B0 共訓＋留任補貼</strong>」觀察直線如何上移，讓 $q=0.32$ 重新回到獲利培訓區。
+    </div>
+  </section>
+
+  <footer>
+    本互動頁面專為國科會 116 年度 CM03 計畫書《AI 衝擊、少子化與台灣青年勞動市場之結構性斷層：OLG-ABM 模擬與雙軌政策設計》製作。<br>
+    數學式採用 MathJax 渲染；互動圖形採用 Desmos Graphing Calculator API v1.9。
+  </footer>
+</div>
+
+<script>
+  // ==========================================
+  // 1. 初始化模組一：Nested CES Desmos 計算機
+  // ==========================================
+  const cesElt = document.getElementById('calc-ces');
+  const calcCES = Desmos.GraphingCalculator(cesElt, {
+    expressions: true,
+    expressionsCollapsed: false,
+    settingsMenu: false,
+    zoomButtons: true,
+    lockViewport: false
+  });
+
+  // 設定初始視窗範圍
+  calcCES.setMathBounds({ left: -0.5, right: 10, bottom: -0.3, top: 8.5 });
+
+  // 使用 Desmos 支援的單字母參數：
+  // s = sigma (AI-初階替代彈性), r = rho (資深互補), p = phi (AI效率), k = K_AI, H = H^S (資深), a = alpha_S, g = gamma
+  calcCES.setExpressions([
+    { id: 'H_val', latex: 'H = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
+    { id: 'k_val', latex: 'k = 1.5', sliderBounds: { min: 0.1, max: 5, step: 0.1 } },
+    { id: 'p_val', latex: 'p = 1.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
+    { id: 's_val', latex: 's = 0.5', sliderBounds: { min: 0.1, max: 0.99, step: 0.01 } },
+    { id: 'r_val', latex: 'r = -0.5', sliderBounds: { min: -2.0, max: -0.05, step: 0.05 } },
+    { id: 'a_val', latex: 'a = 0.5', sliderBounds: { min: 0.1, max: 0.9, step: 0.05 } },
+    { id: 'g_val', latex: 'g = 0.5', sliderBounds: { min: 0.1, max: 0.9, step: 0.05 } },
+    // 產出函數 Y(x)，其中 x = H^J (初階人力)
+    { id: 'Y_fn', latex: 'Y(x) = \left( a H^r + (1-a) \left( g x^s + (1-g)(p k)^s \right)^{r/s} \right)^{1/r}', color: '#1e3a5f', lineWidth: 3 },
+    // 邊際產出 MP^J(x) = dY/dx
+    { id: 'MP_fn', latex: 'M(x) = \frac{d}{dx} Y(x)', color: '#be123c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    // 標示參考點 x = 2
+    { id: 'ref_pt', latex: '(2, Y(2))', color: '#0f766e', label: '參考僱用量 (H^J=2)', showLabel: true }
+  ]);
+
+  function setCESPreset(mode) {
+    if (mode === 'baseline') {
+      calcCES.setExpression({ id: 'p_val', latex: 'p = 1.0' });
+      calcCES.setExpression({ id: 's_val', latex: 's = 0.5' });
+    } else if (mode === 'ai_shock') {
+      calcCES.setExpression({ id: 'p_val', latex: 'p = 3.5' });
+      calcCES.setExpression({ id: 's_val', latex: 's = 0.85' });
+    } else if (mode === 'a9_policy') {
+      calcCES.setExpression({ id: 'p_val', latex: 'p = 3.5' });
+      calcCES.setExpression({ id: 's_val', latex: 's = 0.25' });
+    }
+  }
+
+  // ==========================================
+  // 2. 初始化模組二：ENPV 培訓決策 Desmos 計算機
+  // ==========================================
+  const enpvElt = document.getElementById('calc-enpv');
+  const calcENPV = Desmos.GraphingCalculator(enpvElt, {
+    expressions: true,
+    expressionsCollapsed: false,
+    settingsMenu: false,
+    zoomButtons: true,
+    lockViewport: false
+  });
+
+  calcENPV.setMathBounds({ left: -0.05, right: 1.02, bottom: -4.5, top: 6.0 });
+
+  // 橫軸 x = q (挖角機率 0~1)
+  // b = beta (折現因子), V = MP^S - w^S (熟手剩餘價值), C = 培訓成本, d = w^J - MP^J (初階淨損失), z = 留任補貼 s_j
+  calcENPV.setExpressions([
+    { id: 'b_val', latex: 'b = 0.95', sliderBounds: { min: 0.7, max: 1.0, step: 0.01 } },
+    { id: 'V_val', latex: 'V = 5.5', sliderBounds: { min: 2.0, max: 10.0, step: 0.1 } },
+    { id: 'C_val', latex: 'C = 2.5', sliderBounds: { min: 0.5, max: 5.0, step: 0.1 } },
+    { id: 'd_val', latex: 'd = 1.5', sliderBounds: { min: 0.0, max: 4.0, step: 0.1 } },
+    { id: 'z_val', latex: 'z = 0.0', sliderBounds: { min: 0.0, max: 3.0, step: 0.1 } },
+    // ENPV(x) 曲線，加上留任補貼 z
+    { id: 'E_fn', latex: 'E(x) = b(1-x)(V + z) - (C + d)', color: '#1e3a5f', lineWidth: 3.2 },
+    // 虧損區網底 (y < 0)
+    { id: 'loss_zone', latex: 'y < 0 \{0 \le x \le 1\}', color: '#fecdd3', fillOpacity: 0.35, lines: false },
+    // 台灣實證轉職意願參考線 q = 0.32
+    { id: 'tw_q', latex: 'x = 0.32', color: '#475569', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+    // 交點 (0.32, E(0.32))
+    { id: 'tw_pt', latex: '(0.32, E(0.32))', color: '#be123c', label: '台灣實證 q≈32%', showLabel: true }
+  ]);
+
+  function setENPVPreset(mode) {
+    if (mode === 'baseline') {
+      calcENPV.setExpression({ id: 'C_val', latex: 'C = 2.5' });
+      calcENPV.setExpression({ id: 'z_val', latex: 'z = 0.0' });
+    } else if (mode === 'b0_policy') {
+      calcENPV.setExpression({ id: 'C_val', latex: 'C = 1.3' });
+      calcENPV.setExpression({ id: 'z_val', latex: 'z = 1.2' });
+    } else if (mode === 'sme_crisis') {
+      calcENPV.setExpression({ id: 'C_val', latex: 'C = 3.8' });
+      calcENPV.setExpression({ id: 'z_val', latex: 'z = 0.0' });
+    }
+  }
+</script>
+</body>
+</html>
